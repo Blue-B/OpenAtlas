@@ -1,0 +1,91 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'  # weekly, Monday 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check links
+        shell: bash
+        continue-on-error: false
+        run: |
+          set -o pipefail
+          node scripts/check-links.js | tee link-report.txt
+
+      - name: Open or update issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const MAX_CHARS = 60000;
+            const title = 'Broken links found';
+
+            let report;
+            try {
+              report = fs.readFileSync('link-report.txt', 'utf8');
+            } catch (err) {
+              report = `Could not read link-report.txt: ${err.message}`;
+            }
+            if (report.length > MAX_CHARS) {
+              report = report.slice(0, MAX_CHARS) + '\n... (truncated)';
+            }
+
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              `The weekly link check failed.`,
+              '',
+              `Run: ${runUrl}`,
+              '',
+              '```text',
+              report,
+              '```',
+            ].join('\n');
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = issues.find((i) => !i.pull_request && i.title === title);
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+              core.info(`Commented on issue #${existing.number}`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+              core.info(`Opened issue #${created.data.number}`);
+            }
+
+      - name: Upload link report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: link-report.txt
+          if-no-files-found: warn
