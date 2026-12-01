@@ -414,7 +414,7 @@ OpenAtlas.add('domain', [
       { label: '호스트', value: 'dns.adguard-dns.com' },
       { label: '로그', value: '익명화 (Privacy Guides 분류)' }
     ],
-    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Web'], openSource: true, license: 'GPL-3.0',
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Web'], openSource: true, license: 'AGPL-3.0',
     pros: ['설정 없이 호스트네임만 넣으면 기기 전체에서 광고가 줄어듭니다.', 'DoQ까지 지원하며 서버 코드(AdGuardDNS)가 GitHub에 공개돼 있습니다.'],
     catch: ['공식 문서가 DoQ를 실험적 프로토콜로 분류하고 ISP나 검열에 막힐 수 있다고 경고합니다.', '공개 서버는 필터를 사용자가 바꿀 수 없고, 맞춤 설정은 계정이 필요합니다.']
     ,

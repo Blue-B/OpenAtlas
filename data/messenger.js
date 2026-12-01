@@ -52,7 +52,7 @@ OpenAtlas.add('messenger', [
       { label: '감사', value: 'Olm 2016 NCC Group, vodozemac 2022 Least Authority' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Android', 'iOS', 'Windows', 'macOS', 'Linux'],
-    openSource: true, license: 'AGPL-3.0 / GPL-3.0 (듀얼, 상용 라이선스 별도)',
+    openSource: true, license: 'AGPL-3.0 (상용 라이선스 별도)',
     pros: ['다른 서비스와 브리지로 연결 가능하고 서버를 직접 운영할 수 있음', '대형 공개 커뮤니티·협업 용도에 적합', '기기 인증(교차 서명)과 키 백업 제공'],
     catch: ['홈서버가 대화 상대·방 구성·접속 시각 같은 메타데이터를 볼 수 있음', '초기 설정(키 백업, 기기 인증)이 복잡하고 공개 방은 암호화되지 않음', '공개 서버(matrix.org)는 부하가 크고 정책이 서버마다 다름'],
     setup: [{ text: 'Element 앱 설치 후 홈서버(예: matrix.org) 선택하여 계정 생성' }, { text: '설정 > 보안에서 복구 키를 생성해 안전한 곳에 보관' }],
@@ -147,7 +147,7 @@ OpenAtlas.add('messenger', [
       { label: '운영 관할', value: '아랍에미리트(두바이) 기반' }
     ],
     requirements: { card: false, phone: true, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'Web'],
-    openSource: true, license: 'GPL (클라이언트)',
+    openSource: true, license: 'GPL-2.0 (클라이언트)',
     pros: ['대용량 파일과 대형 채널·그룹 기능이 강력함', '비밀 대화는 종단간 암호화되고 자동 삭제를 지원함'],
     catch: ['일반 채팅과 그룹은 종단간 암호화가 아니라서 서버에 평문 접근이 가능한 구조임', '비밀 대화는 그룹이 안 되고 기기 간 동기화가 안 됨', '2024년 이후 법적 요청 시 IP·전화번호를 당국에 제공하는 정책으로 바뀜'],
     checked: '2026-11'

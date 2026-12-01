@@ -272,7 +272,7 @@ OpenAtlas.add('vpn', [
       { label: '검열 우회', value: 'Snowflake, obfs4 브리지' },
       { label: '비용', value: '무료' }
     ],
-    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Android'], openSource: true, license: 'BSD-3-Clause 등',
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Android'], openSource: true, license: 'MPL-2.0 / BSD-3-Clause',
     pros: ['어떤 상용 VPN보다 로그 신뢰 문제가 구조적으로 작습니다.', '차단 지역용 브리지와 Snowflake 같은 우회 수단을 내장합니다.'],
     catch: ['속도가 느리고 영상 스트리밍이나 대용량 다운로드에는 맞지 않습니다.', '공식 iOS용 Tor Browser는 없고 Tor 위에서 개인 계정에 로그인하면 익명성이 사라집니다.', '일부 서비스는 Tor 출구 IP를 차단하며, 국가에 따라 사용 자체가 제한되거나 감시 대상이 될 수 있어 현지 법을 알아야 합니다.'],
     setup: [

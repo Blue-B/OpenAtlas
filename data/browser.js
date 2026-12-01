@@ -418,7 +418,7 @@ OpenAtlas.add('browser', [
       { label: '텔레메트리', value: '없음' },
       { label: '지원 브라우저', value: 'Firefox·Chrome·Edge' }
     ],
-    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Android'], openSource: true, license: 'GPL-2.0',
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Android'], openSource: true, license: 'GPL-3.0',
     pros: ['스크립트 단위로 막아 추적과 공격 표면을 가장 크게 줄입니다.', 'Tor Browser가 번들로 쓸 만큼 검증된 도구입니다.'],
     catch: ['대부분의 현대 사이트는 허용 설정 없이는 깨져 초보자에게 번거롭습니다.', '매번 도메인을 판단해야 해서 사용 피로가 큽니다.'],
     links: [{ label: 'Firefox 애드온', url: 'https://addons.mozilla.org/firefox/addon/noscript/' }],

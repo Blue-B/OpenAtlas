@@ -248,7 +248,7 @@ OpenAtlas.add('password', [
       { label: '패스키', value: '지원 (App Store 소개)' },
       { label: '유료', value: 'Pro 월 $2.99, 연 $24.99, 평생 $99.99 (스토어 표기)' }
     ],
-    requirements: { card: false, phone: false, account: false }, platforms: ['iOS', 'macOS'], openSource: true, license: 'GPL-3.0',
+    requirements: { card: false, phone: false, account: false }, platforms: ['iOS', 'macOS'], openSource: true, license: 'Apache-2.0',
     pros: ['Apple 기기에서 KeePass 데이터베이스를 쓸 수 있는 대표 앱입니다.', '90일 Pro 체험이 있어 사기 전에 써 볼 수 있습니다.'],
     catch: ['Touch ID, PIN 잠금 같은 편의 기능 일부가 Pro에 묶여 있습니다.', '공식 감사 보고서는 찾을 수 없습니다.'],
     setup: [
