@@ -8,7 +8,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Signal Protocol + PQXDH·SPQR' },
       { label: '가입 정보', value: '전화번호 필수 (사용자명으로 숨김 가능)' },
       { label: '서버 구조', value: '중앙 서버 (Signal Messenger)' },
-      { label: '관할', value: '미국 (비영리 Signal Foundation)' },
+      { label: '운영 관할', value: '미국 (비영리 Signal Foundation)' },
       { label: '감사', value: '프로토콜 학술 검증 다수, 코드 공개' }
     ],
     requirements: { card: false, phone: true, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -28,7 +28,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Double Ratchet + 양자 내성 키 교환' },
       { label: '가입 정보', value: '없음 (번호·이메일·ID 불필요)' },
       { label: '서버 구조', value: '릴레이 서버, 자체 서버 운영 가능' },
-      { label: '관할', value: '영국 (SimpleX Chat Ltd)' },
+      { label: '운영 관할', value: '영국 (SimpleX Chat Ltd)' },
       { label: '감사', value: 'Trail of Bits 감사 (2022, 2024)' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -48,7 +48,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Matrix, Olm/Megolm (Double Ratchet 계열)' },
       { label: '가입 정보', value: '홈서버별 상이 (이메일 선택, 전화번호 불필요)' },
       { label: '서버 구조', value: '연합형 홈서버, 자체 호스팅 가능' },
-      { label: '관할', value: '영국 (Element, Matrix.org Foundation)' },
+      { label: '운영 관할', value: '영국 (Element, Matrix.org Foundation)' },
       { label: '감사', value: 'Olm 2016 NCC Group, vodozemac 2022 Least Authority' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -68,7 +68,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'OpenPGP (Proton 계정 간 자동)' },
       { label: '가입 정보', value: '이메일·캡차 등 (전화번호 필수 아님)' },
       { label: '서버 구조', value: '중앙 서버 (Proton AG)' },
-      { label: '관할', value: '스위스' },
+      { label: '운영 관할', value: '스위스' },
       { label: '무료 용량', value: '메일·저장 공간 1 GB, 주소 1개 (공식 요금 페이지)' },
       { label: '감사', value: '외부 보안 감사 정기 실시, 클라이언트 코드 공개' }
     ],
@@ -88,7 +88,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Signal Protocol' },
       { label: '가입 정보', value: '전화번호 필수' },
       { label: '서버 구조', value: '중앙 서버 (Meta)' },
-      { label: '관할', value: '미국 (Meta Platforms)' },
+      { label: '운영 관할', value: '미국 (Meta Platforms)' },
       { label: '감사', value: '클라이언트 비공개, 독립 검증 제한적' }
     ],
     requirements: { card: false, phone: true, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Web'],
@@ -107,7 +107,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'MLS (기존 Proteus는 Double Ratchet 계열)' },
       { label: '가입 정보', value: '이메일 가능 (전화번호 선택)' },
       { label: '서버 구조', value: '중앙 서버, 기업은 자체 호스팅 가능' },
-      { label: '관할', value: '스위스 (Wire Swiss GmbH)' },
+      { label: '운영 관할', value: '스위스 (Wire Swiss GmbH)' },
       { label: '감사', value: '2017년 암호 구현 감사, 2018년 앱 감사 공개 (Kudelski·X41)' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'Web'],
@@ -125,7 +125,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: '자체 설계 (SAS 인증, 서버 신뢰 불필요)' },
       { label: '가입 정보', value: '없음 (번호·이메일 불필요)' },
       { label: '서버 구조', value: '중앙 서버, 연락처 디렉터리 없음' },
-      { label: '관할', value: '프랑스' },
+      { label: '운영 관할', value: '프랑스' },
       { label: '감사', value: 'ANSSI CSPN 1차 인증(2020·2021), 2026 학술 형식 분석에서 한계 지적' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -144,7 +144,7 @@ OpenAtlas.add('messenger', [
       { label: '종단간 암호화', value: '일대일 비밀 대화만' },
       { label: '가입 정보', value: '전화번호 필수' },
       { label: '서버 구조', value: '중앙 서버 (클라우드 저장)' },
-      { label: '관할', value: '아랍에미리트(두바이) 기반' }
+      { label: '운영 관할', value: '아랍에미리트(두바이) 기반' }
     ],
     requirements: { card: false, phone: true, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'Web'],
     openSource: true, license: 'GPL (클라이언트)',
@@ -161,7 +161,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'XMPP + OMEMO' },
       { label: '가입 정보', value: '서버별 상이 (번호 불필요)' },
       { label: '서버 구조', value: '연합형, 서버 선택·자체 운영 가능' },
-      { label: '관할', value: '선택한 서버 운영자에 따름' },
+      { label: '운영 관할', value: '선택한 서버 운영자에 따름' },
       { label: '감사', value: 'OMEMO 프로토콜 일부 검토, 앱 코드 공개' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Android'],
@@ -180,7 +180,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'XMPP + OMEMO' },
       { label: '가입 정보', value: '서버별 상이 (번호 불필요)' },
       { label: '서버 구조', value: '연합형, 서버 선택 가능' },
-      { label: '관할', value: '선택한 서버 운영자에 따름' },
+      { label: '운영 관할', value: '선택한 서버 운영자에 따름' },
       { label: '감사', value: '코드 공개, 별도 공식 감사 없음' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Windows', 'macOS', 'Linux'],
@@ -198,7 +198,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Autocrypt / OpenPGP (SecureJoin)' },
       { label: '가입 정보', value: '없음 (개인정보 없이 랜덤 주소 프로필 자동 생성)' },
       { label: '서버 구조', value: '연합형 chatmail 릴레이' },
-      { label: '관할', value: '릴레이 운영자에 따름 (개발: 독일 중심 커뮤니티)' },
+      { label: '운영 관할', value: '릴레이 운영자에 따름 (개발: 독일 중심 커뮤니티)' },
       { label: '감사', value: '독립 보안 감사 다수 (Include Security, Cure53 등) 및 2024년 학술 분석' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -217,7 +217,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Session Protocol (v2 개발 중)' },
       { label: '가입 정보', value: '없음 (랜덤 Session ID)' },
       { label: '서버 구조', value: 'Session Node 분산망 + 어니언 라우팅' },
-      { label: '관할', value: '스위스 (Session Technology Foundation)' },
+      { label: '운영 관할', value: '스위스 (Session Technology Foundation)' },
       { label: '감사', value: '2021년 Quarkslab 감사' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -236,7 +236,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Bramble 프로토콜 (Tor 위 종단간 암호화)' },
       { label: '가입 정보', value: '없음 (기기 내 계정)' },
       { label: '서버 구조', value: 'P2P, 서버 없음' },
-      { label: '관할', value: '해당 없음 (서버 없음)' },
+      { label: '운영 관할', value: '해당 없음 (서버 없음)' },
       { label: '감사', value: '2017년 Cure53 독립 감사' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'Linux'],
@@ -254,7 +254,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'TLS 1.3 기반 P2P (OpenDHT)' },
       { label: '가입 정보', value: '없음 (기기 내 계정, 사용자명 선택)' },
       { label: '서버 구조', value: 'P2P, 서버 없음' },
-      { label: '관할', value: '캐나다 (Savoir-faire Linux)' }
+      { label: '운영 관할', value: '캐나다 (Savoir-faire Linux)' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
     openSource: true, license: 'GPL-3.0',
@@ -271,7 +271,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Tor 어니언 서비스 위 종단간 암호화' },
       { label: '가입 정보', value: '없음 (로컬 프로필)' },
       { label: '서버 구조', value: 'P2P + 선택적 중계 서버' },
-      { label: '관할', value: '캐나다 (Open Privacy Research Society)' }
+      { label: '운영 관할', value: '캐나다 (Open Privacy Research Society)' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'Windows', 'macOS', 'Linux'],
     openSource: true, license: 'MIT (AUR 패키지 메타데이터 기준)',
@@ -288,7 +288,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'Holepunch P2P (Noise 기반 암호화)' },
       { label: '가입 정보', value: '없음' },
       { label: '서버 구조', value: 'P2P, 서버 없음' },
-      { label: '관할', value: '멕시코 (Holepunch S.A. de C.V., Tether 후원)' }
+      { label: '운영 관할', value: '멕시코 (Holepunch S.A. de C.V., Tether 후원)' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
     openSource: false,
@@ -305,7 +305,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'AES + RSA/양자 내성 하이브리드 (PGP 비호환)' },
       { label: '가입 정보', value: '이메일·전화번호 불필요' },
       { label: '서버 구조', value: '중앙 서버 (독일)' },
-      { label: '관할', value: '독일 (Tutao GmbH)' },
+      { label: '운영 관할', value: '독일 (Tutao GmbH)' },
       { label: '무료 용량', value: '1 GB' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -324,7 +324,7 @@ OpenAtlas.add('messenger', [
       { label: '프로토콜', value: 'OpenPGP' },
       { label: '가입 정보', value: '복구용 보조 이메일 (공식 블로그: 전화번호 불필요)' },
       { label: '서버 구조', value: '중앙 서버 (벨기에)' },
-      { label: '관할', value: '벨기에' },
+      { label: '운영 관할', value: '벨기에' },
       { label: '무료 용량', value: '메일 500 MB + 문서 500 MB' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web'],
@@ -382,7 +382,7 @@ OpenAtlas.add('messenger', [
       { label: '가입 정보', value: '전화번호 필수 (LINE ID 검색은 설정 가능)' },
       { label: '서버 구조', value: '중앙 서버 (LY Corporation)' },
       { label: '운영 관할', value: '일본 (LY Corporation)' },
-      { label: '감사', value: '연 1회 자체 암호화 보고서 공개, 독립 감사는 별도 공개 없음' }
+      { label: '감사', value: '매년 자체 암호화 보고서 공개, 독립 감사는 별도 공개 없음' }
     ],
     requirements: { card: false, phone: true, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS'],
     openSource: false,
