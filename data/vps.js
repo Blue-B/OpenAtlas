@@ -151,12 +151,12 @@ OpenAtlas.add('vps', [
     pricing: 'freemium', tags: ['GPU', '노트북', 'Python', '임시'],
     specs: [
       { label: 'GPU', value: 'T4 (무료, 보장 없음)' },
-      { label: '런타임', value: '유휴·최대 시간 제한 있음(약 12시간 내외)' },
+      { label: '런타임', value: '유휴 시 종료, 최대 약 12시간 (공식 FAQ)' },
       { label: '접근', value: 'Google 계정 + 브라우저' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web'], openSource: false,
     pros: ['GPU 노트북을 별도 설치 없이 바로 쓸 수 있고 Drive와 연동됩니다.'],
-    catch: ['사용량 한도가 고정이 아니며 공식 FAQ도 자원이 보장되지 않는다고 밝힙니다.', '세션이 끊기면 디스크 내용이 사라집니다.', '서버 상시 운영이나 웹 서비스 호스팅은 약관상 제한됩니다.'],
+    catch: ['사용량 한도가 고정이 아니고 Colab이 한도를 공개하지 않으며 GPU 종류도 수시로 바뀝니다.', '세션이 끊기면 디스크 내용이 사라집니다.', '서버 상시 운영이나 웹 서비스 호스팅은 약관상 제한됩니다.'],
     links: [{ label: 'FAQ', url: 'https://research.google.com/colaboratory/faq.html' }],
     featured: false, checked: '2026-11'
   },
@@ -178,16 +178,16 @@ OpenAtlas.add('vps', [
   {
     id: 'lightning-ai-studios', name: 'Lightning AI Studios', url: 'https://lightning.ai/pricing', group: 'devbox',
     summary: '월 무료 크레딧과 CPU 스튜디오 1개를 주는 클라우드 개발 환경',
-    description: '무료 플랜은 매달 크레딧을 지급하고 4코어 CPU 스튜디오 1개를 무료로 쓸 수 있게 하며, 크레딧으로 GPU 스튜디오도 짧게 쓸 수 있습니다. VS Code 환경과 SSH 접속을 지원합니다.',
+    description: '무료 플랜은 가입 시 소량의 크레딧(공식 요금 페이지 기준 최대 30, 카드 등록 시 추가분 포함)을 주고 CPU 스튜디오 1개를 무료로 쓸 수 있게 하며, 크레딧으로 GPU 스튜디오도 짧게 쓸 수 있습니다. VS Code 환경과 SSH 접속을 지원합니다.',
     pricing: 'freemium', tags: ['GPU', '개발 환경', 'SSH', '크레딧'],
     specs: [
-      { label: 'CPU', value: '4코어 스튜디오 1개 무료' },
+      { label: 'CPU', value: '스튜디오 1개 무료 (세션 4시간 제한)' },
       { label: 'GPU', value: '월 무료 크레딧 소진 시까지' },
-      { label: '크레딧', value: '월 약 15 (적립 불가)' }
+      { label: '크레딧', value: '최대 30 (가입 시 5 + 카드 등록 25), 12개월 후 만료' }
     ],
-    requirements: { card: false, phone: null, account: true }, platforms: ['Web', 'Linux'], openSource: false,
+    requirements: { card: false, phone: true, account: true }, platforms: ['Web', 'Linux'], openSource: false,
     pros: ['영구 저장되는 스튜디오에서 GPU와 CPU를 오가며 쓸 수 있습니다.'],
-    catch: ['무료 크레딧 수량은 공식 확인이 어려워 변동 가능합니다.', '무료 크레딧은 이월되지 않고 언제든 조건이 바뀔 수 있습니다.'],
+    catch: ['무료 크레딧 제도는 최근 월 지급에서 가입 시 1회성으로 바뀐 것으로 보이며 언제든 조건이 바뀔 수 있습니다.', '남용 방지를 위해 전화번호 인증이 요구됩니다(공식 FAQ 기준).'],
     links: [{ label: '결제 FAQ', url: 'https://lightning.ai/docs/platform/overview/faq/billing' }],
     featured: false, checked: '2026-11'
   },
@@ -329,11 +329,11 @@ OpenAtlas.add('vps', [
   {
     id: 'falixnodes-free', name: 'FalixNodes', url: 'https://falixnodes.net/', group: 'game',
     summary: '카드 없이 쓰는 무료 마인크래프트·게임 서버 호스팅',
-    description: '이메일로 가입하면 무료 마인크래프트 등 게임 서버를 받습니다. 공식 가이드는 게임 서버에 약 3 GB 공유 RAM, 앱 서버에 512 MB라고 안내하지만 자료마다 수치가 다릅니다. 무료 서버는 세션 타이머 방식으로 유지됩니다.',
+    description: '이메일로 가입하면 무료 마인크래프트 등 게임 서버를 받습니다. 무료 사양(RAM·CPU)은 공식 페이지, 가이드, 외부 리뷰마다 수치가 달라 이 페이지에서는 확정하지 않으며 대시보드에서 확인해야 합니다. 무료 서버는 세션 타이머 방식으로 유지됩니다.',
     pricing: 'freemium', tags: ['마인크래프트', '게임 서버', '봇', '무료'],
     specs: [
-      { label: '게임 RAM', value: '약 3 GB 공유 (공식 가이드)' },
-      { label: '앱 RAM', value: '512 MB' },
+      { label: 'RAM', value: '공유 RAM (자료마다 상이, 대시보드 확인)' },
+      { label: '세션', value: '타이머 방식으로 연장' },
       { label: '플레이어 슬롯', value: '제한 없음으로 안내' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web'], openSource: false,

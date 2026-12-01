@@ -58,7 +58,7 @@ OpenAtlas.add('free-ai', [
     specs: [{ label: '분당 한도', value: '약 40 RPM' }, { label: '대상', value: '프로토타입·평가용' }, { label: '모델 수', value: '수십~수백 종' }],
     requirements: { card: false, phone: true, account: true }, platforms: ['Web', 'CLI'], openSource: false,
     pros: ['큰 오픈 모델도 무료로 시험 가능', 'OpenAI 호환 API'],
-    catch: ['40 RPM 한도는 공식 문서보다 커뮤니티 보고에 의존하며 상향 요청은 받아주지 않는 것으로 보임', '프로덕션 사용은 별도 라이선스 필요', '가입 시 전화 인증을 요구하는 경우가 있음'],
+    catch: ['40 RPM 한도는 공식 문서보다 커뮤니티 보고에 의존하며 상향 요청은 받아주지 않는 것으로 보임', '프로덕션 사용은 별도 라이선스 필요', 'API 키 발급 시 전화 인증을 요구하며 "한도 초과" 오류 보고가 많음(NVIDIA 포럼)'],
     checked: '2026-11'
   },
   {
@@ -101,9 +101,9 @@ OpenAtlas.add('free-ai', [
     description: '무료 계정으로도 텍스트 대화, 파일 업로드, 이미지 생성, 음성 등을 제한적으로 쓸 수 있습니다. 어떤 모델이 배정되는지와 한도는 시기별로 크게 바뀝니다.',
     pricing: 'freemium', tags: ['챗봇', 'OpenAI', '이미지', '멀티모달'],
     specs: [{ label: '모델', value: '경량·기본 모델 (고급 추론·Pro 제외)' }, { label: '한도', value: '시간 창 기반, 초과 시 소형 모델로 전환' }, { label: '도구', value: '이미지·파일·음성은 별도 제한' }],
-    requirements: { card: false, phone: true, account: true }, platforms: ['Web', 'iOS', 'Android', 'Windows', 'macOS'], openSource: false,
+    requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'iOS', 'Android', 'Windows', 'macOS'], openSource: false,
     pros: ['생태계와 기능이 가장 넓음'],
-    catch: ['대화가 모델 개선에 쓰일 수 있음(설정에서 끌 수 있음)', '혼잡 시 한도 안내 없이 모델이 바뀌거나 제한됨'],
+    catch: ['대화가 모델 개선에 쓰일 수 있음(설정에서 끌 수 있음)', '가입에는 보통 전화 인증이 필요 없지만 Codex 등 일부 기능이나 전화번호 가입 시에는 요구될 수 있음(공식 도움말)', '혼잡 시 한도 안내 없이 모델이 바뀌거나 제한됨'],
     checked: '2026-11'
   },
   {
@@ -114,7 +114,7 @@ OpenAtlas.add('free-ai', [
     specs: [{ label: '모델', value: 'Sonnet / Haiku 계열' }, { label: '한도', value: '5시간 롤링 창 + 주간 한도' }, { label: '기능', value: 'Artifacts, 파일 업로드' }],
     requirements: { card: false, phone: true, account: true }, platforms: ['Web', 'iOS', 'Android', 'Windows', 'macOS'], openSource: false,
     pros: ['긴 문서와 코드 이해가 좋음', '광고·피드 없이 깔끔함'],
-    catch: ['모델 개선용 데이터 사용은 설정에서 선택하며 정책이 바뀐 적 있음', '혼잡하면 한도가 빨리 소진됨'],
+    catch: ['대화가 모델 학습에 쓰일 수 있고(Settings > Privacy의 "Help improve Claude"로 끔), 허용 시 보관 기간이 길어지며 정책이 바뀐 적 있음', '혼잡하면 한도가 빨리 소진됨'],
     featured: true, checked: '2026-11'
   },
   {
@@ -125,7 +125,7 @@ OpenAtlas.add('free-ai', [
     specs: [{ label: '모델', value: '자동 라우팅 (Flash 위주)' }, { label: '한도 갱신', value: '약 5시간 단위 + 주간' }, { label: '저장공간', value: 'Google 계정 15 GB 공유' }],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'iOS', 'Android'], openSource: false,
     pros: ['Gmail·Docs·YouTube 등과 연동'],
-    catch: ['활동 기록이 제품 개선에 쓰일 수 있음(Gemini 앱 활동 설정에서 끔)', '일부 지역·연령에서 기능이 제한됨'],
+    catch: ['대화가 제품·모델 개선에 쓰이고 일부는 검토자가 볼 수 있음(Keep Activity 설정을 끄면 제한되나 최대 72시간 보관)', '일부 지역·연령에서 기능이 제한됨'],
     checked: '2026-11'
   },
   {

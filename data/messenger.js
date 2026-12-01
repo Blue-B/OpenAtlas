@@ -52,7 +52,7 @@ OpenAtlas.add('messenger', [
       { label: '감사', value: '2016년 NCC Group 감사 등 (최신 감사 별도 확인 필요)' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Android', 'iOS', 'Windows', 'macOS', 'Linux'],
-    openSource: true, license: 'AGPL-3.0',
+    openSource: true, license: 'AGPL-3.0 / GPL-3.0 (듀얼, 상용 라이선스 별도)',
     pros: ['다른 서비스와 브리지로 연결 가능하고 서버를 직접 운영할 수 있음', '대형 공개 커뮤니티·협업 용도에 적합', '기기 인증(교차 서명)과 키 백업 제공'],
     catch: ['홈서버가 대화 상대·방 구성·접속 시각 같은 메타데이터를 볼 수 있음', '초기 설정(키 백업, 기기 인증)이 복잡하고 공개 방은 암호화되지 않음', '공개 서버(matrix.org)는 부하가 크고 정책이 서버마다 다름'],
     setup: [{ text: 'Element 앱 설치 후 홈서버(예: matrix.org) 선택하여 계정 생성' }, { text: '설정 > 보안에서 복구 키를 생성해 안전한 곳에 보관' }],
@@ -69,7 +69,7 @@ OpenAtlas.add('messenger', [
       { label: '가입 정보', value: '이메일·캡차 등 (전화번호 필수 아님)' },
       { label: '서버 구조', value: '중앙 서버 (Proton AG)' },
       { label: '관할', value: '스위스' },
-      { label: '무료 용량', value: '약 1 GB' },
+      { label: '무료 용량', value: '메일 최대 1 GB (기본 500 MB, 설정 과제 완료 시 확장) · 일 150통 발송' },
       { label: '감사', value: '외부 보안 감사 정기 실시, 클라이언트 코드 공개' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Android', 'iOS', 'Windows', 'macOS', 'Linux'],
@@ -82,7 +82,7 @@ OpenAtlas.add('messenger', [
   {
     id: 'whatsapp', name: 'WhatsApp', url: 'https://www.whatsapp.com/', group: 'central',
     summary: '대화 내용은 종단간 암호화, 메타데이터는 Meta가 수집',
-    description: 'Signal Protocol을 사용해 일대일·그룹 메시지와 통화가 기본으로 종단간 암호화됩니다. 대부분의 지인이 이미 쓰고 있다는 점이 가장 큰 장점입니다. 2026년 6월 사용자명으로 연락하는 기능이 곧 도입된다고 발표되었습니다.',
+    description: 'Signal Protocol을 사용해 일대일·그룹 메시지와 통화가 기본으로 종단간 암호화됩니다. 대부분의 지인이 이미 쓰고 있다는 점이 가장 큰 장점입니다. 2026년 6월 말 사용자명으로 연락하는 기능이 발표되어 사용자명 예약이 시작되었고, 수개월에 걸쳐 단계적으로 확대되는 중입니다(가입에는 여전히 전화번호가 필요).',
     pricing: 'free', tags: ['E2EE', '전화번호 필수', '메타데이터 수집', '그룹 통화'],
     specs: [
       { label: '프로토콜', value: 'Signal Protocol' },
@@ -101,32 +101,32 @@ OpenAtlas.add('messenger', [
   {
     id: 'wire', name: 'Wire', url: 'https://wire.com/', group: 'central',
     summary: 'MLS를 도입한 스위스 기반 암호화 협업 메신저',
-    description: '표준 MLS 프로토콜을 적용한 종단간 암호화를 제공하며 정부·기업 고객 비중이 큽니다. 개인 사용자는 전화번호 없이 이메일로 가입할 수 있습니다. 서비스의 중심이 기업용이라 개인 무료 정책은 가입 전에 확인하는 것이 좋습니다.',
+    description: '표준 MLS 프로토콜을 적용한 종단간 암호화를 제공하며 정부·기업 고객 비중이 큽니다. 개인 사용자는 전화번호 없이 이메일로 가입할 수 있습니다. 개인용 무료 계정이 제공되며(공식 요금 페이지), 서비스의 중심은 기업용이므로 정책은 가입 전에 확인하는 것이 좋습니다.',
     pricing: 'freemium', tags: ['E2EE', 'MLS', '오픈소스', '이메일 가입', '그룹 통화'],
     specs: [
       { label: '프로토콜', value: 'MLS (기존 Proteus는 Double Ratchet 계열)' },
       { label: '가입 정보', value: '이메일 가능 (전화번호 선택)' },
       { label: '서버 구조', value: '중앙 서버, 기업은 자체 호스팅 가능' },
       { label: '관할', value: '스위스 (Wire Swiss GmbH)' },
-      { label: '감사', value: '2017년 Kudelski·X41 감사 등' }
+      { label: '감사', value: '2017년 암호 구현 감사, 2018년 앱 감사 공개 (Kudelski·X41)' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'Web'],
     openSource: true, license: 'GPL-3.0 (클라이언트)',
     pros: ['전화번호 없이 이메일로 가입 가능', '표준 프로토콜(MLS) 기반이고 클라이언트 코드 공개'],
-    catch: ['개인용보다 기업용에 초점이 맞춰져 있어 유료 전환 가능성을 확인해야 함', '사용자 수가 적어 지인을 설득하기 어려움', '공개된 외부 감사가 오래된 편임'],
+    catch: ['개인용보다 기업용에 초점이 맞춰져 있고 개인 계정의 기능 범위(예: 게스트룸 제외)가 제한될 수 있음', '사용자 수가 적어 지인을 설득하기 어려움', '공개된 외부 감사가 오래된 편임'],
     checked: '2026-11'
   },
   {
     id: 'olvid', name: 'Olvid', url: 'https://www.olvid.io/', group: 'central',
     summary: '전화번호·이메일 없이 쓰는 프랑스 ANSSI 인증 메신저',
-    description: '사용자 식별에 전화번호나 이메일을 쓰지 않고 연락처를 직접 초대·인증하는 방식이며, 서버가 연락처 디렉터리를 갖지 않습니다. 프랑스 사이버보안청(ANSSI)의 보안 인증(CSPN)을 받은 이력이 있고 프랑스 정부 부처에서도 도입이 거론되었습니다. 2026년에는 프로토콜 형식 검증 논문도 나왔습니다.',
+    description: '사용자 식별에 전화번호나 이메일을 쓰지 않고 연락처를 직접 초대·인증하는 방식이며, 서버가 연락처 디렉터리를 갖지 않습니다. 프랑스 사이버보안청(ANSSI)의 보안 인증(CSPN)을 받은 이력이 있고 프랑스 정부 부처에서도 도입이 거론되었습니다. 2026년에는 암호 핵심부의 형식 분석 논문이 나와 일부 최신 보안 모델에서의 한계가 지적되었으니 참고하세요.',
     pricing: 'freemium', tags: ['E2EE', '번호 없이 가입', '오픈소스', '인증됨'],
     specs: [
       { label: '프로토콜', value: '자체 설계 (SAS 인증, 서버 신뢰 불필요)' },
       { label: '가입 정보', value: '없음 (번호·이메일 불필요)' },
       { label: '서버 구조', value: '중앙 서버, 연락처 디렉터리 없음' },
       { label: '관할', value: '프랑스' },
-      { label: '감사', value: 'ANSSI CSPN 인증, 2026 형식 분석 논문' }
+      { label: '감사', value: 'ANSSI CSPN 1차 인증(2020·2021), 2026 학술 형식 분석에서 한계 지적' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
     openSource: true, license: 'AGPL-3.0',
@@ -199,7 +199,7 @@ OpenAtlas.add('messenger', [
       { label: '가입 정보', value: '없음 (chatmail 자동 계정)' },
       { label: '서버 구조', value: '연합형 chatmail 릴레이' },
       { label: '관할', value: '릴레이 운영자에 따름 (개발: 독일 중심 커뮤니티)' },
-      { label: '감사', value: '독립 감사 4회 이상 (ETH 학술 분석 포함)' }
+      { label: '감사', value: '독립 보안 감사 다수 (Include Security, Cure53 등) 및 2024년 학술 분석' }
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'iOS', 'Windows', 'macOS', 'Linux'],
     openSource: true, license: 'MPL-2.0 / GPL-3.0',
@@ -306,12 +306,12 @@ OpenAtlas.add('messenger', [
       { label: '가입 정보', value: '이메일·전화번호 불필요' },
       { label: '서버 구조', value: '중앙 서버 (독일)' },
       { label: '관할', value: '독일 (Tutao GmbH)' },
-      { label: '무료 용량', value: '약 1 GB' }
+      { label: '무료 용량', value: '1 GB' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Android', 'iOS', 'Windows', 'macOS', 'Linux'],
     openSource: true, license: 'GPL-3.0 (클라이언트)',
     pros: ['제목과 연락처까지 암호화함', '무료에서도 캘린더가 포함되고 광고가 없음', '앱 코드가 공개되어 있음'],
-    catch: ['PGP와 호환되지 않아 외부 상대와는 비밀번호 방식만 가능', 'IMAP/SMTP 연동이 없어 일반 메일 클라이언트를 못 씀', '무료 계정은 오래 쓰지 않으면 삭제되고 전송 제한 등이 있음'],
+    catch: ['PGP와 호환되지 않아 외부 상대와는 비밀번호 방식만 가능', 'IMAP/SMTP 연동이 없어 일반 메일 클라이언트를 못 씀', '무료 계정은 6개월 넘게 로그인하지 않으면 데이터와 함께 삭제되며 복구할 수 없고, 캘린더 1개·라벨 3개·추가 주소 불가 등 기능 제한이 있음'],
     links: [{ label: '요금제', url: 'https://tuta.com/pricing' }],
     checked: '2026-11'
   },
@@ -330,8 +330,8 @@ OpenAtlas.add('messenger', [
     requirements: { card: false, phone: null, account: true }, platforms: ['Web'],
     openSource: false,
     pros: ['표준 OpenPGP라 다른 PGP 사용자와 호환됨', '광고 없이 메일·캘린더·문서를 제공함'],
-    catch: ['전용 앱이 없고 서비스 코드가 비공개임', '종단간 암호화는 직접 키를 만들고 설정해야 적용됨', '무료 플랜은 기능과 용량 제한이 크고 IMAP/SMTP 이용은 유료일 수 있음'],
-    links: [{ label: '요금제', url: 'https://mailfence.com/en/pricing.jsp' }],
+    catch: ['전용 앱이 없고 서비스 코드가 비공개임', '종단간 암호화는 직접 키를 만들고 설정해야 적용됨', '무료 플랜은 IMAP/SMTP/POP 접근이 없고 용량·기능 제한이 크며, 약 7개월 미사용 시 계정이 정지되고 이후 삭제될 수 있음'],
+    links: [{ label: '요금제', url: 'https://mailfence.com/en/' }],
     checked: '2026-11'
   }
 ]);
