@@ -1,8 +1,15 @@
 /* Category + group definitions. `group` on every item must match one of its category's group ids.
  * Order here = order on the home map and nav. */
+OpenAtlas.sections = [
+  { id: 'infra', name: '인프라', nameEn: 'Infrastructure' },
+  { id: 'ai', name: 'AI', nameEn: 'AI' },
+  { id: 'privacy', name: '프라이버시', nameEn: 'Privacy' }
+];
+
 OpenAtlas.defineCategories([
   {
     id: 'vps',
+    section: 'infra',
     slug: 'free-vps',
     name: '무료 VPS',
     nameEn: 'Free VPS',
@@ -19,6 +26,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'free-cloud',
+    section: 'infra',
     slug: 'free-cloud',
     name: '무료 클라우드',
     nameEn: 'Free Cloud',
@@ -30,11 +38,13 @@ OpenAtlas.defineCategories([
       { id: 'database', name: '데이터베이스' },
       { id: 'hosting', name: '정적·엣지 호스팅' },
       { id: 'baas', name: 'BaaS·인증' },
-      { id: 'devtools', name: 'CI·개발 도구' }
+      { id: 'devtools', name: 'CI·개발 도구' },
+      { id: 'service', name: '메일·검색·미디어 API' }
     ]
   },
   {
     id: 'domain',
+    section: 'infra',
     slug: 'free-domain',
     name: '무료 도메인·DNS',
     nameEn: 'Free Domains & DNS',
@@ -50,6 +60,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'selfhost',
+    section: 'infra',
     slug: 'self-hosted',
     name: '셀프호스팅',
     nameEn: 'Self-hosted',
@@ -66,6 +77,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'free-ai',
+    section: 'ai',
     slug: 'free-ai',
     name: '무료 AI',
     nameEn: 'Free AI',
@@ -82,6 +94,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'local-ai',
+    section: 'ai',
     slug: 'local-ai',
     name: '로컬 AI',
     nameEn: 'Local AI',
@@ -98,6 +111,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'uncensored-ai',
+    section: 'ai',
     slug: 'uncensored-ai',
     name: '무검열 AI',
     nameEn: 'Uncensored AI',
@@ -112,6 +126,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'messenger',
+    section: 'privacy',
     slug: 'encrypted-messenger',
     name: '암호화 메신저',
     nameEn: 'Encrypted Messengers',
@@ -127,6 +142,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'vpn',
+    section: 'privacy',
     slug: 'free-vpn',
     name: '무료 VPN·익명망',
     nameEn: 'Free VPN & Anonymity',
@@ -142,6 +158,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'password',
+    section: 'privacy',
     slug: 'password-manager',
     name: '비밀번호 관리자',
     nameEn: 'Password Managers',
@@ -156,6 +173,7 @@ OpenAtlas.defineCategories([
   },
   {
     id: 'browser',
+    section: 'privacy',
     slug: 'privacy-browser',
     name: '프라이버시 브라우저·검색',
     nameEn: 'Private Browsers & Search',
