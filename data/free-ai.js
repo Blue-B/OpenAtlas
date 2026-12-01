@@ -1,4 +1,4 @@
-/* free-ai — 무료 AI (checked 2026-11). 한도는 자주 바뀌므로 공식 페이지를 다시 확인하세요. */
+/* free-ai: 무료 AI (checked 2026-11). 한도는 자주 바뀌므로 공식 페이지를 다시 확인하세요. */
 OpenAtlas.add('free-ai', [
   {
     id: 'google-ai-studio-gemini-api', name: 'Google AI Studio / Gemini API', url: 'https://aistudio.google.com/', group: 'api',
@@ -357,7 +357,7 @@ OpenAtlas.add('free-ai', [
     specs: [{ label: '일회성 크레딧', value: '$5 (신규)' }, { label: '메시지', value: '하루 7개' }, { label: '포함', value: 'Vercel 배포, GitHub 동기화' }, { label: '유료 Plus', value: '$30 월 크레딧 + 일일 $2' }],
     requirements: { card: false, phone: null, account: true }, platforms: ['Web', 'iOS'], openSource: false,
     pros: ['프롬프트에서 배포까지 한 번에 연결'],
-    catch: ['무료는 일 7메시지라 반복 수정에 금방 소진됨', 'Business 플랜부터 학습 제외가 기본이라 무료 입력의 학습 사용 여부는 약관 확인 필요'],
+    catch: ['무료는 일 7메시지라 반복 수정에 금방 소진됨', '요금 페이지는 Business 플랜부터 학습 제외가 기본이라고 적고 있어 무료 플랜은 기본값이 아님'],
     checked: '2026-11'
   },
   {
@@ -390,7 +390,7 @@ OpenAtlas.add('free-ai', [
     specs: [{ label: '무료 크레딧', value: '주 30 (Google/Apple 가입)' }, { label: '초기화', value: '토요일 00:00 UTC' }, { label: '공개 범위', value: '무료 이미지는 공개' }, { label: '강점', value: '이미지 내 텍스트' }],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'iOS'], openSource: false,
     pros: ['텍스트 렌더링 품질이 높음'],
-    catch: ['이메일 가입 계정은 무료 크레딧이 지급되지 않음(공식 문서)', '무료 생성물은 공개 갤러리에 노출됨', '상업적 이용은 유료 플랜 조건 확인 필요'],
+    catch: ['이메일 가입 계정은 무료 크레딧이 지급되지 않음(공식 문서)', '무료 생성물은 공개 갤러리에 노출됨', '상업적 이용은 유료 플랜에서 허용 범위가 달라짐'],
     links: [{ label: '개인 플랜 문서', url: 'https://docs.ideogram.ai/plans-and-pricing/personal-plans' }],
     checked: '2026-11'
   },
