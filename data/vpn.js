@@ -328,7 +328,7 @@ OpenAtlas.add('vpn', [
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Android', 'iOS'], openSource: true,
     pros: ['차단 지역에서는 무료 무제한이고 코드가 공개되어 있습니다.', '모든 주요 플랫폼 앱이 있습니다.'],
     catch: ['한국에서는 일 한도가 있어 일상용으로는 부족합니다.', '서버 선택은 Pro에서만 됩니다.'],
-    links: [{ label: '무료 한도 안내', url: 'https://support.lantern.io/en/support/solutions/articles/156000385078-free-tier-data-cap' }],
+    links: [{ label: '무료 한도 안내', url: 'https://lantern.io/pricing' }],
     featured: false, checked: '2026-11'
   },
 

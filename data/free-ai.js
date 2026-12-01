@@ -391,7 +391,7 @@ OpenAtlas.add('free-ai', [
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'iOS'], openSource: false,
     pros: ['텍스트 렌더링 품질이 높음'],
     catch: ['이메일 가입 계정은 무료 크레딧이 지급되지 않음(공식 문서)', '무료 생성물은 공개 갤러리에 노출됨', '상업적 이용은 유료 플랜에서 허용 범위가 달라짐'],
-    links: [{ label: '개인 플랜 문서', url: 'https://docs.ideogram.ai/plans-and-pricing/personal-plans' }],
+    links: [{ label: '개인 플랜 문서', url: 'https://docs.ideogram.ai/plans-and-billing/available-plans' }],
     checked: '2026-11'
   },
   {

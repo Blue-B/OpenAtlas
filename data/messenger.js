@@ -430,7 +430,7 @@ OpenAtlas.add('messenger', [
     checked: '2026-11'
   },
   {
-    id: 'fluffychat', name: 'FluffyChat', url: 'https://fluffy.chat/', group: 'federated',
+    id: 'fluffychat', name: 'FluffyChat', url: 'https://fluffychat.im/', group: 'federated',
     summary: '모바일 친화적인 Matrix 클라이언트, 가벼운 UI',
     description: 'Matrix 프로토콜을 쓰는 오픈소스 클라이언트로 Flutter로 만들어 모바일과 데스크톱, 웹에서 동작합니다. 메신저에 가까운 단순한 화면이 특징이며 어떤 Matrix 홈서버에도 로그인할 수 있습니다.',
     pricing: 'open-source', tags: ['E2EE', '연합', 'Matrix', '오픈소스', '모바일'],

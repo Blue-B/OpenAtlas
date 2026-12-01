@@ -9,7 +9,7 @@
  * Results: 2xx/3xx ok. 401/403/429 are reported as "blocked (likely bot protection)"
  * and are not failures. 404/410/5xx/other HTTP errors, DNS errors, TLS errors and
  * timeouts are failures and make the exit code 1.
- * HEAD is tried first; GET is used when HEAD returns 400/403/405/501 or fails.
+ * HEAD is tried first; GET is used when HEAD returns any 4xx/5xx or fails.
  */
 'use strict';
 const fs = require('fs');
@@ -28,7 +28,6 @@ const atlas = ctx.OpenAtlas;
 const TIMEOUT_MS = 15000;
 const CONCURRENCY = 8;
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const HEAD_FALLBACK = new Set([400, 403, 405, 501]);
 const BLOCKED = new Set([401, 403, 429]);
 
 const only = process.argv.slice(2);
@@ -76,7 +75,7 @@ function errCode(e) {
 async function check(url) {
   try {
     const status = await request('HEAD', url);
-    if (!HEAD_FALLBACK.has(status)) return status;
+    if (status < 400) return status; // any HEAD error is re-checked with GET (some sites 404 on HEAD only)
   } catch { /* fall back to GET */ }
   try {
     return await request('GET', url);
