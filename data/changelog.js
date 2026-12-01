@@ -17,5 +17,6 @@ OpenAtlas.changelog = [
   { date: '2026-04-15', category: 'free-ai', item: 'qwen-code', text: 'Qwen Code의 무료 로그인 방식이 끝났어요. 이제 API 키나 로컬 모델을 직접 연결해야 해요.' },
   { date: '2026-04-09', category: 'free-ai', item: null, text: '네이버 CLOVA X 챗 서비스가 끝났어요. HyperCLOVA X는 검색과 쇼핑 안으로 들어갔어요.' },
   { date: '2026-04', category: 'messenger', item: 'session', text: 'Session이 자금난으로 개발을 줄였다가 후원으로 일부 회복했어요.' },
-  { date: '2026-01', category: 'free-ai', item: null, text: 'Phind가 서비스를 종료했어요. 목록에서 뺐어요.' }
+  { date: '2026-01', category: 'free-ai', item: null, text: 'Phind가 서비스를 종료했어요. 목록에서 뺐어요.' },
+  { date: '2025-10', category: 'domain', item: 'dns4eu', text: 'DNS0.eu가 문을 닫으면서 사용자를 DNS4EU로 안내했어요.' }
 ];
