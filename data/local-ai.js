@@ -309,16 +309,15 @@ OpenAtlas.add('local-ai', [
     checked: '2026-11'
   },
   {
-    id: 'flux1', name: 'FLUX.1 [schnell] / [dev]', url: 'https://bfl.ai/', group: 'media',
-    summary: 'ComfyUI·Forge에서 쓰는 대표적 오픈 웨이트 이미지 모델',
-    description: 'Black Forest Labs의 오픈 웨이트 이미지 모델로 schnell은 Apache-2.0, dev는 비상업 라이선스입니다. 양자화(GGUF·FP8) 버전으로 12GB 이하 VRAM에서도 돌릴 수 있습니다. BFL은 후속 세대도 내놓고 있어 최신 라인업은 공식 사이트에서 확인하세요.',
-    pricing: 'open-source', tags: ['이미지 생성', '모델', 'ComfyUI', '양자화'],
-    specs: [{ label: '크기', value: '12B' }, { label: '라이선스', value: 'schnell Apache-2.0 · dev 비상업' }, { label: '실행', value: 'ComfyUI · Forge' }],
+    id: 'flux2', name: 'FLUX.2 [klein] / [dev]', url: 'https://bfl.ai/', group: 'media',
+    summary: 'ComfyUI·Forge에서 쓰는 대표적 오픈 웨이트 이미지 생성·편집 모델',
+    description: 'Black Forest Labs의 FLUX.2 세대 오픈 웨이트 모델로, 2025년 11월 32B 규모의 dev, 2026년 1월 경량 klein(4B·9B)이 공개되었습니다. klein 4B는 Apache-2.0이고 dev와 klein 9B는 비상업 라이선스입니다. 이미지 생성과 참조 이미지 편집을 한 모델에서 지원하며, 이전 세대인 FLUX.1(schnell은 Apache-2.0, dev는 비상업)도 여전히 널리 쓰입니다.',
+    pricing: 'open-source', tags: ['이미지 생성', '이미지 편집', '모델', 'ComfyUI'],
+    specs: [{ label: '크기', value: 'klein 4B · 9B / dev 32B' }, { label: '라이선스', value: 'klein 4B Apache-2.0 · dev·klein 9B 비상업' }, { label: 'klein 4B VRAM', value: '약 8 GB 이상 (공식 안내)' }, { label: '실행', value: 'ComfyUI · Forge 등' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'Linux'], openSource: false,
-    pros: ['프롬프트 이해와 텍스트 렌더링이 뛰어남', 'schnell은 4스텝 안팎으로 빠름'], catch: ['dev는 상업적 사용이 제한되어 라이선스 확인 필수', '원본은 VRAM이 크게 필요해 양자화 버전 권장'],
-    checked: '2026-11'
+    pros: ['klein 4B는 Apache-2.0이고 일반 소비자 GPU에서 빠르게 동작', '텍스트-이미지 생성과 다중 참조 편집을 한 모델에서 지원'], catch: ['dev와 klein 9B는 상업적 사용이 제한되어 라이선스 확인 필수', 'dev(32B)는 VRAM 요구가 커서 양자화 버전을 쓰는 것이 일반적임'],
+    checked: '2026-12'
   },
-  {
     id: 'whisper-cpp', name: 'whisper.cpp / faster-whisper', url: 'https://github.com/ggml-org/whisper.cpp', group: 'media',
     summary: 'OpenAI Whisper를 로컬에서 빠르게 돌리는 두 가지 대표 구현',
     description: 'whisper.cpp는 C/C++로 CPU·Metal·CUDA에서 가볍게 동작하는 구현이고, faster-whisper는 CTranslate2 기반으로 NVIDIA GPU에서 빠르게 동작하는 Python 구현입니다. 한국어 음성 인식과 자막 생성 등을 오프라인으로 처리할 수 있습니다.',

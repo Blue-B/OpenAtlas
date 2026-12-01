@@ -106,7 +106,7 @@ kbd { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var
 /* ---------- Home: hero ---------- */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero-bg { position: absolute; inset: 0; pointer-events: none; color: var(--ink); }
-.hero-bg svg { position: absolute; right: -4%; top: -10%; width: min(780px, 120%); height: 120%; opacity: .55; }
+.hero-bg svg { position: absolute; right: -6%; top: -10%; width: min(780px, 120%); height: 120%; opacity: .4; -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 55%); mask-image: linear-gradient(90deg, transparent 8%, #000 55%); }
 .hero-bg::before { content: ""; position: absolute; inset: 0;
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 56px 56px; background-position: -1px -1px;
@@ -130,7 +130,7 @@ kbd { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var
 @media (min-width: 640px) { .map { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .map { grid-template-columns: repeat(3, 1fr); } }
 .region { position: relative; display: flex; flex-direction: column; min-height: 248px; padding: 22px 22px 20px; background: var(--paper); text-decoration: none; overflow: hidden; isolation: isolate; }
-.region-bg { position: absolute; right: -30px; bottom: -40px; width: 78%; aspect-ratio: 1; color: var(--cat); opacity: .34; z-index: -1; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+.region-bg { position: absolute; right: -60px; bottom: -70px; width: 70%; aspect-ratio: 1; color: var(--cat); opacity: .26; z-index: -1; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 .region-bg path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .region:hover .region-bg, .region:focus-visible .region-bg { transform: scale(1.08) rotate(3deg); opacity: .6; }
 .region:hover { background: #F8F9FB; }
@@ -143,7 +143,7 @@ kbd { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var
 .region-count { margin-top: auto; padding-top: 22px; display: flex; align-items: baseline; gap: 6px; }
 .region-count b { font-family: var(--font-disp); font-stretch: 125%; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .region-count span { font-size: 14px; color: var(--ink-2); }
-.region-groups { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; display: flex; flex-wrap: wrap; gap: 0 14px; max-width: 26em; }
+.region-groups { margin-top: 12px; min-height: 3.1em; align-content: flex-start; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; display: flex; flex-wrap: wrap; gap: 0 14px; max-width: 26em; }
 .region-groups li { position: relative; }
 .region-groups li + li::before { content: ""; position: absolute; left: -8px; top: .62em; width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
 
@@ -203,7 +203,7 @@ kbd { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var
 .f-count b { font-family: var(--font-disp); font-stretch: 125%; font-weight: 800; font-size: 17px; color: var(--ink); margin-right: 2px; }
 @media (max-width: 719px) { .f-count { margin-left: 0; flex: 1 0 100%; min-height: 24px; } .f-sort { flex: 1 0 auto; } .f-sort select { flex: 1; } }
 
-.items { padding: 8px 0 80px; }
+.items { padding-top: 8px; padding-bottom: 80px; }
 .item { border-bottom: 1px solid var(--line); position: relative; scroll-margin-top: calc(var(--hdr) + 90px); }
 .item-row { position: relative; display: grid; grid-template-columns: 1fr; gap: 12px; padding: 20px 10px 20px 14px; }
 .item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cat); opacity: 0; transition: opacity .15s; }
@@ -237,7 +237,7 @@ kbd { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var
 @media (min-width: 720px) {
   .item-row { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) 150px; gap: 28px; align-items: start; padding: 22px 14px 22px 18px; }
   .specs-mini { grid-template-columns: 1fr; gap: 6px; }
-  .specs-mini div { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: baseline; }
+  .specs-mini div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: baseline; }
   .specs-mini dt { font-size: 12.5px; }
   .badges { justify-content: flex-end; }
   .item-toggle .chev { display: inline-flex; }
