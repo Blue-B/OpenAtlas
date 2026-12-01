@@ -33,7 +33,7 @@ OpenAtlas.add('vps', [
     ],
     requirements: { card: true, phone: true, account: true }, platforms: ['Linux', 'Web', 'CLI'], openSource: false,
     pros: ['정상적인 VM이라 root 권한과 원하는 OS를 마음대로 쓸 수 있습니다.', '유휴 회수 정책이 없어 24시간 켜 둘 수 있습니다.'],
-    catch: ['메모리가 1 GB 미만 수준(약 1 GB 공유 코어)이라 무거운 작업은 어렵습니다.', '무료는 미국 3개 리전뿐이라 한국에서는 지연이 큽니다.', '외부 네트워크 송신 등은 한도를 넘으면 과금되므로 청구 알림을 설정해야 합니다.'],
+    catch: ['RAM 1 GB에 공유 vCPU라 무거운 작업은 어렵습니다.', '무료는 미국 3개 리전뿐이라 한국에서는 지연이 큽니다.', '외부 네트워크 송신 등은 한도를 넘으면 과금되므로 청구 알림을 설정해야 합니다.'],
     setup: [
       { text: '결제 계정을 만들고 프로젝트를 생성합니다.' },
       { text: 'us-west1/us-central1/us-east1 중 한 곳에 e2-micro와 표준 디스크 30 GB 이하로 VM을 만듭니다.' },
