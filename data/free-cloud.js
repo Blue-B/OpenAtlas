@@ -252,15 +252,19 @@ OpenAtlas.add("free-cloud", [
       },
       {
         "label": "스토리지",
-        "value": "1 GB / 프로젝트 (합계 20 GB)"
+        "value": "1 GB / 프로젝트"
       },
       {
         "label": "컴퓨트",
         "value": "100 CU-hours / 월·프로젝트"
       },
       {
-        "label": "전송량",
-        "value": "5 GB / 월"
+        "label": "최대 크기",
+        "value": "2 CU (8 GB RAM)"
+      },
+      {
+        "label": "오브젝트 스토리지",
+        "value": "5 GB"
       }
     ],
     "requirements": {
@@ -280,7 +284,8 @@ OpenAtlas.add("free-cloud", [
     ],
     "catch": [
       "유휴 후 첫 연결에 콜드 스타트 지연이 있음",
-      "1 GB 초과 시 쓰기가 실패하며 과금되지는 않음"
+      "프로젝트당 스토리지 1 GB와 월 100 CU-hours를 넘기면 유료 플랜이 필요함",
+      "Databricks의 Lakebase 제품군으로 편입되어 요금제 구성이 계속 바뀌는 중"
     ],
     "links": [
       {
@@ -288,7 +293,7 @@ OpenAtlas.add("free-cloud", [
         "url": "https://neon.com/faqs/free-plan-limits-and-quotas"
       }
     ],
-    "checked": "2026-11"
+    "checked": "2026-12"
   },
   {
     "id": "mongodb-atlas-free",
@@ -377,6 +382,10 @@ OpenAtlas.add("free-cloud", [
       {
         "label": "쓴 행",
         "value": "1,000만 / 월"
+      },
+      {
+        "label": "동기화",
+        "value": "3 GB / 월"
       }
     ],
     "requirements": {
@@ -395,8 +404,8 @@ OpenAtlas.add("free-cloud", [
       "다수의 DB를 만들어도 한도 안에서 무료"
     ],
     "catch": [
-      "한도를 넘기면 과금 대신 DB가 차단되고 업그레이드해야 풀림",
-      "2026년 Supabase 합류 소식이 있어 요금제가 바뀔 수 있음"
+      "무료 한도를 넘기면 자동 과금되지 않고, 유료 플랜으로 올려야 함",
+      "2026년 10월 Supabase가 Turso 인수를 발표했고(공식 블로그) 무료 플랜은 요금 페이지에 그대로 있음. 인수 후 요금 변경 여부는 아직 공개되지 않음"
     ],
     "setup": [
       {
@@ -408,7 +417,7 @@ OpenAtlas.add("free-cloud", [
         "code": "turso db create my-db"
       }
     ],
-    "checked": "2026-11"
+    "checked": "2026-12"
   },
   {
     "id": "upstash-redis",
@@ -689,7 +698,15 @@ OpenAtlas.add("free-cloud", [
       },
       {
         "label": "전송 한도",
-        "value": "제한 있음 (IP 기준)"
+        "value": "\"Limited\", 수치 비공개"
+      },
+      {
+        "label": "파일 버전",
+        "value": "100개"
+      },
+      {
+        "label": "화상 통화",
+        "value": "최대 1시간, 100명"
       }
     ],
     "requirements": {
@@ -711,10 +728,10 @@ OpenAtlas.add("free-cloud", [
       "크로스 플랫폼 동기화 앱 제공"
     ],
     "catch": [
-      "무료 계정은 다운로드 전송량 한도가 있어 대용량 반복 다운로드에 불리",
-      "전송 한도의 정확한 수치는 공식 페이지에서 확인되지 않음"
+      "요금 페이지는 무료 계정의 전송량을 \"Limited\"로만 표기하고 구체적 수치를 공개하지 않음. 대용량 반복 다운로드는 제한될 수 있음",
+      "휴지통은 7~30일 사이로 자동 비워짐"
     ],
-    "checked": "2026-11"
+    "checked": "2026-12"
   },
   {
     "id": "koofr",
@@ -833,15 +850,15 @@ OpenAtlas.add("free-cloud", [
     "specs": [
       {
         "label": "무료 용량",
-        "value": "10 GB"
+        "value": "10 GB (가입 시 1회)"
       },
       {
         "label": "E2EE",
         "value": "예 (제로 지식)"
       },
       {
-        "label": "단일 전송",
-        "value": "2 GB까지 (보도 기준)"
+        "label": "유료 대역폭",
+        "value": "무제한"
       }
     ],
     "requirements": {
@@ -863,10 +880,11 @@ OpenAtlas.add("free-cloud", [
       "동기화 앱과 CLI 지원"
     ],
     "catch": [
-      "무료 10 GB는 가입 시 한 번만 지급되며, VPN·프록시 등 익명화망으로 가입하면 지급되지 않을 수 있음(공식 블로그 안내)", "장기 미사용 무료 계정의 삭제 정책은 공식 약관에서 확인하지 못함",
+      "무료 계정은 3개월간 로그인하지 않으면 데이터가 삭제됨(공식 문서). 삭제 전 안내 메일이 오지만 석 달에 한 번은 로그인해야 함",
+      "무료 10 GB는 가입 시 한 번만 지급됨. VPN·프록시로 가입하면 계정은 만들어져도 무료 용량이 지급되지 않음(공식 블로그)",
       "요금 정책이 자주 바뀌는 신생 서비스"
     ],
-    "checked": "2026-11"
+    "checked": "2026-12"
   },
   {
     "id": "vercel-hobby",
@@ -931,8 +949,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Netlify Free",
     "url": "https://www.netlify.com/pricing/",
     "group": "hosting",
-    "summary": "월 300 크레딧 기반 무료 호스팅, 폼 제출 무제한",
-    "description": "정적 사이트와 함수를 Git 연동으로 배포합니다. 2025년 이후 크레딧 방식으로 바뀌어 대역폭·배포·요청이 크레딧을 소모합니다.",
+    "summary": "월 300 크레딧 기반 무료 호스팅, 배포 프리뷰 무제한",
+    "description": "정적 사이트와 함수를 Git 연동으로 배포합니다. 현재는 배포·컴퓨트·대역폭·요청을 하나의 크레딧 풀로 합산하는 방식이며, 무료 플랜은 월 300 크레딧까지 쓸 수 있습니다.",
     "pricing": "freemium",
     "tags": [
       "정적 사이트",
@@ -942,19 +960,19 @@ OpenAtlas.add("free-cloud", [
     "specs": [
       {
         "label": "크레딧",
-        "value": "300 / 월"
-      },
-      {
-        "label": "대역폭",
-        "value": "20 크레딧 / GB"
-      },
-      {
-        "label": "프로덕션 배포",
-        "value": "15 크레딧 / 회"
+        "value": "300 / 월 (한도)"
       },
       {
         "label": "동시 빌드",
         "value": "1개"
+      },
+      {
+        "label": "배포 프리뷰",
+        "value": "무제한"
+      },
+      {
+        "label": "커스텀 도메인",
+        "value": "지원"
       }
     ],
     "requirements": {
@@ -968,14 +986,14 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "프리뷰·브랜치 배포는 크레딧을 쓰지 않음",
-      "폼 제출이 무제한 무료"
+      "하나의 크레딧 풀이라 지표를 따로 볼 필요가 없음",
+      "배포 프리뷰가 무제한이며 글로벌 CDN 포함"
     ],
     "catch": [
-      "크레딧 소진 시 서비스가 멈추므로 트래픽이 큰 사이트엔 부족",
-      "크레딧 환산 비율이 자주 개편됨"
+      "월 300 크레딧이 한도라 트래픽이 큰 사이트엔 부족할 수 있음",
+      "크레딧 환산 비율과 플랜 구성이 자주 개편되어 신청 전 요금 페이지와 대조해야 함"
     ],
-    "checked": "2026-11"
+    "checked": "2026-12"
   },
   {
     "id": "github-pages",
@@ -1689,5 +1707,969 @@ OpenAtlas.add("free-cloud", [
       }
     ],
     "checked": "2026-11"
+  },
+  {
+    "id": "pcloud",
+    "name": "pCloud",
+    "url": "https://www.pcloud.com/",
+    "group": "storage",
+    "summary": "스위스 기반, 가입 후 미션으로 최대 10 GB까지 늘리는 드라이브",
+    "description": "스위스 기반 클라우드 스토리지로 유럽·미국 데이터센터 중 저장 위치를 고를 수 있습니다. 무료 Basic 플랜은 가입 시 2 GB를 주고, 튜토리얼 완료와 친구 초대 등으로 최대 10 GB까지 늘릴 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "클라우드 드라이브",
+      "스위스",
+      "동기화"
+    ],
+    "specs": [
+      {
+        "label": "무료 용량",
+        "value": "최대 10 GB (가입 시 2 GB)"
+      },
+      {
+        "label": "공유 링크 트래픽",
+        "value": "50 GB / 월"
+      },
+      {
+        "label": "저장 위치",
+        "value": "유럽 또는 미국"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "Windows",
+      "macOS",
+      "Linux",
+      "iOS",
+      "Android"
+    ],
+    "openSource": false,
+    "pros": [
+      "데스크톱 가상 드라이브와 모바일 자동 백업 지원",
+      "데이터센터 위치(EU/US)를 선택 가능"
+    ],
+    "catch": [
+      "무료 계정은 12개월간 활동이 없으면 계정과 파일이 삭제됨(공식 안내). 로그인만 해도 타이머가 초기화됨",
+      "종단간 암호화(Crypto)는 유료 부가 기능이며 무료 플랜의 10 GB는 미션을 완료해야 채워짐"
+    ],
+    "links": [
+      {
+        "label": "플랜 상세",
+        "url": "https://help.pcloud.com/article/plan-details"
+      },
+      {
+        "label": "비활성 계정 정책",
+        "url": "https://help.pcloud.com/article/account-inactivity"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "onedrive",
+    "name": "Microsoft OneDrive",
+    "url": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
+    "group": "storage",
+    "summary": "Windows에 기본 통합된 5 GB 무료 클라우드",
+    "description": "Microsoft 계정만 있으면 5 GB를 무료로 쓰는 클라우드 스토리지입니다. Windows 폴더 백업과 모바일 사진 업로드가 기본 통합되어 있고 Office 웹앱으로 문서를 바로 편집할 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "클라우드 드라이브",
+      "Microsoft",
+      "동기화"
+    ],
+    "specs": [
+      {
+        "label": "무료 용량",
+        "value": "5 GB"
+      },
+      {
+        "label": "공유 범위",
+        "value": "OneDrive·Outlook.com 첨부 합산"
+      },
+      {
+        "label": "Outlook 메일",
+        "value": "15 GB (별도)"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "Windows",
+      "macOS",
+      "iOS",
+      "Android"
+    ],
+    "openSource": false,
+    "pros": [
+      "Windows·Office와 바로 연동",
+      "Office 웹앱으로 문서 무료 편집"
+    ],
+    "catch": [
+      "5 GB는 파일, 사진, Outlook.com 첨부가 함께 쓰는 용량임",
+      "종단간 암호화가 아니므로 민감한 파일에는 부적합함"
+    ],
+    "links": [
+      {
+        "label": "Microsoft 저장소 FAQ",
+        "url": "https://support.microsoft.com/en-us/office/microsoft-storage-faqs-8fca6272-3427-4cce-a437-2c5ed84550a9"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "prisma-postgres",
+    "name": "Prisma Postgres",
+    "url": "https://www.prisma.io/pricing",
+    "group": "database",
+    "summary": "카드 없이 DB 50개, 월 20만 작업까지 주는 서버리스 Postgres",
+    "description": "Prisma가 운영하는 서버리스 Postgres입니다. 무료 플랜은 요금이 0원으로 고정(Spend limit $0)되어 초과 과금이 생기지 않고, 연결 풀링과 Prisma Studio가 모든 플랜에 포함됩니다.",
+    "pricing": "freemium",
+    "tags": [
+      "Postgres",
+      "서버리스",
+      "Prisma"
+    ],
+    "specs": [
+      {
+        "label": "작업(Operations)",
+        "value": "20만 / 월"
+      },
+      {
+        "label": "스토리지",
+        "value": "2 GB"
+      },
+      {
+        "label": "데이터베이스",
+        "value": "50개"
+      },
+      {
+        "label": "백업",
+        "value": "무료 플랜 미제공"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "무료 플랜은 요금이 $0로 고정되어 과금 사고가 없음",
+      "연결 풀링과 Prisma ORM 연동이 기본"
+    ],
+    "catch": [
+      "무료 플랜은 백업이 없음",
+      "월 20만 작업과 2 GB를 넘기면 유료 플랜이 필요함"
+    ],
+    "links": [
+      {
+        "label": "요금제",
+        "url": "https://www.prisma.io/pricing"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "redis-cloud-free",
+    "name": "Redis Cloud Free",
+    "url": "https://redis.io/pricing/",
+    "group": "database",
+    "summary": "30 MB 단일 DB를 주는 공식 관리형 Redis",
+    "description": "Redis 공식 클라우드의 무료 플랜입니다. 공유 인프라의 30 MB 단일 데이터베이스를 상시 무료로 제공하며 AWS·Azure·GCP 리전에서 고를 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "Redis",
+      "캐시",
+      "KV"
+    ],
+    "specs": [
+      {
+        "label": "용량",
+        "value": "30 MB"
+      },
+      {
+        "label": "데이터베이스",
+        "value": "1개 (공유 배포)"
+      },
+      {
+        "label": "SLA",
+        "value": "Best effort"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "공식 Redis라 호환성 걱정이 없음",
+      "캐시·세션 저장용 학습에 충분함"
+    ],
+    "catch": [
+      "30 MB와 단일 DB라 실서비스 캐시로는 작음",
+      "지원은 커뮤니티뿐이고 SLA는 best effort임"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "pinecone-starter",
+    "name": "Pinecone Starter",
+    "url": "https://www.pinecone.io/pricing/",
+    "group": "database",
+    "summary": "벡터 DB 2 GB를 무료로 쓰는 Starter 플랜",
+    "description": "관리형 벡터 데이터베이스 Pinecone의 무료 플랜입니다. 벡터·문서 인덱스, 통합 임베딩과 리랭킹, Assistant까지 쓸 수 있어 RAG 프로토타입에 맞습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "벡터 DB",
+      "RAG",
+      "AI"
+    ],
+    "specs": [
+      {
+        "label": "스토리지",
+        "value": "최대 2 GB"
+      },
+      {
+        "label": "인덱스",
+        "value": "최대 5개"
+      },
+      {
+        "label": "리전",
+        "value": "AWS us-east-1만"
+      },
+      {
+        "label": "인덱스당 네임스페이스",
+        "value": "100개"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "통합 임베딩으로 임베딩 모델을 따로 호스팅할 필요가 없음",
+      "12월 31일까지 임베딩 토큰이 2배(프로모션)"
+    ],
+    "catch": [
+      "Starter는 us-east-1 한 곳만 지원하고 프로젝트는 1개임",
+      "저장·읽기·쓰기 한도를 넘기면 Builder($20/월) 이상으로 올려야 함"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "qdrant-cloud-free",
+    "name": "Qdrant Cloud Free",
+    "url": "https://qdrant.tech/pricing/",
+    "group": "database",
+    "summary": "카드 없는 1 GB RAM 벡터 DB 클러스터, 오픈소스",
+    "description": "오픈소스 벡터 검색 엔진 Qdrant의 관리형 무료 클러스터입니다. 단일 노드 1개를 상시 무료로 주며 선택된 모델은 클라우드 추론도 무료입니다.",
+    "pricing": "freemium",
+    "tags": [
+      "벡터 DB",
+      "RAG",
+      "오픈소스"
+    ],
+    "specs": [
+      {
+        "label": "CPU",
+        "value": "0.5 vCPU"
+      },
+      {
+        "label": "RAM",
+        "value": "1 GB"
+      },
+      {
+        "label": "디스크",
+        "value": "4 GB"
+      },
+      {
+        "label": "노드",
+        "value": "단일 노드"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "Docker",
+      "CLI"
+    ],
+    "openSource": true,
+    "license": "Apache-2.0",
+    "pros": [
+      "같은 엔진을 로컬·Docker로 그대로 쓸 수 있음",
+      "선택된 모델의 클라우드 추론이 무료"
+    ],
+    "catch": [
+      "유휴 무료 클러스터는 1주 뒤 자동 중지되고 4주간 재활성화하지 않으면 삭제됨(공식 문서)",
+      "단일 노드라 고가용성과 백업이 없음"
+    ],
+    "links": [
+      {
+        "label": "클러스터 생성 문서",
+        "url": "https://qdrant.tech/documentation/cloud/create-cluster/"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "neo4j-auradb-free",
+    "name": "Neo4j AuraDB Free",
+    "url": "https://neo4j.com/pricing/",
+    "group": "database",
+    "summary": "노드 20만 개까지 무료로 쓰는 관리형 그래프 DB",
+    "description": "Neo4j의 관리형 그래프 데이터베이스 무료 인스턴스입니다. 카드 없이 시작해 Cypher 쿼리와 시각화 도구를 쓸 수 있어 그래프 모델링 학습과 소규모 지식 그래프에 맞습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "그래프 DB",
+      "Cypher",
+      "지식 그래프"
+    ],
+    "specs": [
+      {
+        "label": "노드",
+        "value": "최대 20만 개"
+      },
+      {
+        "label": "관계",
+        "value": "최대 40만 개"
+      },
+      {
+        "label": "스토리지",
+        "value": "1 GB"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "카드 없이 그래프 도구 전체를 체험할 수 있음",
+      "지식 그래프·GraphRAG 실습에 적합"
+    ],
+    "catch": [
+      "72시간 활동이 없으면 자동 일시정지되며, 일시정지가 90일을 넘으면 삭제됨(공식 블로그)",
+      "노드·관계 한도를 넘으면 쓰기가 막혀 유료 플랜이 필요함"
+    ],
+    "links": [
+      {
+        "label": "한도 문서",
+        "url": "https://neo4j.com/docs/aura/quotas-and-limits/"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "surge",
+    "name": "Surge",
+    "url": "https://surge.sh/pricing",
+    "group": "hosting",
+    "summary": "명령 한 줄로 배포, 커스텀 도메인·HTTPS까지 무료인 정적 호스팅",
+    "description": "npm으로 설치한 CLI 하나로 폴더를 곧바로 배포하는 정적 호스팅입니다. 무료 플랜도 프로젝트 수와 커스텀 도메인에 제한이 없고 인증서도 자동 발급됩니다.",
+    "pricing": "freemium",
+    "tags": [
+      "정적 호스팅",
+      "CLI",
+      "커스텀 도메인"
+    ],
+    "specs": [
+      {
+        "label": "프로젝트·도메인",
+        "value": "무제한"
+      },
+      {
+        "label": "프로젝트 크기",
+        "value": "450 MB, 10,100 파일"
+      },
+      {
+        "label": "배포 횟수",
+        "value": "도메인당 15분 30회, 일 200회"
+      },
+      {
+        "label": "리비전",
+        "value": "최근 100개 롤백"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "CLI",
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "설치 후 `surge`만 치면 바로 배포됨",
+      "커스텀 도메인과 인증서가 무료이며 체험 기간도 없음"
+    ],
+    "catch": [
+      "비밀번호 보호와 리디렉션·리라이트는 Pro($30/월) 기능임",
+      "이메일 인증 전 신규 계정은 배포 한도가 절반임"
+    ],
+    "setup": [
+      {
+        "text": "CLI 설치",
+        "code": "npm install --global surge"
+      },
+      {
+        "text": "빌드 폴더 배포",
+        "code": "surge ./dist"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "deno-deploy",
+    "name": "Deno Deploy",
+    "url": "https://deno.com/pricing",
+    "group": "hosting",
+    "summary": "월 100만 요청 무료 엣지 JS 호스팅, 2027년 4월 종료 예정",
+    "description": "V8 아이솔레이트에서 JavaScript·TypeScript 앱과 정적 사이트를 실행하는 엣지 호스팅입니다. 2026년 2월 정식 출시됐지만 Deno가 Cloudflare에 합류하면서 서비스 종료가 예고되었습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "엣지",
+      "TypeScript",
+      "서버리스"
+    ],
+    "specs": [
+      {
+        "label": "요청",
+        "value": "100만 / 월"
+      },
+      {
+        "label": "Egress",
+        "value": "20 GiB / 월"
+      },
+      {
+        "label": "Active CPU",
+        "value": "10시간 / 월"
+      },
+      {
+        "label": "커스텀 도메인",
+        "value": "5개"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "Next·Astro·SvelteKit 등 주요 프레임워크 지원",
+      "GitHub 연동과 PR별 프리뷰 도메인"
+    ],
+    "catch": [
+      "공식 사이트 배너에 \"Deno Deploy will be sunset in April 2027\"이 게시되어 있어 새로 시작하기에는 부적합함",
+      "종료 전까지 기존 앱은 계속 동작한다고 공지됨. 신규 프로젝트는 Cloudflare Workers 등 대안을 권장"
+    ],
+    "links": [
+      {
+        "label": "사용량·한도 문서",
+        "url": "https://docs.deno.com/deploy/usage/"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "nhost",
+    "name": "Nhost",
+    "url": "https://nhost.io/pricing",
+    "group": "baas",
+    "summary": "Postgres+GraphQL+인증을 묶은 오픈소스 BaaS, 사용자 무제한",
+    "description": "Postgres, Hasura GraphQL, 인증, 스토리지, 함수를 한 번에 제공하는 오픈소스 백엔드입니다. Starter 플랜은 월 0원으로 사용자 수 제한이 없습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "Postgres",
+      "GraphQL",
+      "인증"
+    ],
+    "specs": [
+      {
+        "label": "프로젝트",
+        "value": "1개"
+      },
+      {
+        "label": "DB",
+        "value": "1 GB"
+      },
+      {
+        "label": "스토리지",
+        "value": "1 GB"
+      },
+      {
+        "label": "Egress",
+        "value": "5 GB"
+      },
+      {
+        "label": "사용자",
+        "value": "무제한"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI",
+      "Docker"
+    ],
+    "openSource": true,
+    "license": "MIT",
+    "pros": [
+      "사용자 수 제한이 없고 OAuth 제공자를 쓸 수 있음",
+      "셀프호스팅으로 옮길 수 있는 오픈소스"
+    ],
+    "catch": [
+      "무료 프로젝트는 1주일 동안 활동이 없으면 일시정지됨",
+      "무료 플랜은 프로젝트 1개뿐이며 백업과 PITR은 유료임"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "kinde",
+    "name": "Kinde",
+    "url": "https://kinde.com/pricing/",
+    "group": "baas",
+    "summary": "MAU 10,500명까지 무료인 인증·결제 연동 플랫폼",
+    "description": "인증, 조직(B2B) 관리, 권한과 구독 결제를 함께 제공하는 서비스입니다. 무료 플랜에서도 MFA와 소셜 로그인, 커스텀 도메인을 쓸 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "인증",
+      "B2B",
+      "MFA"
+    ],
+    "specs": [
+      {
+        "label": "MAU",
+        "value": "10,500명"
+      },
+      {
+        "label": "환경",
+        "value": "2개 (운영·개발)"
+      },
+      {
+        "label": "커스텀 역할",
+        "value": "5개"
+      },
+      {
+        "label": "웹훅",
+        "value": "1개"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "무료 MAU 한도가 넉넉하고 MFA·SMS 로그인 포함",
+      "커스텀 도메인과 조직 기능을 무료로 제공"
+    ],
+    "catch": [
+      "Kinde로 결제를 받으면 거래당 0.7% 수수료가 붙음",
+      "역할·기능 플래그·웹훅 수 제한이 있어 팀 규모가 커지면 Pro($25/월)가 필요함"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "better-stack",
+    "name": "Better Stack",
+    "url": "https://betterstack.com/pricing",
+    "group": "devtools",
+    "summary": "모니터 10개와 상태 페이지, 로그·예외 추적까지 무료",
+    "description": "업타임 모니터링, 상태 페이지, 로그, 예외 추적(Sentry 호환)을 한곳에서 쓰는 관측 도구입니다. 개인 프로젝트용 무료 플랜이 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "모니터링",
+      "상태 페이지",
+      "로그"
+    ],
+    "specs": [
+      {
+        "label": "모니터·하트비트",
+        "value": "10개"
+      },
+      {
+        "label": "상태 페이지",
+        "value": "1개"
+      },
+      {
+        "label": "예외",
+        "value": "10만 / 월"
+      },
+      {
+        "label": "로그 보관",
+        "value": "3 GB, 3일"
+      },
+      {
+        "label": "메트릭",
+        "value": "30 GB"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "모니터링·로그·상태 페이지를 한 대시보드에서 관리",
+      "Slack·이메일 알림 포함"
+    ],
+    "catch": [
+      "무료 플랜은 개인 프로젝트용이며 로그 보관이 3일뿐임",
+      "전화·SMS 호출 같은 온콜 기능은 유료임"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "healthchecks-io",
+    "name": "Healthchecks.io",
+    "url": "https://healthchecks.io/pricing/",
+    "group": "devtools",
+    "summary": "크론잡 20개를 감시하는 오픈소스 하트비트 모니터",
+    "description": "크론잡과 백업 스크립트가 제때 도는지 핑 방식으로 감시하고, 멈추면 알림을 보내는 서비스입니다. 서버를 직접 안 두고 curl 한 줄이면 됩니다.",
+    "pricing": "freemium",
+    "tags": [
+      "크론",
+      "모니터링",
+      "오픈소스"
+    ],
+    "specs": [
+      {
+        "label": "체크",
+        "value": "20개"
+      },
+      {
+        "label": "로그",
+        "value": "체크당 100개"
+      },
+      {
+        "label": "오픈소스 지원",
+        "value": "비영리·OSS는 Business 무료"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": true,
+    "license": "BSD-3-Clause",
+    "pros": [
+      "설정이 curl 한 줄로 끝남",
+      "직접 셀프호스팅도 가능한 오픈소스"
+    ],
+    "catch": [
+      "여러 계정을 만들어 한도를 우회하는 것은 약관 위반임",
+      "무료 한도(20개)를 넘기면 유료 플랜이 필요함"
+    ],
+    "setup": [
+      {
+        "text": "작업 끝에 핑 전송",
+        "code": "curl -fsS -m 10 --retry 5 https://hc-ping.com/<체크-UUID>"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "resend",
+    "name": "Resend",
+    "url": "https://resend.com/pricing",
+    "group": "service",
+    "summary": "월 3,000통, 하루 100통 무료인 개발자용 메일 API",
+    "description": "API와 SMTP로 트랜잭션 메일을 보내는 개발자용 이메일 서비스입니다. React Email과 연동이 쉽고 무료 플랜에서도 도메인 3개를 연결할 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "이메일 API",
+      "SMTP",
+      "트랜잭션"
+    ],
+    "specs": [
+      {
+        "label": "발송",
+        "value": "3,000통 / 월"
+      },
+      {
+        "label": "일일 한도",
+        "value": "100통 / 일"
+      },
+      {
+        "label": "도메인",
+        "value": "3개"
+      },
+      {
+        "label": "데이터 보관",
+        "value": "30일"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "SDK와 API가 간결해 몇 분 만에 연동됨",
+      "커스텀 도메인 인증(DKIM·SPF) 지원"
+    ],
+    "catch": [
+      "무료 플랜은 하루 100통 제한이 있어 대량 발송에 부적합함",
+      "수신 인박스 3개를 넘기거나 일일 제한을 풀려면 Pro($20/월)가 필요함"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "brevo",
+    "name": "Brevo",
+    "url": "https://www.brevo.com/pricing/",
+    "group": "service",
+    "summary": "하루 300통 무료, 트랜잭션·마케팅 메일을 함께 쓰는 서비스",
+    "description": "이메일 마케팅과 트랜잭션 메일(API·SMTP 릴레이)을 함께 제공하는 서비스입니다. 무료 플랜은 카드 없이 시작하며 하루 300통까지 보낼 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "이메일 API",
+      "SMTP",
+      "마케팅"
+    ],
+    "specs": [
+      {
+        "label": "발송",
+        "value": "300통 / 일"
+      },
+      {
+        "label": "유형",
+        "value": "마케팅·트랜잭션 공용"
+      },
+      {
+        "label": "연락처",
+        "value": "캠페인당 제한 없음"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "SMTP 릴레이와 API를 모두 지원",
+      "마케팅 캠페인 도구와 한 계정에서 사용"
+    ],
+    "catch": [
+      "무료 플랜 메일에는 Brevo 로고가 항상 붙고, 제거하려면 유료 플랜이 필요함",
+      "캠페인 수신자가 300명을 넘으면 다음 날 재발송해야 함(공식 도움말)"
+    ],
+    "links": [
+      {
+        "label": "무료 플랜 한도",
+        "url": "https://help.brevo.com/hc/en-us/articles/208580669"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "cloudinary-free",
+    "name": "Cloudinary Free",
+    "url": "https://cloudinary.com/pricing",
+    "group": "service",
+    "summary": "월 25 크레딧으로 이미지·영상 변환과 CDN까지 무료",
+    "description": "이미지와 영상을 업로드하고 URL로 변환·최적화해 CDN으로 전달하는 미디어 플랫폼입니다. 무료 플랜은 카드 없이 월 25 크레딧을 줍니다.",
+    "pricing": "freemium",
+    "tags": [
+      "이미지",
+      "영상",
+      "CDN"
+    ],
+    "specs": [
+      {
+        "label": "크레딧",
+        "value": "25 / 월"
+      },
+      {
+        "label": "사용자",
+        "value": "3명, 계정 1개"
+      },
+      {
+        "label": "기능",
+        "value": "변환·영상 트랜스코딩·CDN 전송"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "URL 파라미터만으로 리사이즈·포맷 변환을 처리",
+      "업로드 위젯과 검색 API 포함"
+    ],
+    "catch": [
+      "저장, 변환, 대역폭이 하나의 크레딧을 나눠 쓰므로 트래픽이 늘면 금방 소진됨",
+      "유료 부가 기능(AI 태깅 등)은 포함되지 않음"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "algolia-free",
+    "name": "Algolia Build (Free)",
+    "url": "https://www.algolia.com/pricing/",
+    "group": "service",
+    "summary": "월 검색 1만 건, 레코드 5만 개까지 무료인 호스팅 검색 API",
+    "description": "밀리초 단위 응답의 호스팅 검색 서비스입니다. 무료 플랜은 카드 없이 쓸 수 있고 검색, 추천, 크롤러를 모두 맛볼 수 있습니다.",
+    "pricing": "freemium",
+    "tags": [
+      "검색",
+      "API",
+      "추천"
+    ],
+    "specs": [
+      {
+        "label": "검색 요청",
+        "value": "1만 / 월"
+      },
+      {
+        "label": "레코드",
+        "value": "5만 개"
+      },
+      {
+        "label": "추천 요청",
+        "value": "5천 / 월"
+      },
+      {
+        "label": "크롤",
+        "value": "5천 / 월"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "프런트엔드 UI 컴포넌트(InstantSearch)가 잘 갖춰짐",
+      "타이포 허용·패싯 검색이 기본"
+    ],
+    "catch": [
+      "월 검색 1만 건이라 트래픽 있는 사이트엔 금방 부족함",
+      "무료 플랜은 일부 기능만 포함됨(상세 비교표 참고)"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "cloudflare-turnstile",
+    "name": "Cloudflare Turnstile",
+    "url": "https://developers.cloudflare.com/turnstile/plans/",
+    "group": "service",
+    "summary": "챌린지 무제한 무료인 프라이버시 친화적 CAPTCHA 대안",
+    "description": "사용자에게 퍼즐을 풀게 하지 않고 봇을 걸러내는 CAPTCHA 대체 서비스입니다. Cloudflare 다른 서비스 없이 단독으로 쓸 수 있으며, 광고 리타기팅용 데이터를 수집하지 않는다고 밝힙니다.",
+    "pricing": "free",
+    "tags": [
+      "CAPTCHA",
+      "봇 방어",
+      "프라이버시"
+    ],
+    "specs": [
+      {
+        "label": "위젯",
+        "value": "계정당 20개"
+      },
+      {
+        "label": "챌린지",
+        "value": "무제한"
+      },
+      {
+        "label": "위젯 유형",
+        "value": "전체 지원"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "사용 횟수 제한 없이 무료",
+      "프라이버시 정책상 광고용 데이터 수집을 하지 않음"
+    ],
+    "catch": [
+      "무료 계정은 위젯 20개까지이며 엔터프라이즈 기능은 별도 계약임",
+      "서버 쪽 토큰 검증 호출을 직접 구현해야 함"
+    ],
+    "checked": "2026-12"
   }
 ]);
