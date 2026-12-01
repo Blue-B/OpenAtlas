@@ -171,7 +171,7 @@
     var hero = el('section', { class: 'hero', 'aria-labelledby': 'h1' },
       heroBg,
       el('div', { class: 'wrap hero-in' },
-        el('h1', { id: 'h1', text: '무료라고 적힌 곳의 조건까지, 항목마다 먼저 적었습니다' }),
+        el('h1', { id: 'h1', text: '‘무료’ 뒤에 붙은 조건까지 적어 둔 색인' }),
         el('p', { class: 'lead' }, '서버, AI, 클라우드, 메신저에서 지금 실제로 쓸 수 있는 무료·오픈소스 도구를 공식 문서 기준으로 모았습니다. ',
           el('strong', { text: '카드 등록이 필요한지, 유휴 시 회수되는지, 어디까지 무료인지' }), '를 설명보다 앞에 둡니다.'),
         el('div', { class: 'hero-meta' },
