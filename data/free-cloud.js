@@ -516,7 +516,7 @@ OpenAtlas.add("free-cloud", [
   {
     "id": "aiven-free",
     "name": "Aiven Free Plan",
-    "url": "https://aiven.io/free-plan",
+    "url": "https://aiven.io/pricing",
     "group": "database",
     "summary": "PostgreSQL·MySQL·Valkey를 각각 1개씩 주는 관리형 무료 플랜",
     "description": "Aiven이 PostgreSQL, MySQL, Valkey용으로 제공하는 단일 노드 무료 서비스입니다. 서비스 종류마다 하나씩 만들 수 있고, 실제 서버 인스턴스에 접속하는 방식이라 서버리스 DB와 성격이 다릅니다.",
@@ -596,7 +596,7 @@ OpenAtlas.add("free-cloud", [
       }
     ],
     "requirements": {
-      "card": null,
+      "card": false,
       "phone": null,
       "account": true
     },
@@ -863,7 +863,7 @@ OpenAtlas.add("free-cloud", [
       "동기화 앱과 CLI 지원"
     ],
     "catch": [
-      "장기 미사용 무료 계정은 데이터 삭제 정책이 있다는 보도가 있어 공식 약관 확인 필요",
+      "무료 10 GB는 가입 시 한 번만 지급되며, VPN·프록시 등 익명화망으로 가입하면 지급되지 않을 수 있음(공식 블로그 안내)", "장기 미사용 무료 계정의 삭제 정책은 공식 약관에서 확인하지 못함",
       "요금 정책이 자주 바뀌는 신생 서비스"
     ],
     "checked": "2026-11"
@@ -993,7 +993,7 @@ OpenAtlas.add("free-cloud", [
     "specs": [
       {
         "label": "사이트 크기",
-        "value": "1 GB 이내 권장"
+        "value": "게시 사이트 최대 1 GB"
       },
       {
         "label": "대역폭",
@@ -1431,7 +1431,7 @@ OpenAtlas.add("free-cloud", [
   {
     "id": "cloudflare-tunnel",
     "name": "Cloudflare Tunnel & Zero Trust Free",
-    "url": "https://www.cloudflare.com/plans/sase-zero-trust/",
+    "url": "https://www.cloudflare.com/plans/zero-trust-services/",
     "group": "devtools",
     "summary": "포트 개방 없이 로컬 서비스를 공개하는 터널, 50명까지 무료",
     "description": "cloudflared가 아웃바운드로 연결해 홈서버나 로컬 개발 서버를 포트포워딩 없이 도메인으로 노출합니다. Zero Trust 무료 플랜은 50명까지 쓸 수 있습니다.",
