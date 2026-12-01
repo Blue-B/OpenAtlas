@@ -45,12 +45,12 @@ OpenAtlas.add('selfhost', [
     specs: [
       { label: '대체 대상', value: 'Dropbox · Google Drive' },
       { label: '설치 방식', value: 'Docker (단일 노드) · Kubernetes' },
-      { label: '라이선스', value: 'GPL-2.0 (서버), 일부 구성요소 Apache-2.0·GPL' },
+      { label: '라이선스', value: 'AGPL-3.0 (서버), 데스크톱 클라이언트 GPL-2.0' },
       { label: '클러스터', value: 'Pro 전용' }
     ],
-    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Docker'], openSource: true, license: 'GPL-2.0',
+    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Docker'], openSource: true, license: 'AGPL-3.0',
     pros: ['큰 폴더 동기화가 빠른 편이고 클라이언트가 가볍습니다.', '라이브러리별 종단 암호화를 지원합니다.'],
-    catch: ['Community Edition에는 클러스터와 일부 고급 기능이 없고 Pro 구독 전용입니다.', '구성요소마다 라이선스가 달라(서버 GPL-2.0, 일부 Apache·GPL) 상업 사용 전에 확인이 필요합니다.'],
+    catch: ['Community Edition에는 클러스터와 일부 고급 기능이 없고 Pro 구독 전용입니다.', '서버는 AGPL-3.0이라 수정한 서버를 외부에 서비스하면 소스 공개 의무가 생깁니다.'],
     links: [{ label: '관리자 매뉴얼', url: 'https://manual.seafile.com/latest/setup/overview/' }],
     checked: '2026-11'
   },
