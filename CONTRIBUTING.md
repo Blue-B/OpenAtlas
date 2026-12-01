@@ -11,8 +11,8 @@ OpenAtlas.add('vps', [
     name: 'Oracle Cloud Always Free',   // 필수. 공식 서비스명
     url: 'https://www.oracle.com/cloud/free/', // 필수. 공식 페이지 (https)
     group: 'vps',                        // 필수. data/categories.js 의 group id
-    summary: 'ARM 4코어·24GB를 평생 무료로 주는 가장 강력한 무료 VM', // 필수. 한 줄, 60자 이내
-    description: '2~4문장 한국어 설명.',   // 필수
+    summary: 'ARM 2코어·12 GB를 계속 공짜로 쓰는 VM', // 필수. 한 줄, 60자 이내
+    description: '해요체 2~3문장.',        // 필수
     pricing: 'free',                     // 필수. free | freemium | open-source | credit | trial
     tags: ['ARM', 'IPv4', 'Ubuntu'],     // 필수. 2~6개, 짧게
     specs: [                             // 필수. 3~6개, 핵심 수치
@@ -44,4 +44,12 @@ OpenAtlas.add('vps', [
 - 공식 문서/요금 페이지에서 확인한 수치만 적습니다. 확실하지 않으면 적지 않습니다.
 - 함정(`catch`)을 숨기지 않습니다. 유휴 회수, 지역 제한, 체험판 만료 등을 정직하게 씁니다.
 - 레퍼럴/제휴 링크는 넣지 않습니다.
-- 문장은 간결한 한국어 “~합니다 / ~입니다” 체로 통일합니다.
+- 문장은 **해요체**로 씁니다 (“~해요 / ~예요 / ~돼요”). `summary`만 마침표 없는 짧은 구로 씁니다.
+- 번역투(“~을 제공합니다”, “~에 특화된”)와 과장(“가장 강력한”, “완벽한”)을 피하고 숫자·조건을 구체적으로 적습니다.
+- 시간은 한국 시간을 함께 적습니다 (예: 00:00 UTC, 한국 시간 오전 9시).
+
+## 최근 바뀐 것 · 상황별 추천
+
+- `data/changelog.js`: 무료 조건 변경, 서비스 종료 소식. `{ date, category, item, text }`, 최신순.
+- `data/scenarios.js`: “디스코드 봇 24시간 돌리기” 같은 상황별 묶음. `{ id, title, blurb, icon, items: [{ category, id, why }] }`.
+- 두 파일의 항목 참조는 `node scripts/validate.js`가 실제 항목이 있는지 검사합니다.

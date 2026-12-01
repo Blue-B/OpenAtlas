@@ -57,5 +57,33 @@ for (const c of cats) {
   const feat = items.filter((i) => i.featured).length;
   if (items.length && (feat < 1 || feat > 5)) warn(c.id, `${feat} featured (want 3–4)`);
 }
+// cross-file references: changelog + scenarios (only when validating everything)
+if (!only.length) {
+  for (const f of ['changelog.js', 'scenarios.js']) {
+    if (fs.existsSync(path.join(root, 'data', f))) load(f);
+  }
+  const has = (cat, id) => (atlas.items[cat] || []).some((i) => i.id === id);
+  console.log(`\nchangelog — ${(atlas.changelog || []).length} entries`);
+  (atlas.changelog || []).forEach((e, i) => {
+    const id = `changelog#${i}`;
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(e.date || '')) err(id, 'date must be YYYY-MM or YYYY-MM-DD');
+    if (!atlas.items[e.category]) err(id, `unknown category "${e.category}"`);
+    else if (e.item && !has(e.category, e.item)) err(id, `item "${e.category}/${e.item}" not found`);
+    if (!e.text) err(id, 'text missing');
+  });
+  console.log(`\nscenarios — ${(atlas.scenarios || []).length} entries`);
+  const sids = new Set();
+  (atlas.scenarios || []).forEach((sc, i) => {
+    const id = sc.id || `scenario#${i}`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sc.id || '')) err(id, 'id must be kebab-case');
+    if (sids.has(sc.id)) err(id, 'duplicate id'); sids.add(sc.id);
+    if (!sc.title || !sc.blurb) err(id, 'title and blurb required');
+    if (!Array.isArray(sc.items) || sc.items.length < 3) err(id, 'items must have 3+ entries');
+    (sc.items || []).forEach((r) => {
+      if (!has(r.category, r.id)) err(id, `item "${r.category}/${r.id}" not found`);
+      if (!r.why) err(id, `why missing for ${r.id}`);
+    });
+  });
+}
 console.log(`\n${errors} error(s), ${warnings} warning(s)`);
 process.exit(errors ? 1 : 0);

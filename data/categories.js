@@ -3,7 +3,8 @@
 OpenAtlas.sections = [
   { id: 'infra', name: '인프라', nameEn: 'Infrastructure' },
   { id: 'ai', name: 'AI', nameEn: 'AI' },
-  { id: 'privacy', name: '프라이버시', nameEn: 'Privacy' }
+  { id: 'privacy', name: '프라이버시', nameEn: 'Privacy' },
+  { id: 'tools', name: '도구', nameEn: 'Tools' }
 ];
 
 OpenAtlas.defineCategories([
@@ -184,6 +185,83 @@ OpenAtlas.defineCategories([
       { id: 'browser', name: '브라우저' },
       { id: 'search', name: '검색엔진' },
       { id: 'extension', name: '차단 확장·DNS 필터' }
+    ]
+  },
+  {
+    id: 'email-alias',
+    section: 'privacy',
+    slug: 'email-alias',
+    name: '이메일 별칭·임시메일',
+    nameEn: 'Email Aliases',
+    icon: 'mail-check',
+    color: 'alias',
+    blurb: '진짜 메일 주소를 숨기고 가입하는 별칭 서비스와, 한 번 쓰고 버리는 임시메일.',
+    groups: [
+      { id: 'alias', name: '별칭 서비스' },
+      { id: 'temp', name: '임시메일' },
+      { id: 'selfhost', name: '직접 운영' }
+    ]
+  },
+  {
+    id: 'privacy-os',
+    section: 'privacy',
+    slug: 'privacy-os',
+    name: '프라이버시 OS',
+    nameEn: 'Privacy OS',
+    icon: 'smartphone',
+    color: 'os',
+    blurb: '구글·애플 추적에서 벗어나는 모바일 OS와, 흔적을 남기지 않는 데스크톱 OS.',
+    groups: [
+      { id: 'mobile', name: '모바일' },
+      { id: 'desktop', name: '데스크톱·라이브' },
+      { id: 'linux', name: '입문용 리눅스' }
+    ]
+  },
+  {
+    id: 'notes',
+    section: 'tools',
+    slug: 'notes-office',
+    name: '노트·오피스',
+    nameEn: 'Notes & Office',
+    icon: 'notebook-pen',
+    color: 'notes',
+    blurb: '구독 없이 쓰는 노트 앱, 문서·스프레드시트, 협업 도구.',
+    groups: [
+      { id: 'notes', name: '노트·지식관리' },
+      { id: 'office', name: '오피스' },
+      { id: 'collab', name: '협업·화이트보드' }
+    ]
+  },
+  {
+    id: 'creative',
+    section: 'tools',
+    slug: 'creative',
+    name: '디자인·영상·음악',
+    nameEn: 'Creative Tools',
+    icon: 'palette',
+    color: 'creative',
+    blurb: '포토샵·프리미어·피그마 대신 쓸 수 있는 무료 디자인·영상·음악 도구.',
+    groups: [
+      { id: 'design', name: '디자인·UI' },
+      { id: 'image', name: '사진·그림' },
+      { id: 'video', name: '영상·방송' },
+      { id: 'audio', name: '음악·오디오' },
+      { id: '3d', name: '3D' }
+    ]
+  },
+  {
+    id: 'transfer',
+    section: 'tools',
+    slug: 'file-transfer',
+    name: '파일 전송',
+    nameEn: 'File Transfer',
+    icon: 'send',
+    color: 'transfer',
+    blurb: '큰 파일 보내기, 기기끼리 바로 주고받기. 가입 없이, 암호화해서.',
+    groups: [
+      { id: 'web', name: '웹으로 보내기' },
+      { id: 'local', name: '같은 네트워크' },
+      { id: 'p2p', name: 'P2P·CLI' }
     ]
   }
 ]);
