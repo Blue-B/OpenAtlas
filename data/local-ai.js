@@ -299,7 +299,7 @@ OpenAtlas.add('local-ai', [
     checked: '2026-11'
   },
   {
-    id: 'invokeai', name: 'InvokeAI', url: 'https://www.invoke.com/', group: 'media',
+    id: 'invokeai', name: 'InvokeAI', url: 'https://invoke.ai/', group: 'media',
     summary: '캔버스 편집 중심의 깔끔한 이미지 생성 도구',
     description: '인페인팅·아웃페인팅과 레이어 기반 통합 캔버스에 강점이 있는 이미지 생성 도구입니다. 로컬 설치형 오픈소스(Community Edition)가 있으며 노드 워크플로도 지원합니다.',
     pricing: 'open-source', tags: ['이미지 생성', '캔버스', 'GUI', '인페인팅'],
@@ -316,8 +316,9 @@ OpenAtlas.add('local-ai', [
     specs: [{ label: '크기', value: 'klein 4B · 9B / dev 32B' }, { label: '라이선스', value: 'klein 4B Apache-2.0 · dev·klein 9B 비상업' }, { label: 'klein 4B VRAM', value: '약 8 GB 이상 (공식 안내)' }, { label: '실행', value: 'ComfyUI · Forge 등' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'Linux'], openSource: false,
     pros: ['klein 4B는 Apache-2.0이고 일반 소비자 GPU에서 빠르게 동작', '텍스트-이미지 생성과 다중 참조 편집을 한 모델에서 지원'], catch: ['dev와 klein 9B는 상업적 사용이 제한되어 라이선스 확인 필수', 'dev(32B)는 VRAM 요구가 커서 양자화 버전을 쓰는 것이 일반적임'],
-    checked: '2026-12'
+    checked: '2026-11'
   },
+  {
     id: 'whisper-cpp', name: 'whisper.cpp / faster-whisper', url: 'https://github.com/ggml-org/whisper.cpp', group: 'media',
     summary: 'OpenAI Whisper를 로컬에서 빠르게 돌리는 두 가지 대표 구현',
     description: 'whisper.cpp는 C/C++로 CPU·Metal·CUDA에서 가볍게 동작하는 구현이고, faster-whisper는 CTranslate2 기반으로 NVIDIA GPU에서 빠르게 동작하는 Python 구현입니다. 한국어 음성 인식과 자막 생성 등을 오프라인으로 처리할 수 있습니다.',
