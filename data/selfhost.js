@@ -704,6 +704,117 @@ OpenAtlas.add('selfhost', [
     checked: '2026-11'
   },
   {
+    id: 'pi-hole', name: 'Pi-hole', url: 'https://pi-hole.net/', group: 'security',
+    summary: '집 네트워크 전체의 광고와 추적기를 DNS로 차단',
+    description: 'DNS 단계에서 광고와 추적 도메인을 막아서 네트워크의 모든 기기에 한꺼번에 적용해요. 라즈베리 파이 같은 저사양 기기에서 돌아가고, 웹 대시보드로 통계를 봐요. v6부터 API와 구성이 새로 바뀌었어요.',
+    pricing: 'open-source', tags: ['광고 차단', 'DNS', 'Docker', '프라이버시'],
+    specs: [
+      { label: '대체 대상', value: '기기별 광고 차단 앱' },
+      { label: '최소 사양', value: 'RAM 512 MB, 디스크 2 GB (권장 4 GB)' },
+      { label: '설치 방식', value: '설치 스크립트, Docker' },
+      { label: '라이선스', value: 'EUPL-1.2' }
+    ],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Linux', 'Docker'], openSource: true, license: 'EUPL-1.2',
+    pros: ['스마트 TV까지 집 안 모든 기기에 한 번에 적용돼요.', '자원을 거의 안 써요.'],
+    catch: ['DNS 차단이라 유튜브 광고처럼 같은 도메인에서 오는 광고는 못 막아요.', '공용 인터넷에 DNS 서버로 열어 두면 증폭 공격에 쓰일 수 있어요. 내부망이나 VPN 안에서만 쓰세요.'],
+    setup: [
+      { text: '공식 README의 설치 명령. 스크립트를 먼저 읽고 싶으면 wget으로 받아서 검토하기', code: 'curl -sSL https://install.pi-hole.net | bash' }
+    ],
+    links: [{ label: '요구사항', url: 'https://docs.pi-hole.net/main/prerequisites/' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'adguard-home', name: 'AdGuard Home', url: 'https://adguard.com/adguard-home.html', group: 'security',
+    summary: '설치 한 번으로 쓰는 DNS 광고 차단, DoH·DoT 내장',
+    description: '단일 바이너리로 DNS 광고·추적 차단, 가정용 보호 기능, DoH/DoT/DoQ 암호화 DNS 서버를 한 번에 줘요. Pi-hole보다 설정이 단순해서 웹 UI만으로 대부분 끝나요.',
+    pricing: 'open-source', tags: ['광고 차단', 'DNS', 'DoH', 'Docker'],
+    specs: [
+      { label: '대체 대상', value: '기기별 광고 차단 앱, NextDNS' },
+      { label: '설치 방식', value: '설치 스크립트, Docker, 바이너리' },
+      { label: '라이선스', value: 'GPL-3.0' },
+      { label: '암호화 DNS', value: 'DoH, DoT, DoQ' }
+    ],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Linux', 'Windows', 'macOS', 'Docker'], openSource: true, license: 'GPL-3.0',
+    pros: ['암호화 DNS 서버를 바로 열 수 있고 바이너리 하나로 끝나요.', '기기별 규칙과 자녀 보호 기능이 있어요.'],
+    catch: ['Pi-hole처럼 DNS 차단이라 같은 도메인의 광고는 못 막아요.', '인터넷에 공개 DNS로 열면 악용되니 접근 제한이 필요해요.'],
+    setup: [
+      { text: '공식 README의 설치 명령', code: 'curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/scripts/install.sh | sh -s -- -v' }
+    ],
+    links: [{ label: 'GitHub', url: 'https://github.com/AdguardTeam/AdGuardHome' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'wg-easy', name: 'wg-easy', url: 'https://github.com/wg-easy/wg-easy', group: 'security',
+    summary: 'WireGuard VPN을 웹 UI로 쉽게 만드는 관리 도구',
+    description: 'WireGuard VPN 서버와 클라이언트(QR 코드 포함)를 웹 UI에서 관리해요. 내 VPS를 개인 VPN으로 만드는 가장 쉬운 방법 중 하나예요. Docker Compose로 설치하고 HTTPS 리버스 프록시를 권해요.',
+    pricing: 'open-source', tags: ['VPN', 'WireGuard', 'Docker', '웹 UI'],
+    specs: [
+      { label: '대체 대상', value: '상용 VPN 구독' },
+      { label: '설치 방식', value: 'Docker Compose (docker run도 가능)' },
+      { label: '라이선스', value: 'AGPL-3.0' },
+      { label: '프로토콜', value: 'WireGuard' }
+    ],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Docker', 'Linux'], openSource: true, license: 'AGPL-3.0',
+    pros: ['클라이언트 추가와 QR 코드 발급이 아주 쉬워요.', '설정이 단순해서 처음 써도 괜찮아요.'],
+    catch: ['웹 UI를 인터넷에 그대로 열면 위험해요. HTTPS 프록시나 접근 제한이 필요해요.', '메이저 버전(v15)에서 설정 방식이 바뀌어서 옛 가이드의 환경 변수가 안 맞을 수 있어요.'],
+    links: [{ label: '시작하기', url: 'https://wg-easy.github.io/wg-easy/latest/getting-started/' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'headscale', name: 'Headscale', url: 'https://headscale.net/', group: 'security',
+    summary: 'Tailscale 컨트롤 서버를 직접 운영하는 개인 tailnet',
+    description: 'Tailscale의 컨트롤 서버를 오픈소스로 다시 만든 것으로, 개인이나 작은 조직이 tailnet 하나를 직접 운영해요. 공식 Tailscale 클라이언트를 그대로 써요. 프로젝트는 컨테이너와 리버스 프록시 구성을 공식 지원하지 않는다고 밝혀요.',
+    pricing: 'open-source', tags: ['메시 VPN', 'Tailscale', 'WireGuard', '자체 서버'],
+    specs: [
+      { label: '대체 대상', value: 'Tailscale 컨트롤 서버' },
+      { label: '설치 방식', value: '바이너리, 패키지 (문서 참고)' },
+      { label: '라이선스', value: 'BSD-3-Clause' },
+      { label: '범위', value: '단일 tailnet' }
+    ],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Linux', 'CLI'], openSource: true, license: 'BSD-3-Clause',
+    pros: ['기기 수나 계정 제한 없이 개인용 메시 VPN을 만들어요.', '공식 Tailscale 클라이언트와 호환돼요.'],
+    catch: ['tailnet 하나만 되고, 공식적으로 Docker와 리버스 프록시를 지원하지 않는다고 안내해요.', 'Tailscale의 웹 관리 콘솔 같은 편의 기능이 없고, 별도 UI는 커뮤니티 프로젝트예요.'],
+    links: [{ label: '문서', url: 'https://headscale.net/stable/' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'authelia', name: 'Authelia', url: 'https://www.authelia.com/', group: 'security',
+    summary: '리버스 프록시 앞에 2FA와 SSO를 붙이는 인증 서버',
+    description: '내 서비스 앞에 로그인과 2단계 인증, SSO를 붙여 주는 가벼운 인증 서버예요. OIDC 제공자 기능이 있고 설정이 YAML 파일이라 코드로 관리하기 쉬워요. 셀프호스팅 앱 여러 개를 로그인 하나로 묶을 때 써요.',
+    pricing: 'open-source', tags: ['SSO', '2FA', 'OIDC', 'Docker', '인증'],
+    specs: [
+      { label: '대체 대상', value: 'Google, Auth0 로그인' },
+      { label: '설치 방식', value: 'Docker, 바이너리' },
+      { label: '라이선스', value: 'Apache-2.0' },
+      { label: '프로토콜', value: 'OIDC, 포워드 인증' }
+    ],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Linux', 'Docker', 'Web'], openSource: true, license: 'Apache-2.0',
+    pros: ['가볍고 설정이 선언적이라 리버스 프록시와 잘 붙어요.', '2FA(TOTP, WebAuthn)를 지원해요.'],
+    catch: ['웹 UI로 사용자와 정책을 관리하는 기능이 약해서 설정 파일을 직접 고쳐야 해요.', '앱이 OIDC를 지원하는지에 따라 연동 방식이 달라져요.'],
+    links: [{ label: '문서', url: 'https://www.authelia.com/overview/prologue/introduction/' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'authentik', name: 'authentik', url: 'https://goauthentik.io/', group: 'security',
+    summary: '웹 UI로 관리하는 풀 기능 SSO 제공자',
+    description: 'SAML, OIDC, LDAP, SCIM을 지원하는 ID 제공자예요. 사용자와 인증 흐름을 웹 UI에서 설정해요. Authelia보다 기능이 많은 대신 자원을 더 써요. 공식 설치는 Docker Compose예요.',
+    pricing: 'open-source', tags: ['SSO', 'OIDC', 'SAML', 'LDAP', 'Docker'],
+    specs: [
+      { label: '대체 대상', value: 'Okta, Auth0' },
+      { label: '최소 사양', value: '2코어, RAM 2 GB' },
+      { label: '설치 방식', value: 'Docker Compose, Kubernetes' },
+      { label: '라이선스', value: 'MIT (enterprise 디렉터리 제외)' }
+    ],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Docker', 'Linux'], openSource: true, license: 'MIT',
+    pros: ['웹 UI에 SAML, LDAP까지 갖춘 풀 기능 IdP예요.', '인증 흐름을 시각적으로 편집해요.'],
+    catch: ['RAM이 2 GB 이상 필요해서 작은 VPS에는 무거워요.', 'enterprise 디렉터리의 코드는 MIT가 아니라 별도 라이선스예요.'],
+    setup: [
+      { text: '공식 Compose 파일을 받아 시크릿을 설정한 뒤 실행', code: 'wget https://docs.goauthentik.io/compose.yml\ndocker compose pull\ndocker compose up -d' }
+    ],
+    links: [{ label: '설치 문서', url: 'https://docs.goauthentik.io/install-config/install/docker-compose/' }],
+    checked: '2026-11'
+  },
+  {
     id: 'caddy', name: 'Caddy', url: 'https://caddyserver.com/', group: 'security',
     summary: '설정 몇 줄로 HTTPS까지 붙는 웹서버·리버스 프록시',
     description: 'Go로 만든 웹서버이자 리버스 프록시로, 도메인만 적으면 HTTPS 인증서 발급과 갱신을 알아서 처리해요. 셀프호스팅 앱 앞에 붙이는 프록시로 많이 써요. 설정 파일(Caddyfile)이 짧아서 읽기 쉬워요.',
