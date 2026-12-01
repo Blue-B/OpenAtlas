@@ -2,26 +2,33 @@
 
 [![Deploy to GitHub Pages](https://github.com/Blue-B/OpenAtlas/actions/workflows/pages.yml/badge.svg)](https://github.com/Blue-B/OpenAtlas/actions/workflows/pages.yml)
 
-무료·프라이버시 기술을 한곳에 모은 한국어 큐레이션 디렉터리입니다. 항목마다 사양, 카드·휴대폰 인증 필요 여부, 솔직한 "함정", 빠른 시작 단계, 마지막 확인 월을 적었습니다.
+무료·프라이버시 기술을 한곳에 모은 한국어 큐레이션 디렉터리입니다. 항목마다 사양, 카드·전화번호 인증 필요 여부, 솔직한 "주의할 점", 빠른 시작 단계, 마지막 확인 월을 적었습니다.
 
 빌드 없는 정적 사이트입니다. **https://blue-b.github.io/OpenAtlas/**
 
 ## 분류
 
-| 분류 | 항목 수 | 무엇이 있나 |
-| --- | ---: | --- |
-| 무료 VPS | 21 | Oracle Cloud Always Free, Google Cloud e2-micro, AWS Free Tier |
-| 무료 AI | 30 | Google AI Studio / Gemini API, Groq, OpenRouter 무료 모델 |
-| 로컬 AI | 30 | Ollama, llama.cpp, vLLM, MLX |
-| 무검열 AI | 16 | Dolphin Mistral, Nous Hermes 4, Venice.ai |
-| 무료 클라우드 | 32 | Supabase, Cloudflare R2, GitHub Actions, Neon |
-| 암호화 메신저 | 18 | Signal, SimpleX Chat, Element (Matrix), Proton Mail |
+11개 분류, 357개 항목 (2026-11 확인). 인프라 · AI · 프라이버시 세 영역으로 묶었습니다.
+
+| 영역 | 분류 | 항목 | 예시 |
+| --- | --- | ---: | --- |
+| 인프라 | 무료 VPS | 32 | Oracle Cloud Always Free, Google Cloud e2-micro, Hugging Face Spaces |
+| 인프라 | 무료 클라우드 | 50 | Supabase, Cloudflare R2, Neon, Resend |
+| 인프라 | 무료 도메인·DNS | 25 | is-a.dev, Cloudflare DNS, Duck DNS, Quad9 |
+| 인프라 | 셀프호스팅 | 33 | Immich, Jellyfin, Vaultwarden, Uptime Kuma |
+| AI | 무료 AI | 48 | Google AI Studio, Groq, GitHub Copilot Free, NotebookLM |
+| AI | 로컬 AI | 45 | Ollama, LM Studio, Open WebUI, EXAONE, Qwen |
+| AI | 무검열 AI | 28 | Dolphin Venice, Hermes 4, Heretic, Venice.ai |
+| 프라이버시 | 암호화 메신저 | 28 | Signal, SimpleX Chat, Element, Proton Mail |
+| 프라이버시 | 무료 VPN·익명망 | 23 | Proton VPN Free, WireGuard, Tor Browser, Tailscale |
+| 프라이버시 | 비밀번호 관리자 | 20 | Bitwarden, KeePassXC, Proton Pass, Ente Auth |
+| 프라이버시 | 프라이버시 브라우저·검색 | 25 | Brave, LibreWolf, SearXNG, uBlock Origin |
 
 ## 기능
 
-- 분류별 페이지: `#/free-vps` 처럼 해시 경로로 이동
+- 분류별 페이지: `#/free-vps` 처럼 해시 경로로 이동, 하단에서 이전·다음 분류로 이어 보기
 - 항목 딥링크: `#/free-vps/<id>`
-- 필터와 정렬 상태가 URL에 저장되어 그대로 공유 가능
+- 하위 분류·카드 불필요·전화번호 불필요·오픈소스 필터와 정렬 상태가 URL에 저장되어 그대로 공유 가능
 - `/` 또는 `Ctrl`/`⌘` + `K`로 전체 검색 (Fuse.js)
 - 항목을 마크다운으로 복사
 - 빌드·번들러·패키지 설치 없음 (순수 HTML/CSS/JS)
@@ -49,7 +56,7 @@ scripts/check-links.js  링크 점검
 
 ## 데이터 추가·수정
 
-항목은 `data/*.js`에 있고, 스키마와 작성 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)에 정리했습니다. 수정 후 검증하세요.
+분류 정의는 `data/categories.js`, 항목은 `data/*.js`에 있고, 스키마와 작성 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)에 정리했습니다. 수정 후 검증하세요.
 
 ```bash
 node scripts/validate.js
@@ -68,7 +75,7 @@ node scripts/check-links.js vps      # 한 분류만
 
 ## 배포
 
-`main`에 푸시하면 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)이 GitHub Pages로 배포합니다.
+`main`에 푸시하면 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)이 데이터를 검증한 뒤 GitHub Pages로 배포합니다. [`link-check.yml`](.github/workflows/link-check.yml)은 매주 월요일 링크를 점검하고, 죽은 링크가 있으면 이슈를 엽니다.
 
 ## 사용한 오픈소스
 
@@ -83,6 +90,7 @@ node scripts/check-links.js vps      # 한 분류만
 
 - 무료 플랜의 한도와 조건은 수시로 바뀝니다. 각 항목의 "마지막 확인" 월을 보고, 가입 전 공식 페이지를 다시 확인하세요.
 - 무검열 AI 항목은 정보 제공 목적입니다. 합법적인 사용의 책임은 전적으로 사용자에게 있습니다.
+- VPN·익명 네트워크 사용을 제한하는 나라가 있습니다. 거주 지역의 법을 먼저 확인하세요.
 - 제휴(어필리에이트) 링크는 사용하지 않습니다.
 
 ## 라이선스
@@ -91,6 +99,6 @@ node scripts/check-links.js vps      # 한 분류만
 
 ## English
 
-OpenAtlas is a Korean-language, static, no-build directory of free and privacy-focused tech across six categories: free VPS, free AI, local AI, uncensored AI, free cloud, and encrypted messengers. Each entry lists specs, whether a card or phone is required, honest catches, quick-start steps, and the month it was last checked.
+OpenAtlas is a Korean-language, static, no-build directory of free and privacy-focused tech across 11 categories grouped into infrastructure (free VPS, free cloud, free domains & DNS, self-hosted apps), AI (free AI, local AI, uncensored AI) and privacy (encrypted messengers, free VPNs, password managers, private browsers & search). Each entry lists specs, whether a card or phone is required, honest catches, quick-start steps, and the month it was last checked.
 
 Run it locally with `python3 -m http.server`. Add or edit entries under `data/` following CONTRIBUTING.md, then run `node scripts/validate.js`. Free tiers change often, uncensored-AI use must be lawful (your responsibility), and there are no affiliate links. Code is MIT-licensed.
