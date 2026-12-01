@@ -241,11 +241,12 @@
   }
 
   /* ---------- category page ---------- */
-  function defaultState() { return { g: 'all', card: false, os: false, feat: false, q: '', sort: 'rec' }; }
+  function defaultState() { return { g: 'all', card: false, phone: false, os: false, feat: false, q: '', sort: 'rec' }; }
   function stateFromQuery(qp) {
     var s = defaultState();
     if (qp.get('g')) s.g = qp.get('g');
     s.card = qp.get('card') === '0';
+    s.phone = qp.get('phone') === '0';
     s.os = qp.get('os') === '1';
     s.feat = qp.get('feat') === '1';
     s.q = qp.get('q') || '';
@@ -256,6 +257,7 @@
     var p = new URLSearchParams();
     if (s.g !== 'all') p.set('g', s.g);
     if (s.card) p.set('card', '0');
+    if (s.phone) p.set('phone', '0');
     if (s.os) p.set('os', '1');
     if (s.feat) p.set('feat', '1');
     if (s.q) p.set('q', s.q);
@@ -267,6 +269,7 @@
     var list = itemsOf(c).map(function (it, idx) { return { it: it, idx: idx }; });
     if (s.g !== 'all') list = list.filter(function (x) { return x.it.group === s.g; });
     if (s.card) list = list.filter(function (x) { return x.it.requirements && x.it.requirements.card === false; });
+    if (s.phone) list = list.filter(function (x) { return x.it.requirements && x.it.requirements.phone === false; });
     if (s.os) list = list.filter(function (x) { return x.it.openSource === true || x.it.pricing === 'open-source'; });
     if (s.feat) list = list.filter(function (x) { return x.it.featured; });
     var rel = null;
@@ -321,12 +324,16 @@
 
     var total = list0.length;
     var noCard = list0.filter(function (i) { return i.requirements && i.requirements.card === false; }).length;
+    var noPhone = list0.filter(function (i) { return i.requirements && i.requirements.phone === false; }).length;
+    var rel = reqRelevance(list0);
+    if (!rel.card) s.card = false;
+    if (!rel.phone) s.phone = false;
 
     var head = el('header', { class: 'cat-head ' + colorClass(c) },
       el('nav', { class: 'crumb', 'aria-label': '현재 위치' }, el('a', { href: '#/' }, 'OpenAtlas'), el('span', { 'aria-hidden': 'true', text: '/' }), el('span', { text: c.name })),
       el('div', { class: 'cat-title' }, el('span', { class: 'swatch', 'aria-hidden': 'true' }), el('h1', { text: c.name }), el('span', { class: 'en', text: c.nameEn })),
       el('p', { class: 'cat-blurb', text: c.blurb }),
-      el('p', { class: 'cat-stats' }, el('span', null, el('b', { text: total }), '개 항목'), el('span', null, el('b', { text: noCard }), '개 카드 불필요')),
+      el('p', { class: 'cat-stats' }, el('span', null, el('b', { text: total }), '개 항목'), rel.card ? el('span', null, el('b', { text: noCard }), '개 카드 불필요') : null, rel.phone ? el('span', null, el('b', { text: noPhone }), '개 전화번호 불필요') : null),
       c.id === 'uncensored-ai' ? el('p', { class: 'notice', role: 'note' }, el('strong', { text: '이용 전에 확인하세요. ' }),
         '이 분류의 모델과 서비스는 안전 필터를 줄였거나 없앤 것입니다. 결과물이 부정확하거나 불쾌할 수 있고, 합법적인 범위에서 쓸 책임은 사용자에게 있습니다. 이 사이트는 정보만 정리합니다.') : null
     );
@@ -358,10 +365,11 @@
         gr.appendChild(pill(g.name, s.g === g.id, function () { s.g = g.id; apply(); }, n));
       });
       toggles.textContent = '';
-      toggles.append(
-        pill('카드 불필요', s.card, function () { s.card = !s.card; apply(); }),
+      append(toggles, [
+        rel.card ? pill('카드 불필요', s.card, function () { s.card = !s.card; apply(); }) : null,
+        rel.phone ? pill('전화번호 불필요', s.phone, function () { s.phone = !s.phone; apply(); }) : null,
         pill('오픈소스', s.os, function () { s.os = !s.os; apply(); }),
-        pill('추천', s.feat, function () { s.feat = !s.feat; apply(); }));
+        pill('추천', s.feat, function () { s.feat = !s.feat; apply(); })]);
     }
     function apply(opts) {
       opts = opts || {};
@@ -383,7 +391,7 @@
           total ? el('button', { class: 'btn ghost', type: 'button', onclick: function () { Object.assign(s, defaultState()); searchInput.value = ''; sortSel.value = 'rec'; apply(); } }, '필터 초기화') : null));
         return;
       }
-      shown.forEach(function (it) { itemsWrap.appendChild(itemEl(c, it, s.q, it.id === current.openId)); });
+      shown.forEach(function (it) { itemsWrap.appendChild(itemEl(c, it, s.q, it.id === current.openId, rel)); });
     }
 
     var qTimer;
@@ -409,16 +417,25 @@
     }
   }
 
+  /* card/phone filters and badges only make sense where some item actually needs them */
+  function reqRelevance(list) {
+    function any(k) { return list.some(function (i) { return i.requirements && i.requirements[k] === true; }); }
+    return { card: any('card'), phone: any('phone') };
+  }
+
   /* ---------- item row ---------- */
   function badge(cls, text, ic) { return el('span', { class: 'badge ' + cls }, ic ? icon(ic) : null, text); }
 
-  function itemEl(c, it, q, open) {
+  function itemEl(c, it, q, open, rel) {
+    rel = rel || { card: true, phone: false };
     var panelId = 'panel-' + c.id + '-' + it.id;
     var req = it.requirements || {};
     var badges = el('div', { class: 'badges' });
     if (PRICING[it.pricing]) badges.appendChild(badge('price', PRICING[it.pricing]));
-    if (req.card === false) badges.appendChild(badge('ok', '카드 불필요', 'check'));
-    else if (req.card === true) badges.appendChild(badge('warn', '카드 필요', 'credit-card'));
+    if (rel.card && req.card === false) badges.appendChild(badge('ok', '카드 불필요', 'check'));
+    else if (rel.card && req.card === true) badges.appendChild(badge('warn', '카드 필요', 'credit-card'));
+    if (rel.phone && req.phone === true) badges.appendChild(badge('warn', '전화번호 필요', 'phone'));
+    else if (rel.phone && req.phone === false) badges.appendChild(badge('ok', '전화번호 불필요', 'check'));
     if (it.openSource) badges.appendChild(badge('os', '오픈소스', 'code'));
 
     var specs = (it.specs || []).slice(0, 3);
