@@ -128,7 +128,7 @@ OpenAtlas.add('transfer', [
   {
     id: 'pixeldrain', name: 'pixeldrain', url: 'https://pixeldrain.com/', group: 'web',
     summary: '광고도 추적기도 없이 파일당 10GB, 60일 보관',
-    description: '독일 개발자가 운영하는 파일 공유 서비스예요. 무료로 파일당 10GB까지 올리고 60일 동안 링크를 쓸 수 있고, 사이트에 광고나 추적기가 없다고 밝혀요. 이미지나 영상은 링크에서 바로 미리 볼 수 있어요.',
+    description: '개인 개발자가 운영하는 파일 공유 서비스예요. 무료로 파일당 10GB까지 올리고 60일 동안 링크를 쓸 수 있고, 사이트에 광고나 추적기가 없다고 밝혀요. 이미지나 영상은 링크에서 바로 미리 볼 수 있어요.',
     pricing: 'freemium', tags: ['광고 없음', '대용량', '미리보기', '가입 선택'],
     specs: [
       { label: '최대 크기', value: '10 GB (파일당)' },
@@ -146,7 +146,7 @@ OpenAtlas.add('transfer', [
   {
     id: 'gofile', name: 'Gofile', url: 'https://gofile.io/', group: 'web',
     summary: '가입 없이 올리고 최대 속도, 10일 안 받으면 삭제',
-    description: '프랑스 회사가 운영하는 파일 공유 서비스예요. 접속하면 게스트 계정이 자동으로 만들어져서 바로 올리고 링크를 줄 수 있어요. 속도 제한은 없다고 하지만 무료 파일은 10일 동안 아무도 받지 않으면 지워져요.',
+    description: '파일 공유 서비스예요. 접속하면 게스트 계정이 자동으로 만들어져서 바로 올리고 링크를 줄 수 있어요. 속도 제한은 없다고 하지만 무료 파일은 10일 동안 아무도 받지 않으면 지워져요.',
     pricing: 'freemium', tags: ['가입 불필요', '임시 저장', '속도 제한 없음'],
     specs: [
       { label: '보관 기간', value: '10일 (내려받는 동안은 유지)' },
@@ -187,7 +187,7 @@ OpenAtlas.add('transfer', [
   {
     id: 'pairdrop', name: 'PairDrop', url: 'https://pairdrop.net/', group: 'local',
     summary: '설치 없이 브라우저만으로 하는 에어드롭식 전송',
-    description: 'Snapdrop을 포크해서 기능을 늘린 브라우저 기반 전송 도구예요. 같은 네트워크에서는 접속만 하면 서로 보이고, 6자리 코드나 QR로 페어링하면 다른 네트워크에 있는 기기와도 파일을 주고받아요. 한국어 UI도 지원해요.',
+    description: 'Snapdrop을 포크해서 기능을 늘린 브라우저 기반 전송 도구예요. 같은 네트워크에서는 접속만 하면 서로 보이고, 6자리 코드나 QR로 페어링하면 다른 네트워크에 있는 기기와도 파일을 주고받아요.',
     pricing: 'open-source', tags: ['오픈소스', 'WebRTC', '설치 불필요', '셀프호스팅'],
     specs: [
       { label: '최대 크기', value: '공식 문서에 상한 명시 없음' },
@@ -253,7 +253,7 @@ OpenAtlas.add('transfer', [
     requirements: { card: false, phone: false, account: false }, platforms: ['Android', 'Linux', 'Windows', 'macOS', 'iOS'], openSource: true,
     pros: ['파일 말고도 알림, 클립보드, 폰 파일 탐색을 같이 줘요.', 'KDE 프로젝트가 만드는 오픈소스예요.'],
     catch: ['같은 네트워크가 필요하고, 막힌 와이파이에서는 OpenVPN 설정이 필요해요.', 'Windows, macOS, iOS 쪽은 Linux나 Android보다 기능이 적을 수 있어요.', '단순 파일 전송만 원하면 설정이 많아요.'],
-    links: [{ label: '다운로드', url: 'https://kdeconnect.kde.org/download.html' }],
+    links: [{ label: '다운로드', url: 'https://kdeconnect.kde.org/' }],
     checked: '2026-11'
   },
   {
@@ -272,7 +272,7 @@ OpenAtlas.add('transfer', [
     pros: ['맥의 공유 메뉴로 안드로이드에 바로 보내요.', 'Homebrew로 설치할 수 있어요.'],
     catch: ['부분 구현이라 일부 기능만 돼요. Bluetooth와 Wi-Fi Direct는 지원하지 않아요.', '실행하는 동안 같은 네트워크에서 내 맥이 보여요.', '공증받지 않은 앱이라 처음에 우클릭으로 열어야 해요.'],
     setup: [
-      { text: 'Homebrew로 설치', code: 'brew install --cask neardrop' },
+      { text: 'Homebrew로 설치', code: 'brew install grishka/grishka/neardrop' },
       { text: '처음 실행할 때는 우클릭으로 "열기"' },
       { text: '안드로이드를 보이게 하려면 NearDrop이 띄운 QR을 스캔' }
     ],
