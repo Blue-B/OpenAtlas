@@ -4,8 +4,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Supabase",
     "url": "https://supabase.com/pricing",
     "group": "database",
-    "summary": "Postgres·인증·스토리지를 한 번에 주는 오픈소스 BaaS",
-    "description": "Postgres 데이터베이스에 인증, 파일 스토리지, Edge Functions, 실시간 기능까지 묶어 제공하는 오픈소스 백엔드입니다. 무료 플랜은 활성 프로젝트 2개까지 쓸 수 있습니다.",
+    "summary": "Postgres, 인증, 스토리지를 한 대시보드에서 쓰는 오픈소스 BaaS",
+    "description": "Postgres 위에 인증, 파일 스토리지, Edge Functions, 실시간 기능을 한꺼번에 얹은 오픈소스 백엔드예요. 무료 플랜은 활성 프로젝트 2개까지 쓸 수 있어서 사이드 프로젝트를 시작하기 좋아요.",
     "pricing": "freemium",
     "tags": [
       "Postgres",
@@ -47,17 +47,17 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "Apache-2.0",
     "pros": [
-      "표준 Postgres라 이전이 쉬움",
-      "인증·스토리지·Edge Functions가 한 대시보드에 있음"
+      "표준 Postgres라 나중에 옮기기 쉬워요",
+      "인증, 스토리지, Edge Functions를 대시보드 하나에서 다뤄요"
     ],
     "catch": [
-      "1주일 정도 활동이 없으면 프로젝트가 자동 일시정지됨",
-      "무료 플랜에는 자동 백업이 없음",
-      "활성 프로젝트는 2개로 제한"
+      "일주일쯤 활동이 없으면 프로젝트가 자동으로 일시정지돼요",
+      "무료 플랜에는 자동 백업이 없어요",
+      "활성 프로젝트는 2개까지만 돼요"
     ],
     "setup": [
       {
-        "text": "대시보드에서 새 프로젝트 생성"
+        "text": "대시보드에서 새 프로젝트 만들기"
       },
       {
         "text": "로컬 개발용 CLI 설치",
@@ -78,8 +78,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Cloudflare R2",
     "url": "https://developers.cloudflare.com/r2/pricing/",
     "group": "storage",
-    "summary": "S3 호환, 송신(egress) 무료, 10 GB 상시 무료",
-    "description": "S3 API와 호환되는 오브젝트 스토리지로 외부 전송 요금이 없습니다. 이미지·백업·정적 파일 저장소로 쓰기 좋고 매달 일정 요청까지 무료입니다.",
+    "summary": "S3 호환에 egress 무료, 10 GB는 계속 공짜",
+    "description": "S3 API와 호환되는 오브젝트 스토리지인데 외부로 나가는 전송 요금이 없어요. 이미지, 백업, 정적 파일을 올려 두기 좋고 매달 일정량의 요청까지 무료예요.",
     "pricing": "freemium",
     "tags": [
       "S3 호환",
@@ -115,13 +115,13 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "egress 요금이 없어 공개 파일 배포에 유리",
-      "S3 SDK·rclone을 그대로 사용"
+      "egress 요금이 없어서 공개 파일을 뿌리기에 유리해요",
+      "S3 SDK나 rclone을 그대로 쓸 수 있어요"
     ],
     "catch": [
-      "R2 활성화에 결제 수단 등록이 필요함",
-      "무료 구간은 Standard 스토리지에만 적용",
-      "초과분은 과금됨"
+      "R2를 켜려면 결제 수단을 등록해야 해요",
+      "무료 구간은 Standard 스토리지에만 적용돼요",
+      "한도를 넘은 만큼은 과금돼요"
     ],
     "featured": true,
     "checked": "2026-11"
@@ -131,8 +131,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Cloudflare Workers & Pages",
     "url": "https://developers.cloudflare.com/workers/platform/pricing/",
     "group": "hosting",
-    "summary": "정적 요청 무제한 무료, Workers는 하루 10만 요청",
-    "description": "정적 사이트와 서버리스 함수를 글로벌 엣지에서 돌립니다. 정적 자산 요청은 무료이며 동적 코드는 일 10만 요청까지 무료입니다.",
+    "summary": "정적 요청은 무제한 무료, Workers는 하루 10만 요청",
+    "description": "정적 사이트와 서버리스 함수를 전 세계 엣지에서 돌려요. 정적 파일 요청은 무료고, 동적 코드는 하루 10만 요청까지 무료예요.",
     "pricing": "freemium",
     "tags": [
       "정적 사이트",
@@ -165,12 +165,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "대역폭 걱정 없이 정적 사이트를 호스팅",
-      "KV·D1·R2 같은 스토리지와 바로 연결"
+      "트래픽 걱정 없이 정적 사이트를 올릴 수 있어요",
+      "KV, D1, R2 같은 저장소를 바로 붙일 수 있어요"
     ],
     "catch": [
-      "CPU 10 ms 제한으로 무거운 연산은 불가",
-      "일일 한도 초과 시 오류 반환 (UTC 00:00 초기화)"
+      "호출당 CPU 10 ms 제한이라 무거운 연산은 못 해요",
+      "일일 한도를 넘으면 오류가 나요. 오전 9시(한국 시간, 00:00 UTC)에 초기화돼요"
     ],
     "setup": [
       {
@@ -187,7 +187,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions",
     "group": "devtools",
     "summary": "공개 저장소는 CI 무제한 무료, 비공개는 월 $12 상당",
-    "description": "GitHub에 내장된 CI/CD입니다. 공개 저장소에서 표준 호스티드 러너는 무료이며 셀프 호스티드 러너도 요금이 없습니다.",
+    "description": "GitHub에 들어 있는 CI/CD예요. 공개 저장소에서는 표준 러너가 무료고, 셀프 호스티드 러너도 요금이 없어요.",
     "pricing": "freemium",
     "tags": [
       "CI/CD",
@@ -222,12 +222,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "마켓플레이스 액션이 풍부함",
-      "공개 프로젝트는 사실상 무제한"
+      "마켓플레이스 액션이 많아요",
+      "공개 프로젝트는 사실상 무제한이에요"
     ],
     "catch": [
-      "무료 분량은 금액 기준이라 분 수는 러너 종류에 따라 달라짐",
-      "큰 러너는 공개 저장소여도 과금됨"
+      "무료 분량이 금액 기준이라 러너 종류에 따라 쓸 수 있는 분이 달라져요",
+      "큰 러너는 공개 저장소여도 돈이 들어요"
     ],
     "featured": true,
     "checked": "2026-11"
@@ -237,8 +237,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Neon",
     "url": "https://neon.com/pricing",
     "group": "database",
-    "summary": "유휴 시 0으로 줄어드는 서버리스 Postgres, 브랜치 지원",
-    "description": "컴퓨트가 5분 유휴 후 0으로 내려가는 서버리스 Postgres입니다. 브랜치로 DB를 복제해 테스트하기 좋고, 무료 플랜에서도 프로젝트를 많이 만들 수 있습니다.",
+    "summary": "놀면 0으로 줄어드는 서버리스 Postgres, 브랜치도 돼요",
+    "description": "5분 동안 쓰지 않으면 컴퓨트가 0으로 내려가는 서버리스 Postgres예요. 브랜치로 DB를 복제해 테스트하기 좋고, 무료 플랜에서도 프로젝트를 많이 만들 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "Postgres",
@@ -279,13 +279,13 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "Apache-2.0",
     "pros": [
-      "유휴 시 컴퓨트 비용이 없어 소규모 앱에 적합",
-      "브랜치 기능으로 마이그레이션 테스트가 쉬움"
+      "안 쓰는 동안은 컴퓨트 비용이 없어서 작은 앱에 잘 맞아요",
+      "브랜치로 마이그레이션을 미리 시험해 볼 수 있어요"
     ],
     "catch": [
-      "유휴 후 첫 연결에 콜드 스타트 지연이 있음",
-      "프로젝트당 스토리지 1 GB와 월 100 CU-hours를 넘기면 유료 플랜이 필요함",
-      "Databricks의 Lakebase 제품군으로 편입되어 요금제 구성이 계속 바뀌는 중"
+      "한동안 쉰 뒤 첫 연결은 콜드 스타트 때문에 느려요",
+      "프로젝트당 1 GB나 월 100 CU-hours를 넘으면 유료 플랜이 필요해요",
+      "Databricks의 Lakebase 제품군에 편입되면서 요금제 구성이 계속 바뀌고 있어요"
     ],
     "links": [
       {
@@ -300,8 +300,8 @@ OpenAtlas.add("free-cloud", [
     "name": "MongoDB Atlas Free (M0)",
     "url": "https://www.mongodb.com/pricing",
     "group": "database",
-    "summary": "영구 무료 512 MB MongoDB 클러스터, 3노드 레플리카셋",
-    "description": "Atlas의 무료 클러스터로 MongoDB 8.0 3노드 레플리카셋이 제공됩니다. 프로젝트당 1개만 만들 수 있으며 학습과 작은 앱에 쓰기 좋습니다.",
+    "summary": "카드 없이 쓰는 영구 무료 512 MB MongoDB, 3노드 레플리카셋",
+    "description": "Atlas의 무료 클러스터로, MongoDB 8.0 3노드 레플리카셋을 줘요. 프로젝트당 1개만 만들 수 있고, 학습이나 작은 앱에 쓰기 좋아요.",
     "pricing": "free",
     "tags": [
       "MongoDB",
@@ -337,13 +337,13 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "카드 없이 영구 무료",
-      "레플리카셋 구성이라 기본 안정성이 있음"
+      "카드 없이 계속 무료로 쓸 수 있어요",
+      "레플리카셋이라 기본 안정성이 있어요"
     ],
     "catch": [
-      "30일간 연결이 없으면 자동 일시정지됨 (재개 가능)",
-      "초과 시 에러 대신 속도 제한(throttle)이 걸림",
-      "용량 자동 확장이 없음"
+      "30일 동안 연결이 없으면 자동으로 일시정지돼요. 다시 켤 수는 있어요",
+      "한도를 넘으면 에러 대신 속도가 느려져요",
+      "용량이 자동으로 늘어나지 않아요"
     ],
     "links": [
       {
@@ -358,8 +358,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Turso",
     "url": "https://turso.tech/pricing",
     "group": "database",
-    "summary": "DB 100개까지 쓰는 엣지 SQLite(libSQL), 읽기 5억 행/월",
-    "description": "SQLite 호환 libSQL 기반 엣지 데이터베이스입니다. 사용자별·테넌트별 DB를 따로 만드는 구조에 잘 맞고, 임베디드 레플리카로 로컬 읽기 속도를 낼 수 있습니다.",
+    "summary": "DB 100개까지 쓰는 엣지 SQLite(libSQL), 읽기 5억 행 포함",
+    "description": "SQLite 호환 libSQL 기반의 엣지 데이터베이스예요. 사용자마다, 테넌트마다 DB를 따로 만드는 구조에 잘 맞고, 임베디드 레플리카를 쓰면 로컬처럼 빠르게 읽을 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "SQLite",
@@ -400,20 +400,20 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "MIT",
     "pros": [
-      "SQLite 문법 그대로 사용",
-      "다수의 DB를 만들어도 한도 안에서 무료"
+      "SQLite 문법을 그대로 써요",
+      "DB를 여러 개 만들어도 한도 안이면 무료예요"
     ],
     "catch": [
-      "무료 한도를 넘기면 자동 과금되지 않고, 유료 플랜으로 올려야 함",
-      "2026년 10월 Supabase가 Turso 인수를 발표했고(공식 블로그) 무료 플랜은 요금 페이지에 그대로 있음. 인수 후 요금 변경 여부는 아직 공개되지 않음"
+      "한도를 넘겨도 자동 과금은 안 되고, 유료 플랜으로 올려야 해요",
+      "2026년 10월 Supabase의 인수 발표가 있었어요(공식 블로그). 무료 플랜은 요금 페이지에 그대로 있고, 인수 뒤 요금이 바뀔지는 아직 알려지지 않았어요"
     ],
     "setup": [
       {
-        "text": "CLI 설치 후 로그인",
+        "text": "CLI로 로그인",
         "code": "turso auth login"
       },
       {
-        "text": "DB 생성",
+        "text": "DB 만들기",
         "code": "turso db create my-db"
       }
     ],
@@ -424,8 +424,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Upstash Redis",
     "url": "https://upstash.com/pricing/redis",
     "group": "database",
-    "summary": "HTTP로도 쓰는 서버리스 Redis, 256 MB·월 50만 명령 무료",
-    "description": "요청 단위로 과금되는 서버리스 Redis입니다. REST API를 지원해 Vercel·Cloudflare Workers 같은 엣지 환경에서 캐시, 레이트 리밋, 세션 저장소로 쓰기 좋습니다.",
+    "summary": "HTTP로도 쓰는 서버리스 Redis, 256 MB에 월 50만 명령 무료",
+    "description": "요청 단위로 과금하는 서버리스 Redis예요. REST API가 있어서 Vercel이나 Cloudflare Workers 같은 엣지 환경에서 캐시, 레이트 리밋, 세션 저장소로 쓰기 좋아요.",
     "pricing": "freemium",
     "tags": [
       "Redis",
@@ -457,12 +457,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "REST API로 엣지·서버리스에서 바로 연결",
-      "레이트 리밋 SDK 등 도구가 잘 갖춰짐"
+      "REST API로 엣지와 서버리스에서 바로 연결해요",
+      "레이트 리밋 SDK 같은 도구가 잘 갖춰져 있어요"
     ],
     "catch": [
-      "2025년에 일 1만 명령에서 월 50만 명령 기준으로 바뀌어, 트래픽이 많으면 금방 소진됨",
-      "무료 DB는 계정당 1개뿐"
+      "2025년에 하루 1만 명령에서 월 50만 명령 기준으로 바뀌어서, 트래픽이 많으면 금방 다 써요",
+      "무료 DB는 계정당 1개예요"
     ],
     "checked": "2026-11"
   },
@@ -472,7 +472,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://developers.cloudflare.com/workers/platform/pricing/",
     "group": "database",
     "summary": "Workers에 붙는 SQLite D1(5 GB)과 KV 1 GB 무료",
-    "description": "Cloudflare Workers에서 쓰는 서버리스 SQLite DB(D1)와 키-값 저장소(KV)입니다. 일일 한도 안에서 무료이며 Workers·Pages와 함께 쓰는 구성이 가장 자연스럽습니다.",
+    "description": "Cloudflare Workers에서 쓰는 서버리스 SQLite DB(D1)와 키-값 저장소(KV)예요. 일일 한도 안에서 무료고, Workers나 Pages와 같이 쓸 때 가장 자연스러워요.",
     "pricing": "freemium",
     "tags": [
       "SQLite",
@@ -513,12 +513,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "Workers와 같은 계정·배포 흐름으로 설정이 간단함",
-      "정적 자산 요청은 무제한 무료"
+      "Workers와 같은 계정, 같은 배포 흐름이라 설정이 간단해요",
+      "정적 파일 요청은 무제한 무료예요"
     ],
     "catch": [
-      "한도는 매일 00:00 UTC에 초기화되며 초과 시 해당 작업이 실패함",
-      "KV 쓰기가 하루 1,000회로 적어 쓰기 많은 용도에는 부적합"
+      "한도는 매일 오전 9시(한국 시간)에 초기화되고, 넘으면 해당 작업이 실패해요",
+      "KV 쓰기가 하루 1,000회뿐이라 쓰기가 많은 용도엔 안 맞아요"
     ],
     "checked": "2026-11"
   },
@@ -527,8 +527,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Aiven Free Plan",
     "url": "https://aiven.io/pricing",
     "group": "database",
-    "summary": "PostgreSQL·MySQL·Valkey를 각각 1개씩 주는 관리형 무료 플랜",
-    "description": "Aiven이 PostgreSQL, MySQL, Valkey용으로 제공하는 단일 노드 무료 서비스입니다. 서비스 종류마다 하나씩 만들 수 있고, 실제 서버 인스턴스에 접속하는 방식이라 서버리스 DB와 성격이 다릅니다.",
+    "summary": "PostgreSQL, MySQL, Valkey를 하나씩 주는 관리형 무료 플랜",
+    "description": "Aiven이 PostgreSQL, MySQL, Valkey용으로 주는 단일 노드 무료 서비스예요. 종류마다 하나씩 만들 수 있고, 서버리스가 아니라 실제 서버 인스턴스에 접속하는 방식이에요.",
     "pricing": "free",
     "tags": [
       "Postgres",
@@ -561,13 +561,13 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "전용 VM이라 연결 수나 요청 수 제한 걱정이 적음",
-      "유료 플랜으로 그대로 업그레이드 가능"
+      "전용 VM이라 연결 수나 요청 수 걱정이 적어요",
+      "유료 플랜으로 그대로 올릴 수 있어요"
     ],
     "catch": [
-      "2025년 5월 스토리지가 5 GB에서 1 GB로 줄어듦",
-      "사용하지 않는 인스턴스는 중지될 수 있음",
-      "프로덕션 용도는 권장되지 않음"
+      "2025년 5월에 스토리지가 5 GB에서 1 GB로 줄었어요",
+      "안 쓰는 인스턴스는 중지될 수 있어요",
+      "프로덕션 용도로는 권장하지 않아요"
     ],
     "links": [
       {
@@ -582,8 +582,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Backblaze B2",
     "url": "https://www.backblaze.com/cloud-storage/pricing",
     "group": "storage",
-    "summary": "10 GB 상시 무료 S3 호환 스토리지, egress 월 평균 저장량의 3배 무료",
-    "description": "S3 호환 API를 지원하는 저렴한 오브젝트 스토리지입니다. 처음 10 GB는 항상 무료이고, 전송은 평균 저장량의 3배까지 무료입니다.",
+    "summary": "10 GB 상시 무료 S3 호환 스토리지, 전송은 저장량의 3배까지 무료",
+    "description": "S3 호환 API를 쓰는 저렴한 오브젝트 스토리지예요. 처음 10 GB는 계속 무료고, 월 평균 저장량의 3배까지는 전송도 무료예요.",
     "pricing": "freemium",
     "tags": [
       "S3 호환",
@@ -615,12 +615,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "백업 도구(rclone, Restic 등)와 호환이 폭넓음",
-      "초과 단가가 낮음"
+      "rclone, Restic 같은 백업 도구와 잘 맞아요",
+      "무료 구간을 넘어도 단가가 낮아요"
     ],
     "catch": [
-      "무료 구간을 넘는 저장분은 과금됨",
-      "egress 무료분을 넘으면 GB당 $0.01"
+      "무료 10 GB를 넘는 저장분은 과금돼요",
+      "무료 전송분을 넘으면 GB당 $0.01이 붙어요"
     ],
     "checked": "2026-11"
   },
@@ -629,8 +629,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Google Drive (Google One 무료)",
     "url": "https://one.google.com/about/plans",
     "group": "storage",
-    "summary": "15 GB를 Gmail·Photos와 함께 쓰는 가장 흔한 무료 클라우드",
-    "description": "구글 계정에 기본으로 포함되는 15 GB 저장 공간입니다. Docs·Sheets 협업과 안드로이드 연동이 강점이며 여러 구글 서비스가 같은 용량을 나눠 씁니다.",
+    "summary": "Gmail, Photos와 나눠 쓰는 15 GB, 제일 흔한 무료 클라우드",
+    "description": "구글 계정에 기본으로 들어 있는 15 GB 저장 공간이에요. Docs, Sheets 협업과 안드로이드 연동이 강점이고, 여러 구글 서비스가 같은 용량을 나눠 써요.",
     "pricing": "freemium",
     "tags": [
       "개인 드라이브",
@@ -665,12 +665,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "웹·모바일·데스크톱 앱이 모두 완성도가 높음",
-      "Docs 등 문서 협업이 가능"
+      "웹, 모바일, 데스크톱 앱이 다 잘 만들어져 있어요",
+      "Docs로 문서를 같이 편집할 수 있어요"
     ],
     "catch": [
-      "Gmail과 Photos가 같은 15 GB를 나눠 씀",
-      "종단간 암호화가 아님"
+      "Gmail과 Photos가 같은 15 GB를 같이 써요",
+      "종단간 암호화는 아니에요"
     ],
     "checked": "2026-11"
   },
@@ -679,8 +679,8 @@ OpenAtlas.add("free-cloud", [
     "name": "MEGA",
     "url": "https://mega.io/",
     "group": "storage",
-    "summary": "기본 20 GB와 종단간 암호화를 주는 클라우드 드라이브",
-    "description": "뉴질랜드 기반의 종단간 암호화 클라우드 스토리지입니다. 무료 계정은 20 GB를 제공하며 데스크톱·모바일 동기화 앱을 지원합니다.",
+    "summary": "기본 20 GB에 종단간 암호화까지 주는 클라우드 드라이브",
+    "description": "뉴질랜드 기반의 종단간 암호화 클라우드 스토리지예요. 무료 계정에 20 GB를 주고, 데스크톱과 모바일 동기화 앱도 있어요.",
     "pricing": "freemium",
     "tags": [
       "개인 드라이브",
@@ -724,12 +724,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "무료 용량이 큰 편이고 E2EE가 기본",
-      "크로스 플랫폼 동기화 앱 제공"
+      "무료 용량이 큰 편이고 E2EE가 기본이에요",
+      "여러 플랫폼용 동기화 앱이 있어요"
     ],
     "catch": [
-      "요금 페이지는 무료 계정의 전송량을 \"Limited\"로만 표기하고 구체적 수치를 공개하지 않음. 대용량 반복 다운로드는 제한될 수 있음",
-      "휴지통은 7~30일 사이로 자동 비워짐"
+      "요금 페이지가 무료 계정의 전송량을 \"Limited\"로만 적고 수치는 공개하지 않아요. 큰 파일을 반복해서 받으면 막힐 수 있어요",
+      "휴지통은 7~30일 뒤에 자동으로 비워져요"
     ],
     "checked": "2026-12"
   },
@@ -738,8 +738,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Koofr",
     "url": "https://koofr.eu/pricing/",
     "group": "storage",
-    "summary": "10 GB 무료에 다른 클라우드까지 한곳에서 연결하는 유럽 드라이브",
-    "description": "EU 기반 클라우드 스토리지로 10 GB 무료 플랜을 제공합니다. Google Drive·Dropbox 같은 외부 클라우드를 연결해 한 화면에서 관리할 수 있고, 이 연결분은 용량 제한에 포함되지 않습니다.",
+    "summary": "10 GB 무료에 다른 클라우드까지 한곳에 붙이는 유럽 드라이브",
+    "description": "EU 기반 클라우드 스토리지로 무료 10 GB를 줘요. Google Drive나 Dropbox 같은 외부 클라우드를 연결해 한 화면에서 볼 수 있고, 연결한 용량은 무료 한도에 들어가지 않아요.",
     "pricing": "freemium",
     "tags": [
       "개인 드라이브",
@@ -775,12 +775,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "WebDAV 등 표준 프로토콜 지원",
-      "여러 클라우드를 한곳에서 관리"
+      "WebDAV 같은 표준 프로토콜을 지원해요",
+      "여러 클라우드를 한곳에서 관리할 수 있어요"
     ],
     "catch": [
-      "기본 저장은 E2EE가 아님",
-      "무료 용량 이상은 유료"
+      "기본 저장은 E2EE가 아니에요",
+      "10 GB를 넘으면 유료예요"
     ],
     "checked": "2026-11"
   },
@@ -789,8 +789,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Proton Drive",
     "url": "https://proton.me/drive/pricing",
     "group": "storage",
-    "summary": "5 GB 무료, 전부 종단간 암호화된 프라이버시 드라이브",
-    "description": "Proton 계정에 포함되는 종단간 암호화 클라우드 스토리지입니다. 스위스 기반이며 Proton Mail 등과 같은 계정으로 이용합니다.",
+    "summary": "5 GB 무료, 파일 전부 종단간 암호화되는 프라이버시 드라이브",
+    "description": "Proton 계정에 들어 있는 종단간 암호화 클라우드 스토리지예요. 스위스 회사가 운영하고, Proton Mail 같은 서비스와 계정을 같이 써요.",
     "pricing": "freemium",
     "tags": [
       "개인 드라이브",
@@ -825,12 +825,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "모든 파일이 E2EE이며 클라이언트 코드가 공개됨",
-      "Proton Mail 등 다른 서비스와 계정 통합"
+      "모든 파일이 E2EE고 클라이언트 코드가 공개돼 있어요",
+      "Proton Mail 등과 계정을 같이 써요"
     ],
     "catch": [
-      "무료 용량이 작은 편",
-      "기능이 구글 드라이브만큼 풍부하지는 않음"
+      "무료 용량이 작은 편이에요",
+      "기능은 구글 드라이브만큼 풍부하지 않아요"
     ],
     "checked": "2026-11"
   },
@@ -839,8 +839,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Filen",
     "url": "https://filen.io/",
     "group": "storage",
-    "summary": "10 GB 무료 종단간 암호화 드라이브, 무제한 대역폭",
-    "description": "독일 기반의 제로 지식 종단간 암호화 클라우드입니다. 무료 계정에 10 GB가 제공되며 유료 플랜과 동일한 암호화가 적용됩니다.",
+    "summary": "10 GB 무료 종단간 암호화 드라이브, 대역폭 제한 없음",
+    "description": "독일 기반의 제로 지식 종단간 암호화 클라우드예요. 무료 계정에 10 GB를 주고, 유료 플랜과 같은 암호화를 써요.",
     "pricing": "freemium",
     "tags": [
       "개인 드라이브",
@@ -876,13 +876,13 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "무료인데 10 GB와 E2EE를 모두 제공",
-      "동기화 앱과 CLI 지원"
+      "무료인데 10 GB와 E2EE를 둘 다 줘요",
+      "동기화 앱과 CLI가 있어요"
     ],
     "catch": [
-      "무료 계정은 3개월간 로그인하지 않으면 데이터가 삭제됨(공식 문서). 삭제 전 안내 메일이 오지만 석 달에 한 번은 로그인해야 함",
-      "무료 10 GB는 가입 시 한 번만 지급됨. VPN·프록시로 가입하면 계정은 만들어져도 무료 용량이 지급되지 않음(공식 블로그)",
-      "요금 정책이 자주 바뀌는 신생 서비스"
+      "무료 계정은 3개월 동안 로그인하지 않으면 데이터가 지워져요(공식 문서). 삭제 전에 안내 메일이 오지만, 석 달에 한 번은 로그인해야 해요",
+      "무료 10 GB는 가입할 때 한 번만 줘요. VPN이나 프록시로 가입하면 계정은 만들어져도 용량이 안 들어와요(공식 블로그)",
+      "요금 정책이 자주 바뀌는 신생 서비스예요"
     ],
     "checked": "2026-12"
   },
@@ -891,8 +891,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Vercel Hobby",
     "url": "https://vercel.com/docs/plans/hobby",
     "group": "hosting",
-    "summary": "Next.js 최적 호스팅, 월 100 GB 전송 (비상업 용도)",
-    "description": "Next.js 제작사의 호스팅으로 Git 푸시 즉시 배포와 프리뷰 배포를 제공합니다. Hobby 플랜은 개인·비상업적 용도로만 쓸 수 있습니다.",
+    "summary": "Next.js 만든 곳의 호스팅, 월 100 GB 전송 (비상업 용도)",
+    "description": "Next.js를 만든 회사의 호스팅이에요. Git에 푸시하면 바로 배포되고 프리뷰 배포도 만들어 줘요. Hobby 플랜은 개인, 비상업 용도로만 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "Next.js",
@@ -929,12 +929,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "Git 연동 배포와 프리뷰 URL이 매우 편함",
-      "Next.js 기능을 가장 먼저 지원"
+      "Git 연동 배포와 프리뷰 URL이 아주 편해요",
+      "Next.js 새 기능을 가장 먼저 지원해요"
     ],
     "catch": [
-      "Hobby는 비상업 개인 용도 전용 (상업 사용은 Pro 필요)",
-      "한도 초과 시 30일 대기가 필요하며 추가 구매 불가"
+      "Hobby는 비상업 개인 용도 전용이에요. 상업 용도는 Pro가 필요해요",
+      "한도를 넘으면 30일을 기다려야 하고 추가 구매도 안 돼요"
     ],
     "setup": [
       {
@@ -949,8 +949,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Netlify Free",
     "url": "https://www.netlify.com/pricing/",
     "group": "hosting",
-    "summary": "월 300 크레딧 기반 무료 호스팅, 배포 프리뷰 무제한",
-    "description": "정적 사이트와 함수를 Git 연동으로 배포합니다. 현재는 배포·컴퓨트·대역폭·요청을 하나의 크레딧 풀로 합산하는 방식이며, 무료 플랜은 월 300 크레딧까지 쓸 수 있습니다.",
+    "summary": "월 300 크레딧으로 쓰는 무료 호스팅, 배포 프리뷰 무제한",
+    "description": "정적 사이트와 함수를 Git 연동으로 배포해요. 지금은 배포, 컴퓨트, 대역폭, 요청을 크레딧 하나로 합산하고, 무료 플랜은 월 300 크레딧까지 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "정적 사이트",
@@ -986,12 +986,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "하나의 크레딧 풀이라 지표를 따로 볼 필요가 없음",
-      "배포 프리뷰가 무제한이며 글로벌 CDN 포함"
+      "크레딧 풀이 하나라 지표를 따로따로 볼 필요가 없어요",
+      "배포 프리뷰가 무제한이고 글로벌 CDN도 들어 있어요"
     ],
     "catch": [
-      "월 300 크레딧이 한도라 트래픽이 큰 사이트엔 부족할 수 있음",
-      "크레딧 환산 비율과 플랜 구성이 자주 개편되어 신청 전 요금 페이지와 대조해야 함"
+      "월 300 크레딧이 한도라 트래픽 큰 사이트엔 모자랄 수 있어요",
+      "크레딧 환산과 플랜 구성이 자주 바뀌니 가입 전에 요금 페이지를 다시 확인하세요"
     ],
     "checked": "2026-12"
   },
@@ -1000,8 +1000,8 @@ OpenAtlas.add("free-cloud", [
     "name": "GitHub Pages",
     "url": "https://docs.github.com/en/pages",
     "group": "hosting",
-    "summary": "저장소 하나로 정적 사이트를 무료 호스팅하는 가장 단순한 방법",
-    "description": "GitHub 저장소의 정적 파일을 그대로 서비스합니다. Jekyll 빌드와 GitHub Actions 배포를 지원하고 사용자 정의 도메인도 연결할 수 있습니다.",
+    "summary": "저장소 하나로 끝나는 가장 단순한 정적 사이트 호스팅",
+    "description": "GitHub 저장소의 정적 파일을 그대로 서비스해요. Jekyll 빌드와 GitHub Actions 배포를 지원하고, 내 도메인도 연결할 수 있어요.",
     "pricing": "free",
     "tags": [
       "정적 사이트",
@@ -1032,12 +1032,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "설정이 거의 없고 완전 무료",
-      "커스텀 도메인과 HTTPS 지원"
+      "설정이 거의 없고 완전 무료예요",
+      "커스텀 도메인과 HTTPS를 지원해요"
     ],
     "catch": [
-      "정적 사이트 전용으로 서버 코드는 못 돌림",
-      "상업적 서비스 호스팅 용도는 이용 정책상 제한됨"
+      "정적 사이트 전용이라 서버 코드는 못 돌려요",
+      "이용 정책상 상업 서비스를 호스팅하는 용도는 제한돼요"
     ],
     "checked": "2026-11"
   },
@@ -1046,8 +1046,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Firebase Hosting",
     "url": "https://firebase.google.com/pricing",
     "group": "hosting",
-    "summary": "Spark 플랜에서 10 GB 저장, 하루 360 MB 전송",
-    "description": "구글 CDN 위에서 정적 사이트와 SPA를 배포하는 서비스입니다. Spark(무료) 플랜에서 사용할 수 있고 프리뷰 채널과 커스텀 도메인을 지원합니다.",
+    "summary": "Spark 플랜에서 저장 10 GB, 전송 하루 360 MB",
+    "description": "구글 CDN으로 정적 사이트와 SPA를 배포하는 서비스예요. 무료 Spark 플랜에서 쓸 수 있고, 프리뷰 채널과 커스텀 도메인을 지원해요.",
     "pricing": "freemium",
     "tags": [
       "정적 사이트",
@@ -1079,16 +1079,16 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "firebase CLI로 한 줄 배포",
-      "Firebase 인증·DB와 함께 쓰기 쉬움"
+      "firebase CLI 한 줄로 배포돼요",
+      "Firebase 인증, DB와 같이 쓰기 쉬워요"
     ],
     "catch": [
-      "하루 360 MB 전송은 트래픽 있는 사이트에는 빠듯함",
-      "Cloud Functions 등은 Spark에서 쓸 수 없음 (Blaze 필요)"
+      "하루 360 MB 전송은 방문자가 있는 사이트엔 빠듯해요",
+      "Cloud Functions 등은 Spark에서 못 써요. Blaze 플랜이 필요해요"
     ],
     "setup": [
       {
-        "text": "초기화 후 배포",
+        "text": "초기화하고 배포",
         "code": "firebase init hosting && firebase deploy"
       }
     ],
@@ -1099,8 +1099,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Neocities",
     "url": "https://neocities.org/",
     "group": "hosting",
-    "summary": "1 GB·월 200 GB 대역폭 무료의 레트로 웹 호스팅",
-    "description": "손으로 만든 개인 홈페이지에 특화된 정적 호스팅입니다. 웹 에디터와 업로드로 간편히 올릴 수 있습니다.",
+    "summary": "1 GB에 월 200 GB 대역폭까지 무료인 레트로 웹 호스팅",
+    "description": "손으로 만드는 개인 홈페이지를 위한 정적 호스팅이에요. 웹 에디터로 쓰거나 파일을 올려서 간단히 배포해요.",
     "pricing": "freemium",
     "tags": [
       "정적 사이트",
@@ -1132,12 +1132,12 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "MIT",
     "pros": [
-      "가입만 하면 바로 업로드할 수 있음",
-      "대역폭 한도가 넉넉함"
+      "가입하면 바로 올릴 수 있어요",
+      "대역폭 한도가 넉넉해요"
     ],
     "catch": [
-      "무료 계정은 올릴 수 있는 파일 형식이 제한됨",
-      "커스텀 도메인은 유료 (Supporter)"
+      "무료 계정은 올릴 수 있는 파일 형식이 제한돼요",
+      "커스텀 도메인은 유료(Supporter)예요"
     ],
     "checked": "2026-11"
   },
@@ -1147,7 +1147,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://firebase.google.com/pricing",
     "group": "baas",
     "summary": "인증 5만 MAU와 Firestore를 카드 없이 쓰는 구글 BaaS",
-    "description": "Firebase의 무료(Spark) 플랜입니다. 인증, Firestore, 호스팅을 무료 할당량 내에서 쓸 수 있습니다.",
+    "description": "Firebase의 무료 Spark 플랜이에요. 무료 할당량 안에서 인증, Firestore, 호스팅을 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "BaaS",
@@ -1186,13 +1186,13 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "모바일 SDK가 풍부하고 문서가 많음",
-      "카드 없이 시작 가능"
+      "모바일 SDK가 풍부하고 문서가 많아요",
+      "카드 없이 시작할 수 있어요"
     ],
     "catch": [
-      "Cloud Storage와 Cloud Functions는 Spark에서 쓸 수 없고 Blaze(종량제) 필요",
-      "SMS 전화 인증은 Spark에서 제공되지 않음",
-      "구글 종속 구조"
+      "Cloud Storage와 Cloud Functions는 Spark에서 못 쓰고 Blaze(종량제)가 필요해요",
+      "SMS 전화 인증은 Spark에 없어요",
+      "구글 생태계에 묶이는 구조예요"
     ],
     "checked": "2026-11"
   },
@@ -1201,8 +1201,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Appwrite Cloud",
     "url": "https://appwrite.io/pricing",
     "group": "baas",
-    "summary": "오픈소스 BaaS, 75K MAU·2 GB 저장 무료",
-    "description": "인증, 데이터베이스, 스토리지, 함수를 제공하는 오픈소스 백엔드입니다. Cloud 무료 플랜 또는 셀프 호스팅 둘 다 가능합니다.",
+    "summary": "오픈소스 BaaS, 75K MAU와 2 GB 저장 무료",
+    "description": "인증, 데이터베이스, 스토리지, 함수를 한꺼번에 주는 오픈소스 백엔드예요. Cloud 무료 플랜으로 쓰거나 직접 셀프 호스팅할 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "BaaS",
@@ -1241,12 +1241,12 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "BSD-3-Clause",
     "pros": [
-      "언제든 셀프 호스팅으로 옮길 수 있음",
-      "SDK 지원 언어가 다양함"
+      "언제든 셀프 호스팅으로 옮길 수 있어요",
+      "SDK가 지원하는 언어가 많아요"
     ],
     "catch": [
-      "무료 프로젝트는 1주일 비활성 시 일시정지됨",
-      "한도 초과 시 프로젝트가 읽기 전용으로 동결됨"
+      "무료 프로젝트는 일주일 동안 활동이 없으면 일시정지돼요",
+      "한도를 넘으면 프로젝트가 읽기 전용으로 멈춰요"
     ],
     "setup": [
       {
@@ -1261,8 +1261,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Convex",
     "url": "https://www.convex.dev/pricing",
     "group": "baas",
-    "summary": "실시간 반응형 백엔드, 함수 호출 100만 건/월 무료",
-    "description": "TypeScript로 작성하는 서버 함수와 실시간 DB를 묶은 백엔드 플랫폼입니다. 쿼리 결과가 자동으로 실시간 갱신됩니다.",
+    "summary": "실시간으로 갱신되는 백엔드, 함수 호출 월 100만 건 무료",
+    "description": "TypeScript로 짜는 서버 함수와 실시간 DB를 묶은 백엔드 플랫폼이에요. 쿼리 결과가 바뀌면 화면이 자동으로 갱신돼요.",
     "pricing": "freemium",
     "tags": [
       "BaaS",
@@ -1298,12 +1298,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "실시간 동기화가 기본 동작",
-      "타입 안전한 클라이언트 코드 생성"
+      "실시간 동기화가 기본으로 돼요",
+      "타입이 안전한 클라이언트 코드를 만들어 줘요"
     ],
     "catch": [
-      "Convex 전용 API라 다른 서비스로 이전이 어려움",
-      "무료 플랜은 백업과 커스텀 도메인 미포함"
+      "Convex 전용 API라 다른 서비스로 옮기기 어려워요",
+      "무료 플랜엔 백업과 커스텀 도메인이 없어요"
     ],
     "checked": "2026-11"
   },
@@ -1312,8 +1312,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Clerk Hobby",
     "url": "https://clerk.com/pricing",
     "group": "baas",
-    "summary": "사전 제작 로그인 UI와 MRU 5만 명까지 무료 인증",
-    "description": "가입·로그인·프로필 UI를 컴포넌트로 제공하는 인증 서비스입니다. Hobby 플랜은 카드 없이 쓸 수 있습니다.",
+    "summary": "미리 만들어진 로그인 UI와 MRU 5만 명까지 무료 인증",
+    "description": "가입, 로그인, 프로필 화면을 컴포넌트로 주는 인증 서비스예요. Hobby 플랜은 카드 없이 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "인증",
@@ -1344,12 +1344,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "프런트엔드 컴포넌트로 몇 분 만에 인증 구현",
-      "커스텀 도메인 포함"
+      "프런트엔드 컴포넌트로 몇 분 만에 인증을 붙여요",
+      "커스텀 도메인이 포함돼요"
     ],
     "catch": [
-      "MFA, 패스키, SMS 코드, 브랜딩 제거는 무료 플랜에 없음",
-      "MRU는 가입 후 재방문한 사용자 기준"
+      "MFA, 패스키, SMS 코드, 브랜딩 제거는 무료 플랜에 없어요",
+      "MRU는 가입한 뒤 다시 방문한 사용자만 세요"
     ],
     "checked": "2026-11"
   },
@@ -1359,7 +1359,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://auth0.com/pricing",
     "group": "baas",
     "summary": "월 25,000 MAU까지 무료인 인증 플랫폼, 패스키 지원",
-    "description": "Okta의 인증 서비스 Auth0의 무료 플랜입니다. 소셜 로그인과 패스키 등 주요 기능이 포함됩니다.",
+    "description": "Okta의 인증 서비스 Auth0의 무료 플랜이에요. 소셜 로그인과 패스키 같은 주요 기능이 들어 있어요.",
     "pricing": "freemium",
     "tags": [
       "인증",
@@ -1390,12 +1390,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "표준 OIDC·OAuth 지원과 문서가 풍부",
-      "소셜 연결이 무제한"
+      "표준 OIDC와 OAuth를 지원하고 문서가 풍부해요",
+      "소셜 연결 수에 제한이 없어요"
     ],
     "catch": [
-      "커스텀 도메인은 카드 인증이 필요",
-      "무료 플랜은 커뮤니티 지원만 제공"
+      "커스텀 도메인은 카드 인증이 필요해요",
+      "무료 플랜은 커뮤니티 지원만 있어요"
     ],
     "checked": "2026-11"
   },
@@ -1404,8 +1404,8 @@ OpenAtlas.add("free-cloud", [
     "name": "GitLab CI/CD (Free)",
     "url": "https://about.gitlab.com/pricing/",
     "group": "devtools",
-    "summary": "월 400 컴퓨트 분과 프로젝트당 10 GiB 저장",
-    "description": "GitLab.com Free 티어에서 쓰는 CI/CD와 저장소 호스팅입니다. 자체 러너를 연결하면 분 수 제한이 없습니다.",
+    "summary": "월 400 컴퓨트 분에 프로젝트당 10 GiB 저장",
+    "description": "GitLab.com Free 티어의 CI/CD와 저장소 호스팅이에요. 자체 러너를 연결하면 분 수 제한 없이 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "CI/CD",
@@ -1437,12 +1437,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "자체 러너는 분 수 제한 없음",
-      "이슈·레지스트리까지 통합"
+      "자체 러너는 분 수 제한이 없어요",
+      "이슈와 레지스트리까지 한곳에 있어요"
     ],
     "catch": [
-      "공유 러너 분량이 적음",
-      "비공개 그룹은 5명까지만 무료"
+      "공유 러너 분량이 적어요",
+      "비공개 그룹은 5명까지만 무료예요"
     ],
     "checked": "2026-11"
   },
@@ -1451,8 +1451,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Cloudflare Tunnel & Zero Trust Free",
     "url": "https://www.cloudflare.com/plans/zero-trust-services/",
     "group": "devtools",
-    "summary": "포트 개방 없이 로컬 서비스를 공개하는 터널, 50명까지 무료",
-    "description": "cloudflared가 아웃바운드로 연결해 홈서버나 로컬 개발 서버를 포트포워딩 없이 도메인으로 노출합니다. Zero Trust 무료 플랜은 50명까지 쓸 수 있습니다.",
+    "summary": "포트를 열지 않고 로컬 서비스를 공개하는 터널, 50명까지 무료",
+    "description": "cloudflared가 바깥쪽으로 연결을 만들어서, 홈서버나 로컬 개발 서버를 포트포워딩 없이 도메인으로 노출해요. Zero Trust 무료 플랜은 50명까지 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "터널",
@@ -1487,12 +1487,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "공인 IP나 포트 개방이 필요 없음",
-      "Access로 로그인 보호를 얹을 수 있음"
+      "공인 IP나 포트 개방이 필요 없어요",
+      "Access를 얹어서 로그인 보호를 걸 수 있어요"
     ],
     "catch": [
-      "HTTP/S 중심이며 SSH·TCP는 별도 설정이 필요",
-      "도메인을 Cloudflare에 등록해야 편함"
+      "HTTP/S 위주라 SSH나 TCP는 따로 설정해야 해요",
+      "도메인을 Cloudflare에 등록해 두는 편이 편해요"
     ],
     "setup": [
       {
@@ -1507,8 +1507,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Sentry Developer",
     "url": "https://sentry.io/pricing/",
     "group": "devtools",
-    "summary": "월 5,000 에러까지 무료인 에러 추적, 1인용",
-    "description": "에러와 성능 모니터링을 제공하는 Sentry의 무료 Developer 플랜입니다. 개인 프로젝트와 소규모 앱에 적합합니다.",
+    "summary": "월 5,000 에러까지 무료인 1인용 에러 추적",
+    "description": "에러와 성능을 모니터링하는 Sentry의 무료 Developer 플랜이에요. 개인 프로젝트나 작은 앱에 맞아요.",
     "pricing": "freemium",
     "tags": [
       "에러 추적",
@@ -1539,12 +1539,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "SDK가 거의 모든 언어를 지원",
-      "스택트레이스와 릴리스 추적이 강력"
+      "거의 모든 언어의 SDK가 있어요",
+      "스택트레이스와 릴리스 추적이 잘돼요"
     ],
     "catch": [
-      "사용자 1명으로 협업은 불가",
-      "이벤트 한도가 작아 노이즈가 많으면 금방 소진"
+      "사용자가 1명뿐이라 같이 쓰기는 어려워요",
+      "이벤트 한도가 작아서 노이즈가 많으면 금방 바닥나요"
     ],
     "checked": "2026-11"
   },
@@ -1553,8 +1553,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Grafana Cloud Free",
     "url": "https://grafana.com/pricing/",
     "group": "devtools",
-    "summary": "메트릭 1만 시리즈·로그 50 GB 상시 무료 관측 스택",
-    "description": "메트릭, 로그, 트레이스, 프로파일을 한곳에서 보는 Grafana의 호스티드 서비스입니다. 무료 플랜은 상시 무료입니다.",
+    "summary": "메트릭 1만 시리즈, 로그 50 GB까지 계속 무료인 관측 스택",
+    "description": "메트릭, 로그, 트레이스, 프로파일을 한곳에서 보는 Grafana의 호스티드 서비스예요. 무료 플랜은 기간 제한이 없어요.",
     "pricing": "freemium",
     "tags": [
       "관측성",
@@ -1593,12 +1593,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "홈서버·소규모 서비스 관측에 충분한 한도",
-      "Prometheus·Loki·Tempo 표준 호환"
+      "홈서버나 작은 서비스를 보기엔 한도가 충분해요",
+      "Prometheus, Loki, Tempo 표준과 호환돼요"
     ],
     "catch": [
-      "보관 기간 14일",
-      "사용자 3명까지만 활성"
+      "데이터 보관 기간이 14일이에요",
+      "활성 사용자는 3명까지예요"
     ],
     "checked": "2026-11"
   },
@@ -1608,7 +1608,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://uptimerobot.com/pricing/",
     "group": "devtools",
     "summary": "모니터 50개를 5분 간격으로 무료 감시",
-    "description": "웹사이트와 포트의 가동 여부를 점검하고 알림을 보내는 서비스입니다. 무료 플랜은 개인·상업 프로젝트 모두 쓸 수 있다고 안내합니다.",
+    "description": "웹사이트와 포트가 살아 있는지 점검하고 알림을 보내 주는 서비스예요. 무료 플랜은 개인과 상업 프로젝트 모두 쓸 수 있다고 안내해요.",
     "pricing": "freemium",
     "tags": [
       "업타임",
@@ -1641,12 +1641,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "설정이 매우 간단",
-      "개인·상업 프로젝트 모두 대상"
+      "설정이 아주 간단해요",
+      "개인, 상업 프로젝트 모두 쓸 수 있어요"
     ],
     "catch": [
-      "점검 간격이 5분으로 길음",
-      "고급 알림·상태 페이지는 유료"
+      "점검 간격이 5분으로 긴 편이에요",
+      "고급 알림과 상태 페이지는 유료예요"
     ],
     "checked": "2026-11"
   },
@@ -1655,8 +1655,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Tailscale Personal",
     "url": "https://tailscale.com/pricing",
     "group": "devtools",
-    "summary": "6명·기기 무제한 무료 WireGuard 메시 VPN",
-    "description": "WireGuard 기반 메시 VPN으로 집·클라우드 기기를 사설망처럼 연결합니다. 무료 Personal 플랜은 홈랩과 개인 용도를 위한 것입니다.",
+    "summary": "사용자 6명, 기기 무제한 무료 WireGuard 메시 VPN",
+    "description": "WireGuard 기반 메시 VPN으로 집과 클라우드의 기기를 사설망처럼 이어 줘요. 무료 Personal 플랜은 홈랩과 개인 용도를 위한 거예요.",
     "pricing": "freemium",
     "tags": [
       "VPN",
@@ -1693,16 +1693,16 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "설정이 매우 쉬운 NAT 통과 VPN",
-      "개인 기기 수에 제한이 없음"
+      "NAT 뒤에 있어도 설정이 아주 쉬워요",
+      "개인 기기 수에 제한이 없어요"
     ],
     "catch": [
-      "개인·홈랩 용도 중심 플랜이며 팀 기능은 유료",
-      "로그인에 외부 ID 제공자(구글 등)가 필요"
+      "개인, 홈랩 위주 플랜이라 팀 기능은 유료예요",
+      "로그인에 구글 같은 외부 ID 제공자가 필요해요"
     ],
     "setup": [
       {
-        "text": "설치 후 로그인",
+        "text": "설치하고 로그인",
         "code": "curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up"
       }
     ],
@@ -1713,8 +1713,8 @@ OpenAtlas.add("free-cloud", [
     "name": "pCloud",
     "url": "https://www.pcloud.com/",
     "group": "storage",
-    "summary": "스위스 기반, 가입 후 미션으로 최대 10 GB까지 늘리는 드라이브",
-    "description": "스위스 기반 클라우드 스토리지로 유럽·미국 데이터센터 중 저장 위치를 고를 수 있습니다. 무료 Basic 플랜은 가입 시 2 GB를 주고, 튜토리얼 완료와 친구 초대 등으로 최대 10 GB까지 늘릴 수 있습니다.",
+    "summary": "스위스 드라이브, 가입 2 GB에서 미션을 깨면 최대 10 GB",
+    "description": "스위스 기반 클라우드 스토리지로, 유럽이나 미국 데이터센터 중 저장 위치를 고를 수 있어요. 무료 Basic 플랜은 가입하면 2 GB를 주고, 튜토리얼 완료나 친구 초대 같은 미션으로 최대 10 GB까지 늘어나요.",
     "pricing": "freemium",
     "tags": [
       "클라우드 드라이브",
@@ -1750,12 +1750,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "데스크톱 가상 드라이브와 모바일 자동 백업 지원",
-      "데이터센터 위치(EU/US)를 선택 가능"
+      "데스크톱 가상 드라이브와 모바일 자동 백업이 있어요",
+      "데이터센터를 EU나 US 중에 고를 수 있어요"
     ],
     "catch": [
-      "무료 계정은 12개월간 활동이 없으면 계정과 파일이 삭제됨(공식 안내). 로그인만 해도 타이머가 초기화됨",
-      "종단간 암호화(Crypto)는 유료 부가 기능이며 무료 플랜의 10 GB는 미션을 완료해야 채워짐"
+      "무료 계정은 12개월 동안 활동이 없으면 계정과 파일이 지워져요(공식 안내). 로그인만 해도 타이머가 초기화돼요",
+      "종단간 암호화(Crypto)는 유료 부가 기능이고, 10 GB는 미션을 다 해야 채워져요"
     ],
     "links": [
       {
@@ -1774,8 +1774,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Microsoft OneDrive",
     "url": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
     "group": "storage",
-    "summary": "Windows에 기본 통합된 5 GB 무료 클라우드",
-    "description": "Microsoft 계정만 있으면 5 GB를 무료로 쓰는 클라우드 스토리지입니다. Windows 폴더 백업과 모바일 사진 업로드가 기본 통합되어 있고 Office 웹앱으로 문서를 바로 편집할 수 있습니다.",
+    "summary": "Windows에 기본으로 붙어 있는 5 GB 무료 클라우드",
+    "description": "Microsoft 계정만 있으면 5 GB를 무료로 쓰는 클라우드 스토리지예요. Windows 폴더 백업과 모바일 사진 업로드가 기본으로 연결되고, Office 웹앱으로 문서를 바로 고칠 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "클라우드 드라이브",
@@ -1810,12 +1810,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "Windows·Office와 바로 연동",
-      "Office 웹앱으로 문서 무료 편집"
+      "Windows와 Office에 바로 연동돼요",
+      "Office 웹앱으로 문서를 무료로 편집해요"
     ],
     "catch": [
-      "5 GB는 파일, 사진, Outlook.com 첨부가 함께 쓰는 용량임",
-      "종단간 암호화가 아니므로 민감한 파일에는 부적합함"
+      "5 GB를 파일, 사진, Outlook.com 첨부가 같이 써요",
+      "종단간 암호화가 아니라서 민감한 파일은 피하는 게 좋아요"
     ],
     "links": [
       {
@@ -1831,7 +1831,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://www.prisma.io/pricing",
     "group": "database",
     "summary": "카드 없이 DB 50개, 월 20만 작업까지 주는 서버리스 Postgres",
-    "description": "Prisma가 운영하는 서버리스 Postgres입니다. 무료 플랜은 요금이 0원으로 고정(Spend limit $0)되어 초과 과금이 생기지 않고, 연결 풀링과 Prisma Studio가 모든 플랜에 포함됩니다.",
+    "description": "Prisma가 운영하는 서버리스 Postgres예요. 무료 플랜은 요금이 0원으로 고정(Spend limit $0)돼서 초과 과금이 없고, 연결 풀링과 Prisma Studio가 모든 플랜에 들어 있어요.",
     "pricing": "freemium",
     "tags": [
       "Postgres",
@@ -1867,12 +1867,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "무료 플랜은 요금이 $0로 고정되어 과금 사고가 없음",
-      "연결 풀링과 Prisma ORM 연동이 기본"
+      "요금이 $0로 고정돼서 과금 사고가 없어요",
+      "연결 풀링과 Prisma ORM 연동이 기본이에요"
     ],
     "catch": [
-      "무료 플랜은 백업이 없음",
-      "월 20만 작업과 2 GB를 넘기면 유료 플랜이 필요함"
+      "무료 플랜에는 백업이 없어요",
+      "월 20만 작업이나 2 GB를 넘으면 유료 플랜이 필요해요"
     ],
     "links": [
       {
@@ -1887,8 +1887,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Redis Cloud Free",
     "url": "https://redis.io/pricing/",
     "group": "database",
-    "summary": "30 MB 단일 DB를 주는 공식 관리형 Redis",
-    "description": "Redis 공식 클라우드의 무료 플랜입니다. 공유 인프라의 30 MB 단일 데이터베이스를 상시 무료로 제공하며 AWS·Azure·GCP 리전에서 고를 수 있습니다.",
+    "summary": "30 MB 단일 DB를 주는 Redis 공식 관리형 서비스",
+    "description": "Redis 공식 클라우드의 무료 플랜이에요. 공유 인프라의 30 MB 단일 데이터베이스를 계속 무료로 주고, AWS, Azure, GCP 리전 중에서 고를 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "Redis",
@@ -1920,12 +1920,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "공식 Redis라 호환성 걱정이 없음",
-      "캐시·세션 저장용 학습에 충분함"
+      "공식 Redis라 호환성 걱정이 없어요",
+      "캐시나 세션 저장을 배우기엔 충분해요"
     ],
     "catch": [
-      "30 MB와 단일 DB라 실서비스 캐시로는 작음",
-      "지원은 커뮤니티뿐이고 SLA는 best effort임"
+      "30 MB에 DB 하나라 실서비스 캐시로는 작아요",
+      "지원은 커뮤니티뿐이고 SLA는 best effort예요"
     ],
     "checked": "2026-12"
   },
@@ -1935,7 +1935,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://www.pinecone.io/pricing/",
     "group": "database",
     "summary": "벡터 DB 2 GB를 무료로 쓰는 Starter 플랜",
-    "description": "관리형 벡터 데이터베이스 Pinecone의 무료 플랜입니다. 벡터·문서 인덱스, 통합 임베딩과 리랭킹, Assistant까지 쓸 수 있어 RAG 프로토타입에 맞습니다.",
+    "description": "관리형 벡터 데이터베이스 Pinecone의 무료 플랜이에요. 벡터와 문서 인덱스, 통합 임베딩과 리랭킹, Assistant까지 쓸 수 있어서 RAG 프로토타입에 맞아요.",
     "pricing": "freemium",
     "tags": [
       "벡터 DB",
@@ -1971,12 +1971,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "통합 임베딩으로 임베딩 모델을 따로 호스팅할 필요가 없음",
-      "12월 31일까지 임베딩 토큰이 2배(프로모션)"
+      "통합 임베딩이라 임베딩 모델을 따로 띄우지 않아도 돼요",
+      "12월 31일까지 임베딩 토큰이 2배예요(프로모션)"
     ],
     "catch": [
-      "Starter는 us-east-1 한 곳만 지원하고 프로젝트는 1개임",
-      "저장·읽기·쓰기 한도를 넘기면 Builder($20/월) 이상으로 올려야 함"
+      "Starter는 us-east-1 한 곳만 되고 프로젝트도 1개예요",
+      "저장, 읽기, 쓰기 한도를 넘으면 Builder($20/월) 이상으로 올려야 해요"
     ],
     "checked": "2026-12"
   },
@@ -1985,8 +1985,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Qdrant Cloud Free",
     "url": "https://qdrant.tech/pricing/",
     "group": "database",
-    "summary": "카드 없는 1 GB RAM 벡터 DB 클러스터, 오픈소스",
-    "description": "오픈소스 벡터 검색 엔진 Qdrant의 관리형 무료 클러스터입니다. 단일 노드 1개를 상시 무료로 주며 선택된 모델은 클라우드 추론도 무료입니다.",
+    "summary": "카드 없이 쓰는 1 GB RAM 벡터 DB 클러스터, 오픈소스",
+    "description": "오픈소스 벡터 검색 엔진 Qdrant의 관리형 무료 클러스터예요. 단일 노드 1개를 계속 무료로 주고, 일부 모델은 클라우드 추론도 무료예요.",
     "pricing": "freemium",
     "tags": [
       "벡터 DB",
@@ -2024,12 +2024,12 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "Apache-2.0",
     "pros": [
-      "같은 엔진을 로컬·Docker로 그대로 쓸 수 있음",
-      "선택된 모델의 클라우드 추론이 무료"
+      "같은 엔진을 로컬이나 Docker에서 그대로 쓸 수 있어요",
+      "선택된 모델은 클라우드 추론이 무료예요"
     ],
     "catch": [
-      "유휴 무료 클러스터는 1주 뒤 자동 중지되고 4주간 재활성화하지 않으면 삭제됨(공식 문서)",
-      "단일 노드라 고가용성과 백업이 없음"
+      "안 쓰는 무료 클러스터는 1주 뒤 자동 중지되고, 4주 동안 다시 켜지 않으면 삭제돼요(공식 문서)",
+      "단일 노드라 고가용성과 백업이 없어요"
     ],
     "links": [
       {
@@ -2044,8 +2044,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Neo4j AuraDB Free",
     "url": "https://neo4j.com/pricing/",
     "group": "database",
-    "summary": "노드 20만 개까지 무료로 쓰는 관리형 그래프 DB",
-    "description": "Neo4j의 관리형 그래프 데이터베이스 무료 인스턴스입니다. 카드 없이 시작해 Cypher 쿼리와 시각화 도구를 쓸 수 있어 그래프 모델링 학습과 소규모 지식 그래프에 맞습니다.",
+    "summary": "노드 20만 개까지 무료인 관리형 그래프 DB",
+    "description": "Neo4j의 관리형 그래프 데이터베이스 무료 인스턴스예요. 카드 없이 시작해서 Cypher 쿼리와 시각화 도구를 쓸 수 있어서, 그래프 모델링을 배우거나 작은 지식 그래프를 만들기에 좋아요.",
     "pricing": "freemium",
     "tags": [
       "그래프 DB",
@@ -2077,12 +2077,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "카드 없이 그래프 도구 전체를 체험할 수 있음",
-      "지식 그래프·GraphRAG 실습에 적합"
+      "카드 없이 그래프 도구를 전부 써 볼 수 있어요",
+      "지식 그래프, GraphRAG 실습에 잘 맞아요"
     ],
     "catch": [
-      "72시간 활동이 없으면 자동 일시정지되며, 일시정지가 90일을 넘으면 삭제됨(공식 블로그)",
-      "노드·관계 한도를 넘으면 쓰기가 막혀 유료 플랜이 필요함"
+      "72시간 동안 활동이 없으면 자동 일시정지되고, 일시정지가 90일을 넘으면 삭제돼요(공식 블로그)",
+      "노드나 관계 한도를 넘으면 쓰기가 막혀서 유료 플랜이 필요해요"
     ],
     "links": [
       {
@@ -2097,8 +2097,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Surge",
     "url": "https://surge.sh/pricing",
     "group": "hosting",
-    "summary": "명령 한 줄로 배포, 커스텀 도메인·HTTPS까지 무료인 정적 호스팅",
-    "description": "npm으로 설치한 CLI 하나로 폴더를 곧바로 배포하는 정적 호스팅입니다. 무료 플랜도 프로젝트 수와 커스텀 도메인에 제한이 없고 인증서도 자동 발급됩니다.",
+    "summary": "명령 한 줄로 배포, 커스텀 도메인과 HTTPS도 무료인 정적 호스팅",
+    "description": "npm으로 설치한 CLI 하나로 폴더를 바로 배포하는 정적 호스팅이에요. 무료 플랜도 프로젝트 수와 커스텀 도메인에 제한이 없고, 인증서도 자동으로 발급돼요.",
     "pricing": "freemium",
     "tags": [
       "정적 호스팅",
@@ -2134,12 +2134,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "설치 후 `surge`만 치면 바로 배포됨",
-      "커스텀 도메인과 인증서가 무료이며 체험 기간도 없음"
+      "설치하고 `surge`만 치면 배포돼요",
+      "커스텀 도메인과 인증서가 무료고 체험 기간도 없어요"
     ],
     "catch": [
-      "비밀번호 보호와 리디렉션·리라이트는 Pro($30/월) 기능임",
-      "이메일 인증 전 신규 계정은 배포 한도가 절반임"
+      "비밀번호 보호와 리디렉션, 리라이트는 Pro($30/월) 기능이에요",
+      "이메일 인증 전의 새 계정은 배포 한도가 절반이에요"
     ],
     "setup": [
       {
@@ -2159,7 +2159,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://deno.com/pricing",
     "group": "hosting",
     "summary": "월 100만 요청 무료 엣지 JS 호스팅, 2027년 4월 종료 예정",
-    "description": "V8 아이솔레이트에서 JavaScript·TypeScript 앱과 정적 사이트를 실행하는 엣지 호스팅입니다. 2026년 2월 정식 출시됐지만 Deno가 Cloudflare에 합류하면서 서비스 종료가 예고되었습니다.",
+    "description": "V8 아이솔레이트에서 JavaScript, TypeScript 앱과 정적 사이트를 돌리는 엣지 호스팅이에요. 2026년 2월에 정식 출시됐지만, Deno가 Cloudflare에 합류하면서 서비스 종료가 예고됐어요.",
     "pricing": "freemium",
     "tags": [
       "엣지",
@@ -2195,12 +2195,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "Next·Astro·SvelteKit 등 주요 프레임워크 지원",
-      "GitHub 연동과 PR별 프리뷰 도메인"
+      "Next, Astro, SvelteKit 같은 주요 프레임워크를 지원해요",
+      "GitHub 연동과 PR별 프리뷰 도메인이 있어요"
     ],
     "catch": [
-      "공식 사이트 배너에 \"Deno Deploy will be sunset in April 2027\"이 게시되어 있어 새로 시작하기에는 부적합함",
-      "종료 전까지 기존 앱은 계속 동작한다고 공지됨. 신규 프로젝트는 Cloudflare Workers 등 대안을 권장"
+      "공식 사이트에 \"Deno Deploy will be sunset in April 2027\" 배너가 있어서 지금 시작하기엔 맞지 않아요",
+      "종료 전까지 기존 앱은 계속 돈다고 공지됐어요. 새 프로젝트는 Cloudflare Workers 같은 대안을 권해요"
     ],
     "links": [
       {
@@ -2215,8 +2215,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Nhost",
     "url": "https://nhost.io/pricing",
     "group": "baas",
-    "summary": "Postgres+GraphQL+인증을 묶은 오픈소스 BaaS, 사용자 무제한",
-    "description": "Postgres, Hasura GraphQL, 인증, 스토리지, 함수를 한 번에 제공하는 오픈소스 백엔드입니다. Starter 플랜은 월 0원으로 사용자 수 제한이 없습니다.",
+    "summary": "Postgres, GraphQL, 인증을 묶은 오픈소스 BaaS, 사용자 수 무제한",
+    "description": "Postgres, Hasura GraphQL, 인증, 스토리지, 함수를 한 번에 주는 오픈소스 백엔드예요. Starter 플랜은 월 0원이고 사용자 수 제한이 없어요.",
     "pricing": "freemium",
     "tags": [
       "Postgres",
@@ -2258,12 +2258,12 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "MIT",
     "pros": [
-      "사용자 수 제한이 없고 OAuth 제공자를 쓸 수 있음",
-      "셀프호스팅으로 옮길 수 있는 오픈소스"
+      "사용자 수 제한이 없고 OAuth 제공자도 쓸 수 있어요",
+      "셀프 호스팅으로 옮길 수 있는 오픈소스예요"
     ],
     "catch": [
-      "무료 프로젝트는 1주일 동안 활동이 없으면 일시정지됨",
-      "무료 플랜은 프로젝트 1개뿐이며 백업과 PITR은 유료임"
+      "무료 프로젝트는 일주일 동안 활동이 없으면 일시정지돼요",
+      "무료 플랜은 프로젝트 1개뿐이고, 백업과 PITR은 유료예요"
     ],
     "checked": "2026-12"
   },
@@ -2272,8 +2272,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Kinde",
     "url": "https://kinde.com/pricing/",
     "group": "baas",
-    "summary": "MAU 10,500명까지 무료인 인증·결제 연동 플랫폼",
-    "description": "인증, 조직(B2B) 관리, 권한과 구독 결제를 함께 제공하는 서비스입니다. 무료 플랜에서도 MFA와 소셜 로그인, 커스텀 도메인을 쓸 수 있습니다.",
+    "summary": "MAU 10,500명까지 무료인 인증, 결제 연동 플랫폼",
+    "description": "인증, 조직(B2B) 관리, 권한, 구독 결제를 같이 주는 서비스예요. 무료 플랜에서도 MFA, 소셜 로그인, 커스텀 도메인을 쓸 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "인증",
@@ -2308,12 +2308,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "무료 MAU 한도가 넉넉하고 MFA·SMS 로그인 포함",
-      "커스텀 도메인과 조직 기능을 무료로 제공"
+      "무료 MAU가 넉넉하고 MFA와 SMS 로그인도 들어 있어요",
+      "커스텀 도메인과 조직 기능이 무료예요"
     ],
     "catch": [
-      "Kinde로 결제를 받으면 거래당 0.7% 수수료가 붙음",
-      "역할·기능 플래그·웹훅 수 제한이 있어 팀 규모가 커지면 Pro($25/월)가 필요함"
+      "Kinde로 결제를 받으면 거래마다 0.7% 수수료가 붙어요",
+      "역할, 기능 플래그, 웹훅 수에 제한이 있어서 팀이 커지면 Pro($25/월)가 필요해요"
     ],
     "checked": "2026-12"
   },
@@ -2322,8 +2322,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Better Stack",
     "url": "https://betterstack.com/pricing",
     "group": "devtools",
-    "summary": "모니터 10개와 상태 페이지, 로그·예외 추적까지 무료",
-    "description": "업타임 모니터링, 상태 페이지, 로그, 예외 추적(Sentry 호환)을 한곳에서 쓰는 관측 도구입니다. 개인 프로젝트용 무료 플랜이 있습니다.",
+    "summary": "모니터 10개와 상태 페이지, 로그와 예외 추적까지 무료",
+    "description": "업타임 모니터링, 상태 페이지, 로그, 예외 추적(Sentry 호환)을 한곳에서 쓰는 관측 도구예요. 개인 프로젝트용 무료 플랜이 있어요.",
     "pricing": "freemium",
     "tags": [
       "모니터링",
@@ -2362,12 +2362,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "모니터링·로그·상태 페이지를 한 대시보드에서 관리",
-      "Slack·이메일 알림 포함"
+      "모니터링, 로그, 상태 페이지를 대시보드 하나에서 관리해요",
+      "Slack과 이메일 알림이 들어 있어요"
     ],
     "catch": [
-      "무료 플랜은 개인 프로젝트용이며 로그 보관이 3일뿐임",
-      "전화·SMS 호출 같은 온콜 기능은 유료임"
+      "무료 플랜은 개인 프로젝트용이고 로그 보관이 3일뿐이에요",
+      "전화나 SMS 호출 같은 온콜 기능은 유료예요"
     ],
     "checked": "2026-12"
   },
@@ -2377,7 +2377,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://healthchecks.io/pricing/",
     "group": "devtools",
     "summary": "크론잡 20개를 감시하는 오픈소스 하트비트 모니터",
-    "description": "크론잡과 백업 스크립트가 제때 도는지 핑 방식으로 감시하고, 멈추면 알림을 보내는 서비스입니다. 서버를 직접 안 두고 curl 한 줄이면 됩니다.",
+    "description": "크론잡이나 백업 스크립트가 제때 도는지 핑으로 확인하고, 멈추면 알림을 보내 주는 서비스예요. 서버를 따로 둘 필요 없이 curl 한 줄이면 돼요.",
     "pricing": "freemium",
     "tags": [
       "크론",
@@ -2410,16 +2410,16 @@ OpenAtlas.add("free-cloud", [
     "openSource": true,
     "license": "BSD-3-Clause",
     "pros": [
-      "설정이 curl 한 줄로 끝남",
-      "직접 셀프호스팅도 가능한 오픈소스"
+      "설정이 curl 한 줄로 끝나요",
+      "직접 셀프 호스팅할 수도 있어요"
     ],
     "catch": [
-      "여러 계정을 만들어 한도를 우회하는 것은 약관 위반임",
-      "무료 한도(20개)를 넘기면 유료 플랜이 필요함"
+      "계정을 여러 개 만들어 한도를 피하는 건 약관 위반이에요",
+      "무료 한도(20개)를 넘으면 유료 플랜이 필요해요"
     ],
     "setup": [
       {
-        "text": "작업 끝에 핑 전송",
+        "text": "작업 끝에 핑 보내기",
         "code": "curl -fsS -m 10 --retry 5 https://hc-ping.com/<체크-UUID>"
       }
     ],
@@ -2430,8 +2430,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Resend",
     "url": "https://resend.com/pricing",
     "group": "service",
-    "summary": "월 3,000통, 하루 100통 무료인 개발자용 메일 API",
-    "description": "API와 SMTP로 트랜잭션 메일을 보내는 개발자용 이메일 서비스입니다. React Email과 연동이 쉽고 무료 플랜에서도 도메인 3개를 연결할 수 있습니다.",
+    "summary": "월 3,000통에 하루 100통까지 무료인 개발자용 메일 API",
+    "description": "API와 SMTP로 트랜잭션 메일을 보내는 개발자용 이메일 서비스예요. React Email과 연동이 쉽고, 무료 플랜에서도 도메인 3개를 연결할 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "이메일 API",
@@ -2467,12 +2467,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "SDK와 API가 간결해 몇 분 만에 연동됨",
-      "커스텀 도메인 인증(DKIM·SPF) 지원"
+      "SDK와 API가 간결해서 몇 분이면 붙여요",
+      "커스텀 도메인 인증(DKIM, SPF)을 지원해요"
     ],
     "catch": [
-      "무료 플랜은 하루 100통 제한이 있어 대량 발송에 부적합함",
-      "수신 인박스 3개를 넘기거나 일일 제한을 풀려면 Pro($20/월)가 필요함"
+      "하루 100통 제한이 있어서 대량 발송엔 안 맞아요",
+      "일일 제한을 풀려면 Pro($20/월)가 필요해요"
     ],
     "checked": "2026-12"
   },
@@ -2481,8 +2481,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Brevo",
     "url": "https://www.brevo.com/pricing/",
     "group": "service",
-    "summary": "하루 300통 무료, 트랜잭션·마케팅 메일을 함께 쓰는 서비스",
-    "description": "이메일 마케팅과 트랜잭션 메일(API·SMTP 릴레이)을 함께 제공하는 서비스입니다. 무료 플랜은 카드 없이 시작하며 하루 300통까지 보낼 수 있습니다.",
+    "summary": "하루 300통 무료, 트랜잭션과 마케팅 메일을 한 계정에서",
+    "description": "이메일 마케팅과 트랜잭션 메일(API, SMTP 릴레이)을 같이 쓰는 서비스예요. 무료 플랜은 카드 없이 시작하고 하루 300통까지 보낼 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "이메일 API",
@@ -2513,12 +2513,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "SMTP 릴레이와 API를 모두 지원",
-      "마케팅 캠페인 도구와 한 계정에서 사용"
+      "SMTP 릴레이와 API를 둘 다 지원해요",
+      "마케팅 캠페인 도구를 같은 계정에서 써요"
     ],
     "catch": [
-      "무료 플랜 메일에는 Brevo 로고가 항상 붙고, 제거하려면 유료 플랜이 필요함",
-      "캠페인 수신자가 300명을 넘으면 다음 날 재발송해야 함(공식 도움말)"
+      "무료 플랜 메일에는 Brevo 로고가 항상 붙어요. 없애려면 유료 플랜이 필요해요",
+      "캠페인 수신자가 300명을 넘으면 다음 날 다시 보내야 해요(공식 도움말)"
     ],
     "links": [
       {
@@ -2533,8 +2533,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Cloudinary Free",
     "url": "https://cloudinary.com/pricing",
     "group": "service",
-    "summary": "월 25 크레딧으로 이미지·영상 변환과 CDN까지 무료",
-    "description": "이미지와 영상을 업로드하고 URL로 변환·최적화해 CDN으로 전달하는 미디어 플랫폼입니다. 무료 플랜은 카드 없이 월 25 크레딧을 줍니다.",
+    "summary": "월 25 크레딧으로 이미지와 영상 변환, CDN까지 무료",
+    "description": "이미지와 영상을 올리면 URL로 변환하고 최적화해서 CDN으로 내보내 주는 미디어 플랫폼이에요. 무료 플랜은 카드 없이 월 25 크레딧을 줘요.",
     "pricing": "freemium",
     "tags": [
       "이미지",
@@ -2566,12 +2566,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "URL 파라미터만으로 리사이즈·포맷 변환을 처리",
-      "업로드 위젯과 검색 API 포함"
+      "URL 파라미터만으로 리사이즈와 포맷 변환이 돼요",
+      "업로드 위젯과 검색 API가 들어 있어요"
     ],
     "catch": [
-      "저장, 변환, 대역폭이 하나의 크레딧을 나눠 쓰므로 트래픽이 늘면 금방 소진됨",
-      "유료 부가 기능(AI 태깅 등)은 포함되지 않음"
+      "저장, 변환, 대역폭이 크레딧 하나를 나눠 써서 트래픽이 늘면 금방 닳아요",
+      "AI 태깅 같은 유료 부가 기능은 빠져 있어요"
     ],
     "checked": "2026-12"
   },
@@ -2581,7 +2581,7 @@ OpenAtlas.add("free-cloud", [
     "url": "https://www.algolia.com/pricing/",
     "group": "service",
     "summary": "월 검색 1만 건, 레코드 5만 개까지 무료인 호스팅 검색 API",
-    "description": "밀리초 단위 응답의 호스팅 검색 서비스입니다. 무료 플랜은 카드 없이 쓸 수 있고 검색, 추천, 크롤러를 모두 맛볼 수 있습니다.",
+    "description": "응답이 밀리초 단위인 호스팅 검색 서비스예요. 무료 플랜은 카드 없이 쓸 수 있고, 검색, 추천, 크롤러를 다 써 볼 수 있어요.",
     "pricing": "freemium",
     "tags": [
       "검색",
@@ -2617,12 +2617,12 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "프런트엔드 UI 컴포넌트(InstantSearch)가 잘 갖춰짐",
-      "타이포 허용·패싯 검색이 기본"
+      "InstantSearch 같은 프런트엔드 UI 컴포넌트가 잘 갖춰져 있어요",
+      "오타 허용과 패싯 검색이 기본이에요"
     ],
     "catch": [
-      "월 검색 1만 건이라 트래픽 있는 사이트엔 금방 부족함",
-      "무료 플랜은 일부 기능만 포함됨(상세 비교표 참고)"
+      "월 검색 1만 건이라 방문자가 있는 사이트엔 금방 모자라요",
+      "무료 플랜에는 일부 기능만 들어 있어요(자세한 건 비교표 참고)"
     ],
     "checked": "2026-12"
   },
@@ -2631,8 +2631,8 @@ OpenAtlas.add("free-cloud", [
     "name": "Cloudflare Turnstile",
     "url": "https://developers.cloudflare.com/turnstile/plans/",
     "group": "service",
-    "summary": "챌린지 무제한 무료인 프라이버시 친화적 CAPTCHA 대안",
-    "description": "사용자에게 퍼즐을 풀게 하지 않고 봇을 걸러내는 CAPTCHA 대체 서비스입니다. Cloudflare 다른 서비스 없이 단독으로 쓸 수 있으며, 광고 리타기팅용 데이터를 수집하지 않는다고 밝힙니다.",
+    "summary": "챌린지 횟수 무제한 무료인 프라이버시 친화 CAPTCHA 대안",
+    "description": "사용자에게 퍼즐을 풀게 하지 않고 봇을 걸러 내는 CAPTCHA 대체 서비스예요. 다른 Cloudflare 서비스 없이 혼자 써도 되고, 광고 리타기팅용 데이터는 수집하지 않는다고 해요.",
     "pricing": "free",
     "tags": [
       "CAPTCHA",
@@ -2663,12 +2663,588 @@ OpenAtlas.add("free-cloud", [
     ],
     "openSource": false,
     "pros": [
-      "사용 횟수 제한 없이 무료",
-      "프라이버시 정책상 광고용 데이터 수집을 하지 않음"
+      "횟수 제한 없이 무료예요",
+      "프라이버시 정책상 광고용 데이터를 모으지 않아요"
     ],
     "catch": [
-      "무료 계정은 위젯 20개까지이며 엔터프라이즈 기능은 별도 계약임",
-      "서버 쪽 토큰 검증 호출을 직접 구현해야 함"
+      "무료 계정은 위젯 20개까지고, 엔터프라이즈 기능은 별도 계약이에요",
+      "서버에서 토큰을 검증하는 호출을 직접 구현해야 해요"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "firestore",
+    "name": "Cloud Firestore",
+    "url": "https://firebase.google.com/pricing",
+    "group": "database",
+    "summary": "문서형 NoSQL, 저장 1 GiB와 하루 읽기 5만 건 무료",
+    "description": "구글의 서버리스 문서 데이터베이스예요. 실시간 리스너와 오프라인 캐시가 되어서 모바일, 웹 앱의 데이터 저장소로 많이 써요. Spark 플랜의 무료 할당량 안에서 카드 없이 쓸 수 있어요.",
+    "pricing": "freemium",
+    "tags": [
+      "NoSQL",
+      "문서DB",
+      "실시간",
+      "Firebase"
+    ],
+    "specs": [
+      {
+        "label": "저장",
+        "value": "1 GiB"
+      },
+      {
+        "label": "읽기",
+        "value": "5만 / 일"
+      },
+      {
+        "label": "쓰기",
+        "value": "2만 / 일"
+      },
+      {
+        "label": "삭제",
+        "value": "2만 / 일"
+      },
+      {
+        "label": "Egress",
+        "value": "10 GiB / 월"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "실시간 동기화와 오프라인 캐시가 기본이에요",
+      "Firebase 인증, 호스팅과 한 프로젝트에서 같이 써요"
+    ],
+    "catch": [
+      "일일 한도를 넘으면 그날은 요청이 막혀요",
+      "쿼리가 단순한 편이라 조인이나 집계가 많은 앱엔 불편해요",
+      "구글 쪽 API에 묶여서 다른 DB로 옮기기 어려워요"
+    ],
+    "links": [
+      {
+        "label": "Firestore 할당량",
+        "url": "https://firebase.google.com/docs/firestore/quotas"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "nile",
+    "name": "Nile",
+    "url": "https://www.thenile.dev/pricing",
+    "group": "database",
+    "summary": "테넌트별 DB를 무제한 만드는 Postgres, 멈추지 않는 무료 플랜",
+    "description": "B2B SaaS처럼 고객사마다 데이터를 나누는 앱을 위한 서버리스 Postgres예요. 데이터베이스와 테넌트 수가 무제한이고, 인스턴스 대신 쿼리량으로 과금해요. 무료 플랜은 유휴 때문에 멈추지 않는다고 안내해요.",
+    "pricing": "freemium",
+    "tags": [
+      "Postgres",
+      "멀티테넌트",
+      "서버리스",
+      "인증"
+    ],
+    "specs": [
+      {
+        "label": "스토리지",
+        "value": "1 GB"
+      },
+      {
+        "label": "쿼리 토큰",
+        "value": "5,000만 / 월"
+      },
+      {
+        "label": "데이터베이스",
+        "value": "무제한"
+      },
+      {
+        "label": "테넌트",
+        "value": "무제한"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "무료 플랜도 일시정지 없이 항상 켜져 있어요",
+      "테넌트 격리와 인증 기능이 DB에 들어 있어요"
+    ],
+    "catch": [
+      "무료 플랜은 스토리지 1 GB에 쿼리 토큰 5,000만이 한도예요",
+      "브랜치, 테넌트 단위 백업, SOC 2는 아직 \"Coming soon\"으로 표기돼 있어요",
+      "SLA는 Pro($15/월)부터 붙어요"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "supertokens",
+    "name": "SuperTokens",
+    "url": "https://supertokens.com/pricing",
+    "group": "baas",
+    "summary": "MAU 5,000명까지 무료, 셀프 호스팅은 제한 없는 오픈소스 인증",
+    "description": "이메일, 소셜, 패스워드리스 로그인과 세션 관리를 주는 오픈소스 인증 솔루션이에요. 직접 호스팅하면 사용자 수 제한 없이 무료고, 클라우드는 MAU 5,000명까지 무료예요.",
+    "pricing": "freemium",
+    "tags": [
+      "인증",
+      "오픈소스",
+      "셀프호스팅",
+      "세션"
+    ],
+    "specs": [
+      {
+        "label": "클라우드 무료",
+        "value": "5,000 MAU"
+      },
+      {
+        "label": "초과 단가",
+        "value": "$0.02 / MAU"
+      },
+      {
+        "label": "셀프 호스팅",
+        "value": "제한 없음"
+      },
+      {
+        "label": "대시보드 사용자",
+        "value": "3명 무료"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "Docker"
+    ],
+    "openSource": true,
+    "license": "Apache-2.0",
+    "pros": [
+      "같은 코드를 셀프 호스팅으로 옮길 수 있어요",
+      "로그인 UI와 RBAC, 사용자 관리 대시보드가 들어 있어요"
+    ],
+    "catch": [
+      "MFA와 계정 연결은 유료 부가 기능($100/월부터)이에요",
+      "5,000 MAU를 넘으면 MAU당 $0.02가 붙어요",
+      "무료 플랜은 커뮤니티 지원이에요"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "infisical",
+    "name": "Infisical",
+    "url": "https://infisical.com/pricing",
+    "group": "devtools",
+    "summary": "오픈소스 시크릿 관리, 5 identity까지 무료",
+    "description": "API 키와 환경 변수를 한곳에 모아 관리하는 오픈소스 시크릿 관리 도구예요. 사람이나 CI 같은 머신 하나를 identity로 세는데, 무료 플랜은 5개까지 쓸 수 있고 프로젝트 수 제한은 없어요.",
+    "pricing": "freemium",
+    "tags": [
+      "시크릿",
+      "환경변수",
+      "오픈소스",
+      "보안"
+    ],
+    "specs": [
+      {
+        "label": "Identity",
+        "value": "5개"
+      },
+      {
+        "label": "프로젝트",
+        "value": "무제한"
+      },
+      {
+        "label": "환경",
+        "value": "3개"
+      },
+      {
+        "label": "Secret sync",
+        "value": "10개"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI",
+      "Docker"
+    ],
+    "openSource": true,
+    "license": "MIT",
+    "pros": [
+      "GitHub, Vercel, AWS 같은 곳으로 시크릿을 자동 동기화해요",
+      "시크릿 공유와 참조, 오버라이드가 무료 플랜에도 있어요"
+    ],
+    "catch": [
+      "사람과 머신을 합쳐 5 identity가 한도예요",
+      "권한 제어, 시크릿 로테이션, 버전 관리는 Pro($20/identity/월)부터예요",
+      "감사 로그도 Pro 이상에서만 보관돼요"
+    ],
+    "setup": [
+      {
+        "text": "CLI 설치",
+        "code": "npm install -g @infisical/cli"
+      },
+      {
+        "text": "로그인하고 시크릿 주입해서 실행",
+        "code": "infisical login && infisical run -- npm start"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "doppler",
+    "name": "Doppler",
+    "url": "https://www.doppler.com/pricing",
+    "group": "devtools",
+    "summary": "3명까지 무료인 호스티드 시크릿 매니저",
+    "description": "환경 변수와 시크릿을 중앙에서 관리하고 CLI로 개발 서버에 주입해 주는 서비스예요. Developer 플랜은 3명까지 무료고, 프로젝트와 환경도 넉넉히 만들 수 있어요.",
+    "pricing": "freemium",
+    "tags": [
+      "시크릿",
+      "환경변수",
+      "CLI",
+      "보안"
+    ],
+    "specs": [
+      {
+        "label": "사용자",
+        "value": "3명 무료"
+      },
+      {
+        "label": "프로젝트",
+        "value": "10개"
+      },
+      {
+        "label": "환경",
+        "value": "4개"
+      },
+      {
+        "label": "Config sync",
+        "value": "5개"
+      },
+      {
+        "label": "활동 로그",
+        "value": "3일"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "CLI"
+    ],
+    "openSource": false,
+    "pros": [
+      "CLI로 로컬 개발 환경에 시크릿을 바로 넣어요",
+      "API와 웹훅, 시크릿 참조까지 무료 플랜에 있어요"
+    ],
+    "catch": [
+      "4번째 사용자부터 1명당 월 $8이에요",
+      "활동 로그는 3일만 남아요",
+      "역할 기반 접근 제어와 SSO는 Team($21/사용자/월)부터예요"
+    ],
+    "setup": [
+      {
+        "text": "CLI 설치 후 로그인",
+        "code": "doppler login"
+      },
+      {
+        "text": "시크릿 주입해서 실행",
+        "code": "doppler run -- npm start"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "gitlab-pages",
+    "name": "GitLab Pages",
+    "url": "https://docs.gitlab.com/user/project/pages/",
+    "group": "hosting",
+    "summary": "모든 티어에서 무료인 정적 사이트, 커스텀 도메인 150개",
+    "description": "GitLab 저장소에서 CI/CD 파이프라인으로 정적 사이트를 배포해요. Hugo, Jekyll, Gatsby 같은 생성기나 순수 HTML도 되고, GitHub Pages 대신 쓰는 사람이 많아요.",
+    "pricing": "free",
+    "tags": [
+      "정적 사이트",
+      "CI/CD",
+      "커스텀 도메인",
+      "GitLab"
+    ],
+    "specs": [
+      {
+        "label": "사이트 크기",
+        "value": "1 GB"
+      },
+      {
+        "label": "커스텀 도메인",
+        "value": "사이트당 150개"
+      },
+      {
+        "label": "비용",
+        "value": "모든 티어 무료"
+      },
+      {
+        "label": "배포",
+        "value": "GitLab CI/CD"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": true,
+    "license": "MIT",
+    "pros": [
+      "커스텀 도메인과 SSL/TLS 인증서를 무료로 연결해요",
+      "접근 제어로 비공개 사이트도 만들 수 있어요"
+    ],
+    "catch": [
+      "`.gitlab-ci.yml`로 배포 파이프라인을 직접 짜야 해요",
+      "PHP 같은 서버 사이드 처리는 안 돼요",
+      "배포하면 CI 컴퓨트 분(무료 월 400분)을 써요"
+    ],
+    "links": [
+      {
+        "label": "GitLab.com 한도",
+        "url": "https://docs.gitlab.com/user/gitlab_com/"
+      }
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "box-individual",
+    "name": "Box (Individual)",
+    "url": "https://www.box.com/pricing",
+    "group": "storage",
+    "summary": "10 GB 무료, 파일 하나는 250 MB까지",
+    "description": "기업용으로 유명한 Box의 개인 무료 플랜이에요. 10 GB를 주고 파일 공유와 전자서명(Box Sign)을 달마다 5건까지 쓸 수 있어요.",
+    "pricing": "freemium",
+    "tags": [
+      "개인 드라이브",
+      "협업",
+      "전자서명"
+    ],
+    "specs": [
+      {
+        "label": "무료 용량",
+        "value": "10 GB"
+      },
+      {
+        "label": "파일 크기",
+        "value": "250 MB"
+      },
+      {
+        "label": "Box Sign",
+        "value": "5건 / 월"
+      },
+      {
+        "label": "E2EE",
+        "value": "아니오"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "Windows",
+      "macOS",
+      "iOS",
+      "Android"
+    ],
+    "openSource": false,
+    "pros": [
+      "공유 링크와 협업 기능이 잘 다듬어져 있어요",
+      "Office, Google Workspace 같은 앱과 연동돼요"
+    ],
+    "catch": [
+      "파일 하나가 250 MB를 넘으면 올릴 수 없어요",
+      "종단간 암호화가 아니에요",
+      "공식 요금 페이지가 봇 차단으로 잘 안 열려서 검색 결과로 수치를 확인했어요"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "naver-mybox",
+    "name": "네이버 MYBOX",
+    "url": "https://mybox.naver.com",
+    "group": "storage",
+    "summary": "국내 최대 수준 30 GB 무료, 사진 정리에 강한 네이버 드라이브",
+    "description": "네이버 계정으로 쓰는 클라우드 스토리지예요. 무료로 30 GB를 주고, 사진 자동 백업과 날짜, 인물, 장소별 정리가 강점이에요. 한국어 앱과 원화 결제를 지원해요.",
+    "pricing": "freemium",
+    "tags": [
+      "개인 드라이브",
+      "사진 백업",
+      "한국어",
+      "네이버"
+    ],
+    "specs": [
+      {
+        "label": "무료 용량",
+        "value": "30 GB"
+      },
+      {
+        "label": "플랫폼",
+        "value": "웹, 모바일, PC"
+      },
+      {
+        "label": "유료",
+        "value": "MYBOX+ 구독"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": null,
+      "account": true
+    },
+    "platforms": [
+      "Web",
+      "Windows",
+      "macOS",
+      "iOS",
+      "Android"
+    ],
+    "openSource": false,
+    "pros": [
+      "한국 서비스라 한국어와 원화 결제가 편해요",
+      "2026년 8월부터 개인 액세스 토큰으로 쓰는 Open API가 생겼어요"
+    ],
+    "catch": [
+      "네이버 계정이 필요해요",
+      "종단간 암호화를 쓴다는 안내는 찾지 못했어요",
+      "해외 서비스와 달리 한국어 외 지원은 거의 없어요"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "mailtrap",
+    "name": "Mailtrap",
+    "url": "https://mailtrap.io/pricing/",
+    "group": "service",
+    "summary": "월 4,000통 무료 발송에 테스트 샌드박스까지",
+    "description": "트랜잭션 메일 발송(Email Live Sending)과 테스트용 가짜 받은편지함(Email Sandbox)을 같이 쓰는 서비스예요. 제품마다 무료 플랜이 따로 있어요.",
+    "pricing": "freemium",
+    "tags": [
+      "이메일 API",
+      "SMTP",
+      "샌드박스",
+      "트랜잭션"
+    ],
+    "specs": [
+      {
+        "label": "발송",
+        "value": "4,000통 / 월"
+      },
+      {
+        "label": "일일 한도",
+        "value": "150통 / 일"
+      },
+      {
+        "label": "도메인",
+        "value": "1개"
+      },
+      {
+        "label": "로그 보관",
+        "value": "3일"
+      },
+      {
+        "label": "사용자",
+        "value": "1명"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "개발 중에는 샌드박스로 실제 발송 없이 메일을 확인해요",
+      "API와 SMTP를 둘 다 지원해요"
+    ],
+    "catch": [
+      "무료 플랜은 하루 150통에 도메인 1개뿐이에요",
+      "로그가 3일만 남아요",
+      "Live Sending, Sandbox, Marketing은 따로 과금돼서 플랜이 서로 이어지지 않아요"
+    ],
+    "checked": "2026-12"
+  },
+  {
+    "id": "imagekit",
+    "name": "ImageKit",
+    "url": "https://imagekit.io/plans",
+    "group": "service",
+    "summary": "월 20 GB 대역폭까지 무료인 이미지 최적화 CDN",
+    "description": "이미지와 영상을 URL로 리사이즈하고 포맷을 바꿔서 CDN으로 내보내 주는 서비스예요. Forever free 플랜은 월 20 GB 대역폭과 3 GB 미디어 라이브러리를 줘요.",
+    "pricing": "freemium",
+    "tags": [
+      "이미지",
+      "CDN",
+      "영상",
+      "DAM"
+    ],
+    "specs": [
+      {
+        "label": "대역폭",
+        "value": "20 GB / 월"
+      },
+      {
+        "label": "DAM 스토리지",
+        "value": "3 GB"
+      },
+      {
+        "label": "비디오 유닛",
+        "value": "500 / 월"
+      },
+      {
+        "label": "사용자",
+        "value": "2명"
+      }
+    ],
+    "requirements": {
+      "card": false,
+      "phone": false,
+      "account": true
+    },
+    "platforms": [
+      "Web"
+    ],
+    "openSource": false,
+    "pros": [
+      "URL 파라미터로 변환하고 CDN까지 한 번에 돼요",
+      "S3나 R2 같은 외부 스토리지도 원본으로 연결해요"
+    ],
+    "catch": [
+      "대역폭 20 GB를 넘으면 Lite($9/월)로 올려야 해요",
+      "커스텀 도메인은 Pro($89/월)부터예요",
+      "무료 플랜은 커뮤니티 지원만 있어요"
     ],
     "checked": "2026-12"
   }
