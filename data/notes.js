@@ -74,7 +74,7 @@ OpenAtlas.add('notes', [
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'], openSource: false,
     pros: ['이메일 없이 복구 구문(키)만으로 시작해요.', '무료에서도 개인 공간(채널)은 무제한이에요.'],
     catch: ['무료 원격 저장이 100MB라 이미지와 파일이 많으면 금방 차요.', '공유 채널은 무료에서 10개까지예요.', '라이선스가 OSI 오픈소스는 아니고 소스 공개형이에요.'],
-    links: [{ label: '다운로드', url: 'https://anytype.io/download' }],
+    links: [{ label: '다운로드', url: 'https://download.anytype.io/' }],
     checked: '2026-11'
   },
   {
@@ -93,7 +93,7 @@ OpenAtlas.add('notes', [
     requirements: { card: false, phone: false, account: true }, platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Docker'], openSource: true, license: 'AGPL-3.0',
     pros: ['자체 호스팅하면 용량과 인원 제한이 없어요.', '노션에서 가져오기가 돼요.'],
     catch: ['공식 클라우드 무료 요금제는 저장 100MB, 파일 7MB로 빡빡해요.', '무료 Personal은 워크스페이스에 소유자 1명만 있어요.', '아직 노션보다 기능이 적고 빠르게 바뀌는 중이에요.'],
-    links: [{ label: '자체 호스팅 문서', url: 'https://docs.appflowy.io/docs/guides/appflowy/self-hosting-appflowy' }],
+    links: [{ label: '자체 호스팅 문서', url: 'https://docs.appflowy.io/docs/guides/appflowy' }],
     checked: '2026-11'
   },
   {

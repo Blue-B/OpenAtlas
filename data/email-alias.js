@@ -344,7 +344,7 @@ OpenAtlas.add('email-alias', [
     checked: '2026-11'
   },
   {
-    id: 'cloudflare-email-routing', name: 'Cloudflare Email Routing', url: 'https://developers.cloudflare.com/email-service/routing/', group: 'selfhost',
+    id: 'cloudflare-email-routing', name: 'Cloudflare Email Routing', url: 'https://developers.cloudflare.com/email-service/', group: 'selfhost',
     summary: '내 도메인 메일을 무료로 전달, 캐치올도 지원',
     description: '내 도메인으로 오는 메일을 내 평소 메일함으로 전달해 주는 Cloudflare 기능이에요. 무료 플랜으로 쓸 수 있고, 존재하지 않는 주소로 온 메일을 한곳에서 받는 캐치올도 설정할 수 있어요. 서비스마다 다른 주소를 쓰는 별칭 용도로 좋아요.',
     pricing: 'free', tags: ['내 도메인', '캐치올', '전달', 'Cloudflare'],
