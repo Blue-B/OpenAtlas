@@ -32,7 +32,7 @@
     else n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
   }
   function pascal(s) { return s.replace(/(^|-)(\w)/g, function (_, __, c) { return c.toUpperCase(); }); }
-  var ICON_FALLBACK = { 'message-square-lock': 'MessageSquare' };
+  var ICON_FALLBACK = { 'message-square-lock': 'MessageSquare', 'house': 'Home', 'key-round': 'Key', 'at-sign': 'AtSign', 'shield': 'Shield', 'compass': 'Compass' };
   function icon(name) {
     var wrap = el('span', { class: 'ic', 'aria-hidden': 'true' });
     wrap.style.display = 'inline-flex';
@@ -58,6 +58,17 @@
       s.appendChild(icon(s.getAttribute('data-icon')));
     });
   }
+  function sectionGroups() {
+    var secs = (A.sections || []).map(function (x) { return { id: x.id, name: x.name, nameEn: x.nameEn || '', cats: [] }; });
+    var misc = { id: 'etc', name: secs.length ? '기타' : '분류', nameEn: '', cats: [] };
+    CATS.forEach(function (c) {
+      var g = secs.find(function (x) { return x.id === c.section; });
+      (g || misc).cats.push(c);
+    });
+    if (misc.cats.length) secs.push(misc);
+    return secs.filter(function (g) { return g.cats.length; });
+  }
+  function sectionOf(c) { return c && sectionGroups().find(function (g) { return g.cats.indexOf(c) >= 0; }); }
   function catById(id) { return CATS.find(function (c) { return c.id === id; }); }
   function catByKey(k) { return CATS.find(function (c) { return c.slug === k || c.id === k; }); }
   function itemsOf(c) { return (A.items && A.items[c.id]) || []; }
@@ -146,11 +157,16 @@
     renderCategory(c, r.query, r.segs[1] || null);
   }
 
-  function setTitle(t) { document.title = t ? t + ' — ' + BASE_TITLE : BASE_TITLE + ' — 무료·프라이버시 도구 색인'; }
+  function setTitle(t) { document.title = t ? t + ' | ' + BASE_TITLE : BASE_TITLE + ' | 무료·프라이버시 도구 색인'; }
   function updateNav(active) {
     document.querySelectorAll('#cat-nav a').forEach(function (a) {
       if (active && a.dataset.cat === active.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    var sec = active && sectionOf(active);
+    document.querySelectorAll('#cat-nav [data-sec]').forEach(function (n) {
+      n.classList.toggle('is-active', !!sec && n.getAttribute('data-sec') === sec.id);
+    });
+    closeNav();
   }
   function afterRender(keepScroll) {
     if (!keepScroll) window.scrollTo(0, 0);
@@ -172,32 +188,47 @@
       heroBg,
       el('div', { class: 'wrap hero-in' },
         el('h1', { id: 'h1', text: '‘무료’ 뒤에 붙은 조건까지 적어 둔 색인' }),
-        el('p', { class: 'lead' }, '서버, AI, 클라우드, 메신저에서 지금 실제로 쓸 수 있는 무료·오픈소스 도구를 공식 문서 기준으로 모았습니다. ',
+        el('p', { class: 'lead' }, '서버와 클라우드, AI, 메신저·VPN·비밀번호 관리자까지, 지금 실제로 쓸 수 있는 무료·오픈소스 도구를 공식 문서 기준으로 모았습니다. ',
           el('strong', { text: '카드 등록이 필요한지, 유휴 시 회수되는지, 어디까지 무료인지' }), '를 설명보다 앞에 둡니다.'),
         el('div', { class: 'hero-meta' },
-          el('p', { class: 'hero-count' }, el('b', { text: total }), '개 항목, ' + CATS.length + '개 분류. 카드 없이 시작할 수 있는 항목은 ', el('b', { text: cardFree }), '개입니다. 마지막 확인 ' + latestChecked() + '.'),
+          el('p', { class: 'hero-count' }, el('b', { text: total }), '개 항목, ' + sectionGroups().length + '개 영역 ' + CATS.length + '개 분류. 카드 없이 시작할 수 있는 항목은 ', el('b', { text: cardFree }), '개입니다. 마지막 확인 ' + latestChecked() + '.'),
           el('a', { class: 'btn', href: '#index' , onclick: function (e) { e.preventDefault(); document.getElementById('index').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); } }, '분류 둘러보기'),
           el('button', { class: 'btn ghost', type: 'button', onclick: function () { openPalette(); } }, '전체 검색')
         )
       )
     );
 
-    var map = el('div', { class: 'map reveal' });
-    CATS.forEach(function (c, i) {
-      var list = itemsOf(c);
-      var bg = el('div', { class: 'region-bg', 'aria-hidden': 'true' });
-      bg.appendChild(contourSVG(31 + i * 17, 11));
-      map.appendChild(el('a', { class: 'region ' + colorClass(c), href: '#/' + c.slug, style: '--i:' + i },
-        bg,
-        el('div', { class: 'region-top' },
-          el('span', { class: 'region-pin' }, el('span', { class: 'pin' }), icon(c.icon)),
-          el('span', { class: 'region-sheet', text: String.fromCharCode(65 + (i % 3)) + (Math.floor(i / 3) + 1) })
-        ),
-        el('h3', { text: c.name }),
-        el('p', { class: 'en', text: c.nameEn }),
-        el('p', { class: 'region-count' }, el('b', { text: list.length }), el('span', { text: '개 항목' })),
-        el('ul', { class: 'region-groups', 'aria-label': c.name + ' 하위 분류' }, c.groups.map(function (g) { return el('li', { text: g.name }); }))
-      ));
+    var map = el('div', { class: 'map-all' });
+    var gi = 0;
+    sectionGroups().forEach(function (g, si) {
+      var letter = String.fromCharCode(65 + si), n = g.cats.length;
+      var cols = n <= 4 ? Math.max(n, 1) : (n % 3 === 0 ? 3 : 4);
+      var sum = g.cats.reduce(function (a, c) { return a + itemsOf(c).length; }, 0);
+      var grid = el('div', { class: 'map reveal', style: '--cols:' + cols });
+      g.cats.forEach(function (c, i) {
+        var list = itemsOf(c);
+        var bg = el('div', { class: 'region-bg', 'aria-hidden': 'true' });
+        bg.appendChild(contourSVG(31 + gi * 17, 11));
+        grid.appendChild(el('a', { class: 'region ' + colorClass(c), href: '#/' + c.slug, style: '--i:' + gi },
+          bg,
+          el('div', { class: 'region-top' },
+            el('span', { class: 'region-pin' }, el('span', { class: 'pin' }), icon(c.icon)),
+            el('span', { class: 'region-sheet', text: letter + (i + 1) })
+          ),
+          el('h3', { text: c.name }),
+          el('p', { class: 'en', text: c.nameEn }),
+          el('p', { class: 'region-count' }, el('b', { text: list.length }), el('span', { text: '개 항목' })),
+          el('ul', { class: 'region-groups', 'aria-label': c.name + ' 하위 분류' }, (c.groups || []).map(function (gr) { return el('li', { text: gr.name }); }))
+        ));
+        gi++;
+      });
+      map.appendChild(el('section', { class: 'map-sec', 'aria-labelledby': 'ms-' + g.id },
+        el('div', { class: 'map-sec-h' },
+          el('span', { class: 'code', 'aria-hidden': 'true', text: letter }),
+          el('h3', { id: 'ms-' + g.id, text: g.name }),
+          g.nameEn && g.nameEn !== g.name ? el('span', { class: 'en', text: g.nameEn }) : null,
+          el('span', { class: 'meta', text: n + '개 분류, ' + sum + '개 항목' })),
+        grid));
     });
 
     var feats = [];
@@ -399,7 +430,16 @@
     sortSel.addEventListener('change', function () { s.sort = sortSel.value; apply(); });
 
     $main.textContent = '';
-    $main.append(el('div', { class: 'wrap' }, head), filters, itemsWrap);
+    var ci = CATS.indexOf(c), prevC = CATS[ci - 1], nextC = CATS[ci + 1];
+    function pagerLink(t, kind, label) {
+      return el('a', { class: 'pager-link ' + kind + ' ' + colorClass(t), href: '#/' + t.slug },
+        el('span', { class: 'lbl', text: label }),
+        el('span', { class: 'nm' }, kind === 'prev' ? icon(t.icon) : null, t.name, kind === 'next' ? icon(t.icon) : null));
+    }
+    var pager = (prevC || nextC) ? el('nav', { class: 'wrap cat-pager', 'aria-label': '다른 분류로 이동' },
+      prevC ? pagerLink(prevC, 'prev', '이전 분류') : null,
+      nextC ? pagerLink(nextC, 'next', '다음 분류') : null) : null;
+    $main.append(el('div', { class: 'wrap' }, head), filters, itemsWrap, pager);
     // deep link: make sure the item is visible
     if (openId && filterItems(c, s, fuse).every(function (i) { return i.id !== openId; })) {
       Object.assign(s, defaultState());
@@ -534,11 +574,71 @@
   }
 
   /* ---------- header nav & footer ---------- */
-  function buildChrome() {
-    var nav = document.getElementById('cat-nav');
-    CATS.forEach(function (c) {
-      nav.appendChild(el('a', { href: '#/' + c.slug, 'data-cat': c.id, class: colorClass(c) }, el('span', { class: 'dot', 'aria-hidden': 'true' }), c.name));
+  var navUi = { openBtn: null };
+  function closeNav(restoreFocus) {
+    var btn = navUi.openBtn;
+    document.querySelectorAll('#cat-nav [aria-expanded="true"]').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      var m = document.getElementById(b.getAttribute('aria-controls')); if (m) m.hidden = true;
     });
+    document.body.classList.remove('sheet-open');
+    navUi.openBtn = null;
+    if (restoreFocus && btn) btn.focus();
+  }
+  function openNav(btn) {
+    closeNav();
+    btn.setAttribute('aria-expanded', 'true');
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+    if (btn.id === 'cat-toggle') document.body.classList.add('sheet-open');
+    navUi.openBtn = btn;
+  }
+  function navLink(c) {
+    return el('li', null, el('a', { class: 'nav-link ' + colorClass(c), href: '#/' + c.slug, 'data-cat': c.id },
+      el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { class: 'nm', text: c.name }), el('span', { class: 'n-badge', text: itemsOf(c).length, 'aria-label': itemsOf(c).length + '개 항목' })));
+  }
+  function buildNav() {
+    var nav = document.getElementById('cat-nav');
+    nav.textContent = '';
+    var groups = sectionGroups();
+    var desk = el('div', { class: 'sec-nav' });
+    groups.forEach(function (g) {
+      var mid = 'secmenu-' + g.id;
+      var btn = el('button', { class: 'sec-btn', type: 'button', 'data-sec': g.id, 'aria-expanded': 'false', 'aria-controls': mid }, g.name, el('span', { class: 'chev' }, icon('chevron-down')));
+      var menu = el('div', { class: 'sec-menu', id: mid, hidden: true, role: 'group', 'aria-label': g.name + ' 분류' }, el('ul', null, g.cats.map(navLink)));
+      desk.appendChild(el('div', { class: 'sec' }, btn, menu));
+      btn.addEventListener('click', function () { btn.getAttribute('aria-expanded') === 'true' ? closeNav() : openNav(btn); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (btn.getAttribute('aria-expanded') !== 'true') openNav(btn); var f = menu.querySelector('a'); if (f) f.focus(); }
+      });
+      menu.addEventListener('keydown', function (e) {
+        var links = Array.prototype.slice.call(menu.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); links[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); links[links.length - 1].focus(); }
+      });
+    });
+    var tog = el('button', { class: 'cat-toggle', id: 'cat-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'cat-sheet' }, el('span', { class: 'si' }, icon('layout-grid')), '분류');
+    var sheet = el('div', { class: 'cat-sheet', id: 'cat-sheet', hidden: true, role: 'group', 'aria-label': '전체 분류' },
+      groups.map(function (g) {
+        return el('section', { class: 'sheet-sec', 'data-sec': g.id },
+          el('h2', { class: 'sheet-h' }, el('span', { text: g.name }), g.nameEn && g.nameEn !== g.name ? el('span', { class: 'en', text: g.nameEn }) : null),
+          el('ul', { class: 'sheet-list' }, g.cats.map(navLink)));
+      }));
+    tog.addEventListener('click', function () { tog.getAttribute('aria-expanded') === 'true' ? closeNav() : openNav(tog); });
+    nav.append(desk, tog, sheet);
+    document.addEventListener('pointerdown', function (e) {
+      if (navUi.openBtn && !e.target.closest('#cat-nav') && !e.target.closest('#cat-toggle')) closeNav();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navUi.openBtn) { e.preventDefault(); closeNav(true); } });
+    nav.addEventListener('focusout', function (e) { if (navUi.openBtn && e.relatedTarget && !nav.contains(e.relatedTarget)) closeNav(); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+    var mq = window.matchMedia('(min-width: 900px)');
+    var onMq = function () { closeNav(); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  }
+  function buildChrome() {
+    buildNav();
     document.getElementById('foot-checked').textContent = '데이터 마지막 확인 ' + latestChecked();
     var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
     document.getElementById('kbd-hint').textContent = mac ? '⌘K' : 'Ctrl K';
