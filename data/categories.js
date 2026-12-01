@@ -1,4 +1,5 @@
-/* Category + group definitions. `group` on every item must match one of its category's group ids. */
+/* Category + group definitions. `group` on every item must match one of its category's group ids.
+ * Order here = order on the home map and nav. */
 OpenAtlas.defineCategories([
   {
     id: 'vps',
@@ -14,6 +15,53 @@ OpenAtlas.defineCategories([
       { id: 'paas', name: '앱·컨테이너' },
       { id: 'shell', name: '웹호스팅·셸' },
       { id: 'game', name: '봇·게임 서버' }
+    ]
+  },
+  {
+    id: 'free-cloud',
+    slug: 'free-cloud',
+    name: '무료 클라우드',
+    nameEn: 'Free Cloud',
+    icon: 'cloud',
+    color: 'cloud',
+    blurb: '스토리지, 데이터베이스, 정적·엣지 호스팅, BaaS의 상시 무료 티어.',
+    groups: [
+      { id: 'storage', name: '스토리지' },
+      { id: 'database', name: '데이터베이스' },
+      { id: 'hosting', name: '정적·엣지 호스팅' },
+      { id: 'baas', name: 'BaaS·인증' },
+      { id: 'devtools', name: 'CI·개발 도구' }
+    ]
+  },
+  {
+    id: 'domain',
+    slug: 'free-domain',
+    name: '무료 도메인·DNS',
+    nameEn: 'Free Domains & DNS',
+    icon: 'at-sign',
+    color: 'domain',
+    blurb: '돈 안 드는 서브도메인, 무료 DNS 호스팅, 동적 DNS. 갱신 조건과 회수 위험까지.',
+    groups: [
+      { id: 'subdomain', name: '무료 서브도메인' },
+      { id: 'dns', name: 'DNS 호스팅' },
+      { id: 'ddns', name: '동적 DNS' },
+      { id: 'resolver', name: '공개 DNS 리졸버' }
+    ]
+  },
+  {
+    id: 'selfhost',
+    slug: 'self-hosted',
+    name: '셀프호스팅',
+    nameEn: 'Self-hosted',
+    icon: 'house',
+    color: 'selfhost',
+    blurb: '무료 VPS나 집 서버에 직접 올려 쓰는 오픈소스 대체재. 구글·드롭박스 없이 살기.',
+    groups: [
+      { id: 'files', name: '파일·사진' },
+      { id: 'media', name: '미디어' },
+      { id: 'productivity', name: '문서·생산성' },
+      { id: 'infra', name: '관리·인프라' },
+      { id: 'security', name: '보안·네트워크' }
     ]
   },
   {
@@ -63,22 +111,6 @@ OpenAtlas.defineCategories([
     ]
   },
   {
-    id: 'free-cloud',
-    slug: 'free-cloud',
-    name: '무료 클라우드',
-    nameEn: 'Free Cloud',
-    icon: 'cloud',
-    color: 'cloud',
-    blurb: '스토리지, 데이터베이스, 정적·엣지 호스팅, BaaS의 상시 무료 티어.',
-    groups: [
-      { id: 'storage', name: '스토리지' },
-      { id: 'database', name: '데이터베이스' },
-      { id: 'hosting', name: '정적·엣지 호스팅' },
-      { id: 'baas', name: 'BaaS·인증' },
-      { id: 'devtools', name: 'CI·개발 도구' }
-    ]
-  },
-  {
     id: 'messenger',
     slug: 'encrypted-messenger',
     name: '암호화 메신저',
@@ -91,6 +123,49 @@ OpenAtlas.defineCategories([
       { id: 'federated', name: '연합형' },
       { id: 'p2p', name: 'P2P·익명형' },
       { id: 'mail', name: '암호화 메일' }
+    ]
+  },
+  {
+    id: 'vpn',
+    slug: 'free-vpn',
+    name: '무료 VPN·익명망',
+    nameEn: 'Free VPN & Anonymity',
+    icon: 'shield',
+    color: 'vpn',
+    blurb: '로그 정책·관할·데이터 한도를 따져 본 무료 VPN과 Tor 같은 익명 네트워크.',
+    groups: [
+      { id: 'vpn', name: '무료 VPN' },
+      { id: 'selfhost', name: '직접 구축' },
+      { id: 'anon', name: '익명 네트워크' },
+      { id: 'mesh', name: '메시·터널' }
+    ]
+  },
+  {
+    id: 'password',
+    slug: 'password-manager',
+    name: '비밀번호 관리자',
+    nameEn: 'Password Managers',
+    icon: 'key-round',
+    color: 'pass',
+    blurb: '무료로 기기 간 동기화되는 비밀번호·패스키·2FA 관리 도구.',
+    groups: [
+      { id: 'cloud', name: '클라우드 동기화' },
+      { id: 'local', name: '로컬·오프라인' },
+      { id: 'otp', name: '2FA·OTP' }
+    ]
+  },
+  {
+    id: 'browser',
+    slug: 'privacy-browser',
+    name: '프라이버시 브라우저·검색',
+    nameEn: 'Private Browsers & Search',
+    icon: 'compass',
+    color: 'browser',
+    blurb: '추적 차단이 기본인 브라우저, 기록을 남기지 않는 검색엔진, 광고·추적 차단 확장.',
+    groups: [
+      { id: 'browser', name: '브라우저' },
+      { id: 'search', name: '검색엔진' },
+      { id: 'extension', name: '차단 확장·DNS 필터' }
     ]
   }
 ]);
