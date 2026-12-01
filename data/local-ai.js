@@ -104,6 +104,54 @@ OpenAtlas.add('local-ai', [
     checked: '2026-11'
   },
 
+  {
+    id: 'exllamav3-tabbyapi', name: 'ExLlamaV3 + TabbyAPI', url: 'https://github.com/turboderp-org/exllamav3', group: 'engine',
+    summary: 'NVIDIA GPU 한 장에서 EXL3 저비트 양자화로 큰 모델을 돌리는 엔진',
+    description: 'ExLlamaV3는 일반 소비자용 GPU에서 LLM을 돌리는 추론 라이브러리로, QTIP 기반의 EXL3 양자화와 텐서·전문가 병렬, MoE용 CPU 오프로딩을 지원합니다. OpenAI 호환 API 서버는 공식 백엔드인 TabbyAPI가 맡습니다.',
+    pricing: 'open-source', tags: ['LLM', '양자화', 'NVIDIA', 'OpenAI 호환'],
+    specs: [{ label: 'GPU 백엔드', value: 'CUDA (PyTorch CUDA 12.4 이상)' }, { label: '양자화', value: 'EXL3 (2~8비트) + 캐시 양자화' }, { label: 'API 서버', value: 'TabbyAPI (OpenAI 호환)' }, { label: '라이선스', value: 'ExLlamaV3 MIT · TabbyAPI AGPL-3.0' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'Linux', 'Docker', 'CLI'], openSource: true, license: 'MIT / AGPL-3.0',
+    pros: ['같은 VRAM에서 저비트로도 품질 손실이 적게 양자화된 모델을 쓸 수 있음', '연속 배칭·추측 디코딩·멀티모달 지원'],
+    catch: ['NVIDIA CUDA 전용이라 AMD·맥에서는 쓸 수 없음', 'TabbyAPI는 저장소에서 취미 프로젝트이며 프로덕션 서버용이 아니라고 밝히고 롤링 릴리스라 설정이 바뀔 수 있음'],
+    setup: [{ text: 'ExLlamaV3 설치 (PyTorch는 먼저 설치)', code: 'pip install exllamav3' }, { text: 'TabbyAPI 설치와 모델 로드는 TabbyAPI 위키의 Getting Started를 따릅니다' }],
+    links: [{ label: 'TabbyAPI', url: 'https://github.com/theroyallab/tabbyAPI' }], checked: '2026-11'
+  },
+  {
+    id: 'lemonade', name: 'Lemonade', url: 'https://github.com/lemonade-sdk/lemonade', group: 'engine',
+    summary: 'AMD Ryzen AI NPU·Radeon GPU까지 쓰는 OpenAI 호환 로컬 AI 서버',
+    description: 'AMD 엔지니어가 최적화에 참여한 커뮤니티 프로젝트로, 채팅·코딩·음성·이미지 생성을 한 서버에서 처리합니다. GGUF, FLM, ONNX 모델을 CPU·GPU·NPU에서 돌리며 OpenAI·Anthropic·Ollama 호환 API를 제공합니다. 모바일(iOS·Android) 클라이언트 앱도 있습니다.',
+    pricing: 'open-source', tags: ['LLM', 'AMD', 'NPU', 'OpenAI 호환'],
+    specs: [{ label: 'OS', value: 'Windows 11 · Linux · macOS · Docker' }, { label: '하드웨어', value: 'Ryzen AI NPU · Radeon · CPU' }, { label: '모델 포맷', value: 'GGUF · FLM · ONNX' }, { label: '라이선스', value: 'Apache-2.0' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Docker', 'CLI'], openSource: true, license: 'Apache-2.0',
+    pros: ['Ryzen AI NPU·Radeon을 겨냥한 최적화가 들어간 서버', 'LLM·Whisper·이미지 생성을 한 곳에서 관리'],
+    catch: ['NPU 가속은 Ryzen AI 계열 하드웨어에서만 의미가 있음', '지원 모델과 백엔드가 빠르게 바뀌어 문서의 모델명이 달라질 수 있음'],
+    setup: [{ text: '설치 후 모델 실행 (README 예시)', code: 'lemonade run Gemma-4-E2B-it-GGUF' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'mistral-rs', name: 'mistral.rs', url: 'https://github.com/EricLBuehler/mistral.rs', group: 'engine',
+    summary: 'Rust로 만든 멀티모달 추론 엔진, OpenAI·Anthropic API 동시 제공',
+    description: 'Rust 기반 추론 엔진으로 텍스트·이미지·영상·음성 모델을 실행하고, ISQ(실행 시 양자화)와 페이지드 어텐션을 지원합니다. `mistralrs serve`로 OpenAI 호환 API와 Anthropic Messages 호환 엔드포인트를 함께 띄울 수 있고 Python·Rust SDK도 제공합니다.',
+    pricing: 'open-source', tags: ['LLM', 'Rust', '멀티모달', 'OpenAI 호환'],
+    specs: [{ label: 'GPU 백엔드', value: 'CUDA · Metal · CPU' }, { label: 'API', value: 'OpenAI 호환 + Anthropic Messages' }, { label: '기능', value: 'ISQ · 페이지드 어텐션 · GGUF' }, { label: '라이선스', value: 'MIT' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'MIT',
+    pros: ['이미지·영상·음성 입력 모델을 한 엔진에서 처리', '에이전트용 웹 검색·코드 실행 런타임 내장'],
+    catch: ['llama.cpp·Ollama에 비해 사용자와 자료가 적음', '릴리스마다 메모리 관련 옵션이 바뀌는 경우가 있어 업그레이드 가이드를 읽어야 함'],
+    links: [{ label: '문서', url: 'https://docs.mistralrs.dev/' }], checked: '2026-11'
+  },
+  {
+    id: 'unsloth', name: 'Unsloth', url: 'https://unsloth.ai/', group: 'engine',
+    summary: '적은 VRAM으로 파인튜닝하고 GGUF로 내보내는 데스크톱 앱',
+    description: '모델 실행과 학습을 한 앱에서 하는 Unsloth Studio(Windows·macOS·Linux)와 파인튜닝 라이브러리입니다. LoRA·QLoRA·강화학습을 지원하며 학습 결과를 GGUF 등으로 내보내 Ollama·llama.cpp에서 바로 쓸 수 있습니다. 이 목록의 많은 모델이 Unsloth가 양자화한 GGUF로 배포됩니다.',
+    pricing: 'open-source', tags: ['파인튜닝', 'LoRA', 'GGUF', 'GUI'],
+    specs: [{ label: 'OS', value: 'Windows · macOS · Linux' }, { label: '학습 성능', value: '2배 빠르고 VRAM 70% 절감 (개발사 주장)' }, { label: '내보내기', value: 'GGUF · FP8 등' }, { label: '라이선스', value: 'Apache-2.0 + Studio AGPL-3.0' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'Apache-2.0 / AGPL-3.0',
+    pros: ['무료 Colab 노트북으로도 소형 모델 파인튜닝 가능', '학습부터 GGUF 변환까지 한 흐름'],
+    catch: ['속도·VRAM 절감 수치는 개발사 벤치마크 기준임', '저장소에 Apache-2.0 LICENSE와 studio/LICENSE.AGPL-3.0이 함께 있으므로 사내 배포 전 적용 범위를 읽어야 함'],
+    setup: [{ text: 'macOS·Linux·WSL 설치 스크립트', code: 'curl -fsSL https://unsloth.ai/install.sh | sh' }],
+    links: [{ label: 'GitHub', url: 'https://github.com/unslothai/unsloth' }], checked: '2026-11'
+  },
+
   /* ===== 데스크톱 앱 ===== */
   {
     id: 'lm-studio', name: 'LM Studio', url: 'https://lmstudio.ai/', group: 'app',
@@ -157,6 +205,63 @@ OpenAtlas.add('local-ai', [
     checked: '2026-11'
   },
 
+  {
+    id: 'page-assist', name: 'Page Assist', url: 'https://github.com/n4ze3m/page-assist', group: 'app',
+    summary: '브라우저 사이드바에서 로컬 모델에게 현재 페이지를 묻는 확장',
+    description: 'Chrome·Brave·Edge·Firefox용 오픈소스 확장으로, 어떤 웹페이지에서든 사이드바나 웹 UI로 로컬 모델과 대화합니다. Ollama와 OpenAI 호환 엔드포인트(LM Studio, llamafile 등)를 연결할 수 있습니다.',
+    pricing: 'open-source', tags: ['브라우저 확장', 'Ollama', '채팅', '사이드바'],
+    specs: [{ label: '브라우저', value: 'Chrome · Brave · Edge · Firefox' }, { label: '백엔드', value: 'Ollama · OpenAI 호환' }, { label: '라이선스', value: 'MIT' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Web', 'Windows', 'macOS', 'Linux'], openSource: true, license: 'MIT',
+    pros: ['별도 서버 UI 없이 보던 페이지 위에서 바로 질문', '웹스토어에서 한 번에 설치'],
+    catch: ['모델 자체는 Ollama 등 별도 백엔드가 필요함', '브라우저 확장이라 작은 화면 위 사이드바 중심이며 서버형 다중 사용자 기능은 없음'],
+    checked: '2026-11'
+  },
+  {
+    id: 'cherry-studio', name: 'Cherry Studio', url: 'https://github.com/CherryHQ/cherry-studio', group: 'app',
+    summary: '여러 모델·에이전트·지식베이스를 묶은 AGPL 데스크톱 AI 작업대',
+    description: 'OpenAI·Anthropic·Gemini 같은 클라우드 모델과 Ollama·LM Studio 로컬 모델을 한 앱에서 쓰는 데스크톱 클라이언트입니다. 에이전트, 지식베이스, MCP·Skills 확장, 예약 작업을 지원하며 iOS·Android 앱도 있습니다.',
+    pricing: 'open-source', tags: ['GUI', '에이전트', 'MCP', 'RAG'],
+    specs: [{ label: 'OS', value: 'Windows · macOS · Linux (+ iOS · Android)' }, { label: '로컬 연동', value: 'Ollama · LM Studio' }, { label: '기능', value: '에이전트 · 지식베이스 · MCP' }, { label: '라이선스', value: 'AGPL-3.0' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'], openSource: true, license: 'AGPL-3.0',
+    pros: ['클라우드와 로컬 모델을 한 화면에서 비교·전환', '에이전트·지식베이스·MCP를 한 앱에서 설정'],
+    catch: ['AGPL-3.0이라 제품에 내장해 배포하려면 소스 공개 의무가 생기며 예외는 개발사와 별도 상업 라이선스로 협의해야 함', '앱 자체는 모델을 실행하지 않아 로컬 백엔드를 따로 설치해야 함'],
+    checked: '2026-11'
+  },
+  {
+    id: 'pocketpal-ai', name: 'PocketPal AI', url: 'https://github.com/a-ghorbani/pocketpal-ai', group: 'app',
+    summary: '스마트폰 안에서 GGUF 모델을 오프라인으로 돌리는 앱',
+    description: 'iOS·Android에서 GGUF 모델을 기기 안에서 실행하는 오픈소스 앱입니다. Hugging Face에서 모델을 검색해 내려받고, whisper.cpp 기반 음성 입력도 지원합니다. CPU, GPU(iOS Metal·Android OpenCL), Qualcomm Hexagon NPU 경로를 쓰고 계정이 필요 없습니다.',
+    pricing: 'freemium', tags: ['모바일', '오프라인', 'GGUF', '온디바이스'],
+    specs: [{ label: 'OS', value: 'iOS · Android' }, { label: '모델', value: 'GGUF (Hugging Face에서 검색)' }, { label: '가속', value: 'Metal · OpenCL · Hexagon NPU' }, { label: '라이선스', value: 'MIT' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['iOS', 'Android'], openSource: true, license: 'MIT',
+    pros: ['계정·클라우드 없이 폰에서 완전 오프라인 동작', '앱 안에서 모델 검색과 다운로드'],
+    catch: ['스토어 빌드는 핸즈프리 음성과 로컬 API 서버를 여는 일회성 유료 PocketPal Plus가 있음(소스 빌드에는 포함)', '폰 메모리 한계로 쓸 만한 모델은 수 B 규모 이하이며 발열·배터리 소모가 큼'],
+    checked: '2026-11'
+  },
+  {
+    id: 'opencode', name: 'OpenCode', url: 'https://opencode.ai/', group: 'app',
+    summary: '터미널·데스크톱에서 쓰는 MIT 오픈소스 코딩 에이전트',
+    description: '터미널, 데스크톱 앱에서 동작하는 오픈소스 코딩 에이전트로 전체 권한의 build 에이전트와 읽기 전용 plan 에이전트를 Tab 키로 전환합니다. 여러 모델 제공자를 설정할 수 있으며 Unsloth 문서도 로컬 모델 연결 대상으로 `unsloth start opencode`를 제공합니다.',
+    pricing: 'open-source', tags: ['코딩 에이전트', 'CLI', '터미널', 'MIT'],
+    specs: [{ label: 'OS', value: 'macOS · Linux · Windows' }, { label: '형태', value: '터미널(TUI) · 데스크톱 앱' }, { label: '설치', value: 'curl 스크립트 · Homebrew · npm' }, { label: '라이선스', value: 'MIT' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['macOS', 'Linux', 'Windows', 'CLI'], openSource: true, license: 'MIT',
+    pros: ['모델 제공자에 묶이지 않아 로컬 모델로도 쓸 수 있음', '읽기 전용 plan 모드로 변경 전 계획부터 검토'],
+    catch: ['코딩 에이전트는 도구 호출을 많이 하므로 작은 로컬 모델에서는 품질이 크게 떨어질 수 있음', '저장소가 sst에서 anomalyco 조직으로 옮겨졌고 설치 안내가 자주 바뀜'],
+    setup: [{ text: '설치 (README 기준)', code: 'curl -fsSL https://opencode.ai/v2/install | bash' }],
+    checked: '2026-11'
+  },
+  {
+    id: 'cline', name: 'Cline', url: 'https://github.com/cline/cline', group: 'app',
+    summary: 'VS Code·터미널 코딩 에이전트, Ollama·LM Studio 로컬 모델 연결',
+    description: 'IDE, 터미널(CLI), 데스크톱에서 쓰는 Apache-2.0 오픈소스 코딩 에이전트입니다. README가 Ollama와 LM Studio를 로컬 모델 연결 대상으로 안내하며, CLI는 CI/CD용 헤드리스 실행도 지원합니다.',
+    pricing: 'open-source', tags: ['코딩 에이전트', 'VS Code', 'CLI', 'Ollama'],
+    specs: [{ label: '형태', value: 'VS Code 확장 · CLI · 데스크톱' }, { label: '로컬 연동', value: 'Ollama · LM Studio' }, { label: 'CLI 설치', value: 'npm i -g cline' }, { label: '라이선스', value: 'Apache-2.0' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'Apache-2.0',
+    pros: ['IDE 안에서 파일 편집·명령 실행을 승인하며 진행', '로컬 모델과 클라우드 모델을 같은 UI에서 선택'],
+    catch: ['작은 로컬 모델은 긴 도구 호출 흐름에서 자주 실패하므로 컨텍스트가 큰 모델이 필요함', '개발사의 유료 제공자 연동도 함께 홍보되므로 로컬 모델 설정을 직접 골라야 함'],
+    checked: '2026-11'
+  },
+
   /* ===== 웹 UI ===== */
   {
     id: 'open-webui', name: 'Open WebUI', url: 'https://openwebui.com/', group: 'webui',
@@ -206,7 +311,7 @@ OpenAtlas.add('local-ai', [
     pricing: 'open-source', tags: ['웹 UI', '플러그인', 'PWA', 'Docker'],
     specs: [{ label: '설치', value: 'Docker · Vercel' }, { label: '백엔드', value: 'Ollama · 다수 클라우드 API' }, { label: '기능', value: '에이전트 · 플러그인 · PWA' }, { label: '라이선스', value: 'LobeHub 커뮤니티 라이선스 (Apache-2.0 기반 수정판)' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Docker', 'Web'], openSource: true, license: 'LobeHub 커뮤니티 라이선스',
-    pros: ['모바일에서도 쓰기 좋은 디자인', '에이전트 템플릿이 풍부'], catch: ['라이선스에 상용 이용 조건이 붙어 있어 사업적 사용 전 확인이 필요'],
+    pros: ['모바일에서도 쓰기 좋은 디자인', '에이전트 템플릿이 풍부'], catch: ['라이선스에 상용 이용 조건이 붙어 있어 사업적 사용 전 약관을 읽어야 함'],
     checked: '2026-11'
   },
 
@@ -277,6 +382,41 @@ OpenAtlas.add('local-ai', [
     links: [{ label: 'Ollama 라이브러리', url: 'https://ollama.com/library/glm-5.3-flash' }], checked: '2026-11'
   },
 
+  {
+    id: 'exaone-4-5', name: 'EXAONE 4.5', url: 'https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B', group: 'model',
+    summary: 'LG AI연구원의 한국어 강한 33B 비전 모델, 비상업 라이선스',
+    description: 'LG AI연구원이 2026년 4월 공개한 첫 오픈 웨이트 비전 언어 모델로 33B(언어 모델 31.7B + 비전 인코더 1.29B)입니다. 한국어·영어·스페인어·독일어·일본어·베트남어를 지원하고 한국어 문맥 추론과 문서 이해에 강점이 있다고 소개됩니다. 공식 GGUF가 있어 llama.cpp로 바로 돌릴 수 있습니다. 같은 계열의 K-EXAONE 2.0(750B, 활성 37B)은 Apache-2.0이지만 소비자 PC용은 아닙니다.',
+    pricing: 'open-source', tags: ['LLM', '한국어', '멀티모달', 'GGUF'],
+    specs: [{ label: '파라미터', value: '33B (덴스, 비전 포함)' }, { label: '컨텍스트', value: '262,144 토큰' }, { label: 'Q4_K_M 용량', value: '약 20 GB (공식 GGUF)' }, { label: '라이선스', value: 'EXAONE AI Model License 1.2 NC (비상업)' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux'], openSource: false,
+    pros: ['한국어 성능을 앞세운 국내 대기업 모델', '공식 GGUF(Q4~Q8)와 llama.cpp 지원'],
+    catch: ['라이선스가 비상업용(NC)이라 상업적 사용과 외부 배포가 금지되며 연구·개인 용도에 한함', '이미지 입력에는 mmproj 파일이 따로 필요하고 llama.cpp b9453 이상이 필요함'],
+    setup: [{ text: 'llama.cpp로 공식 GGUF 실행 (Q4_K_M)', code: 'llama-server -hf LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M' }],
+    links: [{ label: '공식 GGUF', url: 'https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF' }, { label: 'Ollama의 이전 세대 exaone3.5', url: 'https://ollama.com/library/exaone3.5' }], checked: '2026-11'
+  },
+  {
+    id: 'hyperclova-x-seed', name: 'HyperCLOVA X SEED', url: 'https://huggingface.co/naver-hyperclovax', group: 'model',
+    summary: '네이버의 한국어 특화 오픈 모델, 32B Think은 이미지·영상 입력',
+    description: '네이버가 공개한 HyperCLOVA X SEED 시리즈로, 2025년 12월 공개된 SEED 32B Think(덴스 32B, 컨텍스트 128K)은 텍스트·이미지·영상을 입력받는 추론형 비전 언어 모델입니다. 한국어 지식·수능 수학 풀이 등을 강조하며 8B 옴니 모델과 14B Think 등 작은 크기도 올라와 있습니다.',
+    pricing: 'open-source', tags: ['LLM', '한국어', '멀티모달', '추론'],
+    specs: [{ label: '파라미터', value: '32B Think · 14B Think · 8B Omni 등' }, { label: '컨텍스트', value: '128K (32B Think)' }, { label: '공식 추론 환경', value: 'A100 80GB 4장 (OmniServe)' }, { label: '라이선스', value: 'HyperCLOVA X SEED 라이선스 (비OSI)' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Linux', 'Docker'], openSource: false,
+    pros: ['한국어와 한국 문화·시험 문제에 맞춘 모델', '라이선스가 로열티 없는 사용·수정·배포를 허용하고 일부 조건에만 별도 허가를 요구'],
+    catch: ['공식 추론 가이드가 A100 80GB 4장을 요구해 개인 PC용이 아니며 소형 모델이나 커뮤니티 양자화를 써야 함', '라이선스 4조에 따라 월간 활성 사용자 1,000만 명 초과 또는 네이버와 경쟁하는 서비스는 별도 라이선스를 요청해야 함'],
+    links: [{ label: 'SEED 32B Think', url: 'https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Think-32B' }], checked: '2026-11'
+  },
+  {
+    id: 'kanana-2', name: 'Kanana-2', url: 'https://huggingface.co/kakaocorp', group: 'model',
+    summary: '카카오의 한국어 소형·MoE 모델, 3B부터 30B-A3B까지',
+    description: '카카오가 공개한 Kanana-2 시리즈로, 2026년 7월 공개된 3B·1.3B 소형 모델과 2026년 1월 공개된 30B-A3B(총 30B, 활성 3B) MoE 모델이 있습니다. 한국어·영어·일본어·중국어·태국어·베트남어를 지원하며 새 토크나이저로 한국어 토큰 효율을 이전 세대보다 30% 이상 개선했다고 소개됩니다. 사용자 데이터는 학습에 쓰지 않았다고 밝힙니다.',
+    pricing: 'open-source', tags: ['LLM', '한국어', '경량', 'MoE'],
+    specs: [{ label: '크기', value: '1.3B · 3B · 30B-A3B (활성 3B)' }, { label: '컨텍스트', value: '32,768 토큰' }, { label: '30B 모델', value: 'instruct · thinking (2601)' }, { label: '라이선스', value: 'Kanana 라이선스 (비OSI)' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux'], openSource: false,
+    pros: ['3B·1.3B는 노트북에서도 한국어 챗봇으로 쓸 만한 크기', '30B-A3B는 활성 파라미터가 작아 속도 부담이 적음'],
+    catch: ['공식 저장소는 Hugging Face 가중치 중심이며 GGUF는 커뮤니티 변환본을 직접 찾아야 함', 'API·클라우드로 제3자에게 재판매하거나 SI·온디바이스 제품에 넣어 판매하려면 카카오의 별도 상업 라이선스가 필요함'],
+    links: [{ label: 'Kanana-2 3B instruct', url: 'https://huggingface.co/kakaocorp/kanana-2-3b-instruct' }, { label: 'Kanana-2 30B-A3B thinking', url: 'https://huggingface.co/kakaocorp/kanana-2-30b-a3b-thinking-2601' }], checked: '2026-11'
+  },
+
   /* ===== 이미지·음성 ===== */
   {
     id: 'comfyui', name: 'ComfyUI', url: 'https://www.comfy.org/', group: 'media',
@@ -285,7 +425,7 @@ OpenAtlas.add('local-ai', [
     pricing: 'open-source', tags: ['이미지 생성', '노드', '영상', 'GUI'],
     specs: [{ label: 'OS', value: 'Windows · macOS · Linux' }, { label: 'GPU 백엔드', value: 'CUDA · ROCm · Metal · Intel' }, { label: '지원', value: 'SDXL · FLUX 계열 · 영상 모델 등' }, { label: '라이선스', value: 'GPL-3.0' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux'], openSource: true, license: 'GPL-3.0',
-    pros: ['신규 모델 지원이 빠르고 워크플로를 공유·재현하기 쉬움', '낮은 VRAM에서도 오프로딩 옵션'], catch: ['노드 UI는 입문자에게 학습 곡선이 높음', '커스텀 노드는 서드파티라 보안·호환성 확인이 필요'],
+    pros: ['신규 모델 지원이 빠르고 워크플로를 공유·재현하기 쉬움', '낮은 VRAM에서도 오프로딩 옵션'], catch: ['노드 UI는 입문자에게 학습 곡선이 높음', '커스텀 노드는 서드파티라 보안·호환성을 직접 검토해야 함'],
     checked: '2026-11'
   },
   {
@@ -337,6 +477,39 @@ OpenAtlas.add('local-ai', [
     specs: [{ label: '크기', value: '82M 파라미터' }, { label: '실행', value: 'CPU로 충분' }, { label: '지원 언어', value: '8개 (한국어 없음)' }, { label: '라이선스', value: 'Apache-2.0' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'Apache-2.0',
     pros: ['크기 대비 음질이 매우 좋음', 'GPU 없이 실시간에 가까운 속도'], catch: ['한국어 음성이 없어 한국어 낭독 용도로는 쓸 수 없음. 한국어는 Piper의 kss 음성 등을 고려해야 함', '영어 외 언어는 음성 수가 적고 품질 편차가 큼'],
+    checked: '2026-11'
+  },
+  {
+    id: 'piper-tts', name: 'Piper', url: 'https://github.com/OHF-Voice/piper1-gpl', group: 'media',
+    summary: '라즈베리파이에서도 도는 빠른 로컬 TTS, 한국어 음성 1종 제공',
+    description: 'Home Assistant 음성 비서 등에서 쓰이는 빠른 로컬 신경망 TTS 엔진입니다. 개발이 Open Home Foundation의 piper1-gpl 저장소로 옮겨졌고 `pip install piper-tts`로 설치합니다. 공식 음성 목록에 약 60개 언어 190개 음성이 있으며 한국어는 ko_KR-kss-medium 하나뿐입니다.',
+    pricing: 'open-source', tags: ['TTS', '음성 합성', 'CPU', 'CLI'],
+    specs: [{ label: '설치', value: 'pip install piper-tts' }, { label: '한국어 음성', value: 'ko_KR-kss-medium 1종' }, { label: '실행', value: 'CPU · 라즈베리파이급' }, { label: '라이선스', value: 'GPL-3.0 (엔진) · 음성별 별도' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'GPL-3.0',
+    pros: ['GPU 없이 빠르고 가벼운 완전 오프라인 TTS', '웹 서버·Python·C/C++ API 제공'],
+    catch: ['예전 MIT 저장소(rhasspy/piper)는 이전되었고 현재는 GPL-3.0이므로 제품 내장 시 조건을 따져야 함', '음성마다 라이선스가 달라 상업 이용 전에 해당 음성의 라이선스를 따로 읽어야 함', '저장소가 메인테이너를 구한다고 공지하고 있음'],
+    links: [{ label: '음성 목록', url: 'https://huggingface.co/rhasspy/piper-voices' }], checked: '2026-11'
+  },
+  {
+    id: 'wan-2-2', name: 'Wan2.2', url: 'https://github.com/Wan-Video/Wan2.2', group: 'media',
+    summary: 'Apache-2.0으로 풀린 영상 생성 모델, 5B는 RTX 4090급에서 가능',
+    description: '알리바바 Wan-AI의 오픈 영상 생성 모델로 T2V·I2V A14B(MoE, 480P·720P)와 TI2V-5B가 있습니다. 5B 모델은 720P 24fps 생성이 가능하며 저장소가 4090 같은 소비자 GPU에서 돌릴 수 있다고 안내합니다. ComfyUI·Diffusers·DiffSynth-Studio 연동이 있습니다.',
+    pricing: 'open-source', tags: ['영상 생성', '모델', 'ComfyUI', 'Apache-2.0'],
+    specs: [{ label: '모델', value: 'T2V·I2V A14B · TI2V 5B' }, { label: '해상도', value: '480P · 720P (5B는 24fps)' }, { label: 'A14B 단일 GPU', value: 'README 명령은 VRAM 80GB 이상 기준' }, { label: '라이선스', value: 'Apache-2.0' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'Linux'], openSource: true, license: 'Apache-2.0',
+    pros: ['상업 이용 가능한 Apache-2.0 오픈 영상 모델', '5B 모델은 소비자 GPU에서 현실적'],
+    catch: ['A14B는 80GB급 GPU나 오프로딩·양자화가 필요함', '영상 생성은 클립 몇 초에 수 분이 걸릴 수 있음'],
+    links: [{ label: 'Hugging Face', url: 'https://huggingface.co/Wan-AI' }], checked: '2026-11'
+  },
+  {
+    id: 'swarmui', name: 'SwarmUI', url: 'https://github.com/mcmonkeyprojects/SwarmUI', group: 'media',
+    summary: 'ComfyUI를 자동 설치해 초보용 Generate 탭을 얹은 MIT UI',
+    description: '쉬운 Generate 탭과 Comfy 워크플로 탭을 함께 제공하는 이미지 생성 UI입니다. 설치 시 ComfyUI를 자동으로 설치해 백엔드로 쓰므로 ComfyUI의 신규 모델 지원을 그대로 누리면서 입문자도 쓸 수 있습니다. 설치 스크립트는 Windows와 Apple Silicon 맥, Linux용이 있습니다.',
+    pricing: 'open-source', tags: ['이미지 생성', 'ComfyUI', 'GUI', '웹 UI'],
+    specs: [{ label: 'OS', value: 'Windows · Linux · macOS (M 시리즈)' }, { label: '백엔드', value: 'ComfyUI 자동 설치' }, { label: '런타임', value: '.NET 8' }, { label: '라이선스', value: 'MIT' }],
+    requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'Web'], openSource: true, license: 'MIT',
+    pros: ['노드 지식 없이 쓰다가 필요할 때 Comfy 탭으로 확장', '단일 설치 스크립트로 시작'],
+    catch: ['내부적으로 GPL-3.0 ComfyUI를 설치하므로 재배포 시 별개 라이선스를 구분해야 함', '맥은 M 시리즈만 지원함'],
     checked: '2026-11'
   }
 ]);
