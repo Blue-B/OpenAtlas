@@ -163,9 +163,9 @@ OpenAtlas.add('local-ai', [
     summary: 'Ollama·OpenAI 호환 서버에 붙이는 ChatGPT 스타일 셀프호스트 UI',
     description: '다중 사용자, RAG, 웹 검색, 도구·함수 확장을 갖춘 가장 널리 쓰이는 셀프호스트 채팅 UI입니다. Ollama와 모든 OpenAI 호환 엔드포인트를 연결할 수 있고 Docker 한 줄로 띄울 수 있습니다.',
     pricing: 'open-source', tags: ['웹 UI', 'RAG', '다중 사용자', 'Docker'],
-    specs: [{ label: '설치', value: 'Docker · pip' }, { label: '백엔드', value: 'Ollama · OpenAI 호환' }, { label: '기능', value: 'RAG · 웹 검색 · 사용자 관리' }, { label: '라이선스', value: 'BSD-3 기반 커스텀 (브랜딩 조항)' }],
-    requirements: { card: false, phone: false, account: true }, platforms: ['Docker', 'Linux', 'macOS', 'Windows', 'Web'], openSource: true, license: '커스텀 (BSD-3 기반)',
-    pros: ['기능이 가장 풍부하고 업데이트가 빠름', '가족·팀이 함께 쓰는 로컬 서비스 구축에 적합'], catch: ['최근 버전은 브랜딩 보존 조항이 붙은 커스텀 라이선스라 순수 BSD가 아님', '첫 실행 시 관리자 계정 생성이 필요(로컬에만 저장)'],
+    specs: [{ label: '설치', value: 'Docker · pip' }, { label: '백엔드', value: 'Ollama · OpenAI 호환' }, { label: '기능', value: 'RAG · 웹 검색 · 사용자 관리' }, { label: '라이선스', value: 'BSD-3 기반 + 브랜딩 보존 조항' }],
+    requirements: { card: false, phone: false, account: true }, platforms: ['Docker', 'Linux', 'macOS', 'Windows', 'Web'], openSource: false, license: 'BSD-3 기반 + 브랜딩 보존 조항',
+    pros: ['기능이 가장 풍부하고 업데이트가 빠름', '가족·팀이 함께 쓰는 로컬 서비스 구축에 적합'], catch: ['LICENSE의 4조가 "Open WebUI" 이름·로고 변경·제거를 금지합니다. 최근 30일 사용자 50명 이하이거나 서면 허가를 받은 경우는 예외이며, 그 외에는 OSI 오픈소스가 아닙니다', '첫 실행 시 관리자 계정 생성이 필요(로컬에만 저장)'],
     setup: [{ text: 'Docker로 실행', code: 'docker run -d -p 3000:8080 -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main' }, { text: 'http://localhost:3000 접속 후 관리자 계정 생성' }],
     featured: true, checked: '2026-11'
   },
@@ -258,22 +258,22 @@ OpenAtlas.add('local-ai', [
   {
     id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash', url: 'https://huggingface.co/deepseek-ai', group: 'model',
     summary: '284B MoE에 1M 컨텍스트, 고급 워크스테이션용 MIT 모델',
-    description: 'DeepSeek이 2026년 4월 공개한 MoE 모델로 총 284B 중 활성 13B만 사용합니다. 가중치는 MIT로 풀려 있지만 4비트 양자화에도 150GB 이상이 필요해 대용량 RAM의 맥 스튜디오·워크스테이션급 환경이 전제입니다. Ollama 공식 라이브러리는 `:cloud` 태그만 제공합니다.',
+    description: 'DeepSeek이 2026년 4월 공개한 MoE 모델로 모델 카드 기준 총 284B 중 활성 13B만 사용하며 MIT 라이선스입니다. 모델 카드에 "preview" 버전으로 표기되어 있습니다. Unsloth의 UD-Q4_K_XL GGUF가 약 155GB(파일 5개)라 대용량 RAM의 맥 스튜디오·워크스테이션급 환경이 전제입니다. Ollama 공식 라이브러리 페이지에는 로컬 실행용 태그가 노출되지 않습니다.',
     pricing: 'open-source', tags: ['LLM', 'MoE', '추론', '장문 컨텍스트'],
-    specs: [{ label: '파라미터', value: '284B (활성 13B)' }, { label: '컨텍스트', value: '1M' }, { label: '4비트 용량', value: '150 GB 이상 (RAM·VRAM 합산)' }, { label: '라이선스', value: 'MIT' }],
+    specs: [{ label: '파라미터', value: '284B (활성 13B)' }, { label: '컨텍스트', value: '1M' }, { label: '4비트 용량', value: '약 155 GB (Unsloth UD-Q4_K_XL GGUF)' }, { label: '라이선스', value: 'MIT' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Linux', 'macOS'], openSource: true, license: 'MIT',
-    pros: ['활성 파라미터가 작아 대용량 메모리만 있으면 속도는 의외로 나옴', '1M 컨텍스트와 MIT 라이선스'], catch: ['일반 PC로는 불가능하며 256GB급 통합 메모리 등이 필요', '로컬 실행은 커뮤니티 GGUF 기반이며 Ollama 지원 버전을 확인해야 함'],
+    pros: ['활성 파라미터가 작아 대용량 메모리만 있으면 속도는 의외로 나옴', '1M 컨텍스트와 MIT 라이선스'], catch: ['일반 PC로는 불가능하며 약 155GB 이상의 RAM·VRAM이 필요', '로컬 실행은 Unsloth 등 커뮤니티 GGUF에 의존하며 Ollama 공식 태그는 없음'],
     setup: [{ text: 'Unsloth GGUF를 Ollama로 직접 실행(대용량 메모리 필요)', code: 'ollama run hf.co/unsloth/DeepSeek-V4-Flash-GGUF:UD-Q4_K_XL' }],
     checked: '2026-11'
   },
   {
     id: 'glm-5-3-flash', name: 'GLM-5.3 Flash', url: 'https://huggingface.co/zai-org', group: 'model',
     summary: 'Z.ai의 MIT 라이선스 MoE, 320B에 활성 18B',
-    description: 'Z.ai(智谱)의 GLM 계열 MoE 모델로 총 약 320B, 활성 18B, 컨텍스트 1M이며 MIT 라이선스입니다. 코딩·에이전트 용도로 쓰이지만 규모가 커서 개인 PC보다는 서버급 환경 대상입니다. Ollama에는 현재 `:cloud` 태그만 있습니다.',
+    description: 'Z.ai(智谱)의 GLM-5 시리즈 첫 네이티브 멀티모달 MoE 모델로 모델 카드 기준 총 320B, 활성 18B이며 MIT 라이선스입니다. config상 최대 컨텍스트는 1M입니다. 코딩·에이전트 용도로 쓰이지만 Unsloth UD-Q4_K_XL GGUF가 약 200GB라 개인 PC보다는 서버급 환경 대상입니다. Ollama에는 `:cloud` 태그만 있습니다.',
     pricing: 'open-source', tags: ['LLM', 'MoE', '코딩', '에이전트'],
-    specs: [{ label: '파라미터', value: '약 320B (활성 18B)' }, { label: '컨텍스트', value: '1M' }, { label: '라이선스', value: 'MIT' }],
+    specs: [{ label: '파라미터', value: '320B (활성 18B)' }, { label: '컨텍스트', value: '1M' }, { label: '4비트 용량', value: '약 200 GB (Unsloth UD-Q4_K_XL GGUF)' }, { label: '입력', value: '텍스트 · 이미지' }, { label: '라이선스', value: 'MIT' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Linux'], openSource: true, license: 'MIT',
-    pros: ['MIT로 상용 이용 제약이 거의 없음', '대형 MoE 중에서는 활성 파라미터가 작은 편'], catch: ['4비트에서도 수백 GB급이라 일반 환경에서는 로컬 실행이 비현실적', 'Ollama `:cloud` 태그는 로컬이 아니라 Ollama 클라우드 실행임'],
+    pros: ['MIT로 상용 이용 제약이 거의 없음', '대형 MoE 중에서는 활성 파라미터가 작은 편', '이미지 입력까지 지원하는 멀티모달'], catch: ['4비트에서도 약 200GB라 일반 환경에서는 로컬 실행이 비현실적', 'Ollama `:cloud` 태그는 로컬이 아니라 Ollama 클라우드 실행임'],
     links: [{ label: 'Ollama 라이브러리', url: 'https://ollama.com/library/glm-5.3-flash' }], checked: '2026-11'
   },
 
@@ -315,15 +315,15 @@ OpenAtlas.add('local-ai', [
     pricing: 'open-source', tags: ['이미지 생성', '이미지 편집', '모델', 'ComfyUI'],
     specs: [{ label: '크기', value: 'klein 4B · 9B / dev 32B' }, { label: '라이선스', value: 'klein 4B Apache-2.0 · dev·klein 9B 비상업' }, { label: 'klein 4B VRAM', value: '약 8 GB 이상 (공식 안내)' }, { label: '실행', value: 'ComfyUI · Forge 등' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'Linux'], openSource: false,
-    pros: ['klein 4B는 Apache-2.0이고 일반 소비자 GPU에서 빠르게 동작', '텍스트-이미지 생성과 다중 참조 편집을 한 모델에서 지원'], catch: ['dev와 klein 9B는 상업적 사용이 제한되어 라이선스 확인 필수', 'dev(32B)는 VRAM 요구가 커서 양자화 버전을 쓰는 것이 일반적임'],
+    pros: ['klein 4B는 Apache-2.0이고 일반 소비자 GPU에서 빠르게 동작', '텍스트-이미지 생성과 다중 참조 편집을 한 모델에서 지원'], catch: ['dev와 klein 9B는 상업적 사용이 제한되므로 쓰기 전에 라이선스 조건을 먼저 읽어야 함', 'dev(32B)는 VRAM 요구가 커서 양자화 버전을 쓰는 것이 일반적임'],
     checked: '2026-11'
   },
   {
     id: 'whisper-cpp', name: 'whisper.cpp / faster-whisper', url: 'https://github.com/ggml-org/whisper.cpp', group: 'media',
     summary: 'OpenAI Whisper를 로컬에서 빠르게 돌리는 두 가지 대표 구현',
-    description: 'whisper.cpp는 C/C++로 CPU·Metal·CUDA에서 가볍게 동작하는 구현이고, faster-whisper는 CTranslate2 기반으로 NVIDIA GPU에서 빠르게 동작하는 Python 구현입니다. 한국어 음성 인식과 자막 생성 등을 오프라인으로 처리할 수 있습니다.',
+    description: 'whisper.cpp는 C/C++로 CPU·Metal·CUDA에서 가볍게 동작하는 구현이고, faster-whisper는 CTranslate2 기반으로 NVIDIA GPU에서 빠르게 동작하는 Python 구현입니다. 한국어 음성 인식과 자막 생성 등을 오프라인으로 처리할 수 있습니다. 모델은 MIT 라이선스의 large-v3-turbo(약 809M 파라미터, 한국어 포함 다국어)가 속도와 정확도의 균형이 좋아 흔히 쓰입니다.',
     pricing: 'open-source', tags: ['음성 인식', 'STT', '자막', 'CLI'],
-    specs: [{ label: 'OS', value: 'Windows · macOS · Linux' }, { label: 'GPU 백엔드', value: 'CUDA · Metal · Vulkan (whisper.cpp)' }, { label: '라이선스', value: 'MIT (두 프로젝트 모두)' }],
+    specs: [{ label: 'OS', value: 'Windows · macOS · Linux' }, { label: 'GPU 백엔드', value: 'CUDA · Metal · Vulkan (whisper.cpp)' }, { label: '추천 모델', value: 'large-v3-turbo (약 809M, MIT)' }, { label: '라이선스', value: 'MIT (두 프로젝트 모두)' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'MIT',
     pros: ['완전 오프라인 음성 인식', '한국어 포함 다국어 지원'], catch: ['large 모델은 정확하지만 느리며 환각(없는 문장 생성)이 나올 수 있음'],
     setup: [{ text: 'faster-whisper 설치', code: 'pip install faster-whisper' }],
@@ -331,12 +331,12 @@ OpenAtlas.add('local-ai', [
   },
   {
     id: 'kokoro-tts', name: 'Kokoro TTS', url: 'https://huggingface.co/hexgrad/Kokoro-82M', group: 'media',
-    summary: '82M 경량이라 CPU에서도 실시간으로 도는 고품질 로컬 TTS',
-    description: '파라미터 82M의 경량 음성 합성 모델로 Apache-2.0 라이선스입니다. 노트북 CPU에서도 빠르게 동작하며 영어 품질이 특히 좋습니다. 지원 언어 목록은 모델 카드에서 확인하세요.',
+    summary: '82M 경량 CPU 실시간 TTS, 단 한국어는 미지원',
+    description: '파라미터 82M의 경량 음성 합성 모델로 Apache-2.0 라이선스입니다. 노트북 CPU에서도 빠르게 동작하며 영어 품질이 특히 좋습니다. v1.0은 영어(미국·영국), 일본어, 중국어, 스페인어, 프랑스어, 힌디어, 이탈리아어, 브라질 포르투갈어의 8개 언어·54개 음성을 제공하며 한국어는 포함되지 않습니다.',
     pricing: 'open-source', tags: ['TTS', '음성 합성', '경량', 'CPU'],
-    specs: [{ label: '크기', value: '82M 파라미터' }, { label: '실행', value: 'CPU로 충분' }, { label: '라이선스', value: 'Apache-2.0' }],
+    specs: [{ label: '크기', value: '82M 파라미터' }, { label: '실행', value: 'CPU로 충분' }, { label: '지원 언어', value: '8개 (한국어 없음)' }, { label: '라이선스', value: 'Apache-2.0' }],
     requirements: { card: false, phone: false, account: false }, platforms: ['Windows', 'macOS', 'Linux', 'CLI'], openSource: true, license: 'Apache-2.0',
-    pros: ['크기 대비 음질이 매우 좋음', 'GPU 없이 실시간에 가까운 속도'], catch: ['한국어 지원이 제한적이거나 품질이 영어보다 낮을 수 있어 모델 카드의 지원 언어 확인 필요'],
+    pros: ['크기 대비 음질이 매우 좋음', 'GPU 없이 실시간에 가까운 속도'], catch: ['한국어 음성이 없어 한국어 낭독 용도로는 쓸 수 없음. 한국어는 Piper의 kss 음성 등을 고려해야 함', '영어 외 언어는 음성 수가 적고 품질 편차가 큼'],
     checked: '2026-11'
   }
 ]);
