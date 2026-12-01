@@ -2,11 +2,9 @@
 /* Checks every item `url` and `links[].url` in data/*.js over HTTP(S).
  * Usage: node scripts/check-links.js [categoryId ...]   (no args = all)
  *
- * Run (Node >= 22.21; the sandbox routes HTTPS through an egress proxy):
+ * Behind an HTTP(S) proxy (Node >= 22.21), let fetch honor HTTPS_PROXY:
  *   NODE_USE_ENV_PROXY=1 node scripts/check-links.js
- *   NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node scripts/check-links.js
- *   - NODE_USE_ENV_PROXY=1 makes fetch honor HTTPS_PROXY (Node's fetch ignores it otherwise).
- *   - NODE_EXTRA_CA_CERTS is only needed when a TLS-intercepting proxy re-signs traffic.
+ * Add NODE_EXTRA_CA_CERTS=<bundle.crt> only if the proxy re-signs TLS traffic.
  *
  * Results: 2xx/3xx ok. 401/403/429 are reported as "blocked (likely bot protection)"
  * and are not failures. 404/410/5xx/other HTTP errors, DNS errors, TLS errors and

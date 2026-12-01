@@ -549,13 +549,13 @@
     var f = paletteFuse();
     var hits = f ? f.search(q, { limit: 40 }).map(function (r) { return r.item; })
       : pal.docs.filter(function (it) { return searchText(it).indexOf(norm(q)) >= 0; }).slice(0, 40);
-    // group by category, keep category order and relevance order within
-    var groups = [];
-    CATS.forEach(function (c) {
-      var g = hits.filter(function (h) { return h.category === c.id; }).slice(0, 8);
-      if (g.length) groups.push({ c: c, items: g });
+    // group by category; categories ordered by their best hit, relevance order within
+    var groups = [], byCat = {};
+    hits.forEach(function (h) {
+      if (!byCat[h.category]) { byCat[h.category] = { c: catById(h.category), items: [] }; groups.push(byCat[h.category]); }
+      if (byCat[h.category].items.length < 8) byCat[h.category].items.push(h);
     });
-    return groups;
+    return groups.filter(function (g) { return g.c; });
   }
   function renderPalette() {
     var q = $pin.value;
@@ -610,7 +610,7 @@
     pal.open = true; pal.last = document.activeElement;
     $pal.hidden = false; document.body.classList.add('lock');
     $pin.value = ''; renderPalette();
-    setTimeout(function () { $pin.focus(); }, 0);
+    $pin.focus();
   }
   function closePalette(silent) {
     if (!pal.open) return;
