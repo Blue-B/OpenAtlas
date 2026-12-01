@@ -42,7 +42,7 @@ OpenAtlas.add('email-alias', [
       { text: '아무 문구@사용자이름.anonaddy.me로 가입하기, 첫 메일이 오면 별칭이 만들어져요' }
     ],
     links: [{ label: '요금제', url: 'https://addy.io/pricing/' }, { label: '보안 안내', url: 'https://addy.io/security/' }],
-    featured: true, checked: '2026-11'
+    checked: '2026-11'
   },
   {
     id: 'firefox-relay', name: 'Firefox Relay', url: 'https://relay.firefox.com/', group: 'alias',
@@ -64,7 +64,7 @@ OpenAtlas.add('email-alias', [
       { text: '브라우저 확장을 설치하고 가입 화면에서 마스크 만들기' }
     ],
     links: [{ label: '요금제', url: 'https://relay.firefox.com/premium/' }, { label: '소스 코드', url: 'https://github.com/mozilla/fx-private-relay' }],
-    featured: true, checked: '2026-11'
+    checked: '2026-11'
   },
   {
     id: 'duckduckgo-email-protection', name: 'DuckDuckGo Email Protection', url: 'https://duckduckgo.com/email/', group: 'alias',
@@ -89,7 +89,7 @@ OpenAtlas.add('email-alias', [
     featured: true, checked: '2026-11'
   },
   {
-    id: 'apple-hide-my-email', name: 'Apple 이메일 가리기', url: 'https://support.apple.com/ko-kr/guide/icloud/mm9d0b8e7d05/icloud', group: 'alias',
+    id: 'apple-hide-my-email', name: 'Apple 이메일 가리기', url: 'https://support.apple.com/en-us/102571', group: 'alias',
     summary: 'iCloud+ 구독자는 무제한, Apple로 로그인은 무료',
     description: 'Apple 기기에서 가입할 때 진짜 주소 대신 무작위 주소를 쓰게 해 주는 기능이에요. 별칭을 따로 만드는 "이메일 가리기"는 iCloud+ 구독자 전용이고, 한국에서는 50GB 요금제가 월 1,100원부터예요. 구독이 없어도 "Apple로 로그인"으로 가입할 때 이메일 가리기를 고르면 무료로 가려진 주소를 받아요.',
     pricing: 'freemium', tags: ['별칭', 'Apple', 'iOS', 'iCloud+'],
@@ -167,7 +167,7 @@ OpenAtlas.add('email-alias', [
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web'], openSource: false,
     pros: ['별칭을 따로 만들 필요 없이 아무 말이나 붙이면 돼요.', '별칭 개수 제한이 없어요.'],
-    catch: ['무료는 월 10MB가 넘으면 전달이 멈춰요.', '무료는 답장이 안 돼요.', '무료 플랜에는 광고가 붙어요.'],
+    catch: ['무료는 월 10MB가 넘으면 전달이 멈춰요.', '무료는 답장이 안 돼요.'],
     setup: [
       { text: '가입하고 사용자 이름 정하기' },
       { text: '아무말@사용자이름.33mail.com으로 가입하기' }
@@ -208,7 +208,7 @@ OpenAtlas.add('email-alias', [
     ],
     requirements: { card: false, phone: false, account: false }, platforms: ['Web'], openSource: false,
     pros: ['버튼 누를 것 없이 열자마자 주소가 나와요.', '한국어 화면으로 쓸 수 있어요.'],
-    catch: ['10분이 지나면 메일함이 사라져요.', '이름이 알려진 서비스라 가입을 막는 곳이 많아요.', '페이지에 광고와 제휴 링크가 붙어 있어요.'],
+    catch: ['10분이 지나면 메일함이 사라져요.', '이름이 알려진 서비스라 가입을 막는 곳이 많아요.'],
     setup: [
       { text: '사이트를 열고 주소 복사하기' },
       { text: '가입 화면에 붙여 넣고 10분 안에 인증하기' }
@@ -356,7 +356,7 @@ OpenAtlas.add('email-alias', [
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web'], openSource: false,
     pros: ['추가 비용 없이 내 도메인 주소를 만들어요.', '캐치올로 아무 주소나 받을 수 있어요.', '받는 메일함이 인증된 주소로 제한돼서 안전해요.'],
-    catch: ['도메인이 Cloudflare DNS에서 관리돼야 해요.', '무료 플랜은 인증된 주소 외 다른 사람에게는 보낼 수 없어요.', '별칭 하나씩 끄고 켜는 관리 화면은 단순한 편이에요.'],
+    catch: ['도메인이 Cloudflare DNS에서 관리돼야 해요.', '무료 플랜은 인증된 주소 외 다른 사람에게는 보낼 수 없어요.'],
     setup: [
       { text: 'Cloudflare에 도메인을 등록하고 Email Routing 켜기' },
       { text: '받을 메일함을 인증하고 주소 규칙이나 캐치올 추가하기' }
@@ -399,7 +399,7 @@ OpenAtlas.add('email-alias', [
       { label: '직접 설치', value: '도커 지원' }
     ],
     requirements: { card: false, phone: false, account: true }, platforms: ['Web', 'Docker'], openSource: false, license: 'BUSL 1.1 + MPL 2.0',
-    pros: ['무료 플랜이 캐치올과 정규식 필터까지 지원해요.', 'Gmail 같은 서비스에서 "다른 주소로 보내기"를 연결할 수 있어요.', '소스를 읽고 직접 설치할 수 있어요.'],
+    pros: ['무료 플랜에서도 캐치올과 정규식 필터를 써요.', 'Gmail 같은 서비스에서 "다른 주소로 보내기"를 연결할 수 있어요.', '소스를 읽고 직접 설치할 수 있어요.'],
     catch: ['무료는 전달만 되고 내 도메인으로 직접 메일을 보낼 수 없어요.', '라이선스가 BUSL이라 OSI가 말하는 오픈소스는 아니에요.', '직접 설치는 MongoDB, Redis 등 구성 요소가 많아요.'],
     setup: [
       { text: '가입하고 도메인 추가하기' },
